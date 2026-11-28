@@ -10,7 +10,8 @@
     "migrate:down": "node -r dotenv/config ./node_modules/node-pg-migrate/bin/node-pg-migrate.js down",
     "test": "node --test",
     "crear-admin": "node -r dotenv/config scripts/crear-admin.js",
-    "cargar-categorias": "node -r dotenv/config scripts/cargar-categorias.js"
+    "cargar-categorias": "node -r dotenv/config scripts/cargar-categorias.js",
+    "cargar-contenido": "node -r dotenv/config scripts/cargar-contenido.js"
   },
   "keywords": [],
   "author": "",
@@ -21,6 +22,7 @@
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
     "firebase-admin": "^14.5.0",
+    "multer": "^2.5.0",
     "node-pg-migrate": "^9.0.0",
     "pg": "^8.23.1"
   },

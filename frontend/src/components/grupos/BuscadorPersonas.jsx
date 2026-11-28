@@ -9,6 +9,7 @@ function BuscadorPersonas({
   buscar,
   yaAsignados,
   textoAgregar = 'Agregar',
+  textoAsignado = 'Ya está en el grupo',
   onAgregar,
   bloqueado = false,
 }) {
@@ -134,7 +135,7 @@ function BuscadorPersonas({
           </p>
         )}
         {resultados?.length > 0 && (
-          <p className="vt-visually-hidden">{resultados.length} personas disponibles en esta página</p>
+          <p className="vt-visually-hidden">{resultados.length === 1 ? '1 persona disponible' : `${resultados.length} personas disponibles`} en esta página</p>
         )}
       </div>
 
@@ -155,7 +156,7 @@ function BuscadorPersonas({
                     <span className="vt-icon" aria-hidden="true">
                       check
                     </span>
-                    Ya está en el grupo
+                    {textoAsignado}
                   </span>
                 ) : (
                   <button

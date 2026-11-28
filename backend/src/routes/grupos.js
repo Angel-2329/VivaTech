@@ -11,9 +11,18 @@ const {
   obtenerDetalleGrupo,
   asignarEstudiante,
   retirarEstudiante,
+  retirarTodosEstudiantes,
+  retirarEstudiantesSeleccionados,
   asignarMaestro,
   retirarMaestro
 } = require('../services/grupos');
+const {
+  normalizarTexto,
+  contarCaracteres,
+  esNombreGrupoValido
+} = require('../services/validar-texto');
+
+const MAXIMO_SELECCION = 100;
 
 const router = express.Router();
 
@@ -49,14 +58,22 @@ function validarNombre(req, res, next) {
   }
 
   const nombre = typeof req.body.nombre === 'string'
-    ? req.body.nombre.trim()
+    ? normalizarTexto(req.body.nombre)
     : '';
-  const longitud = Array.from(nombre).length;
+  const longitud = contarCaracteres(nombre);
 
   if (longitud < 1 || longitud > 100) {
     return res.status(400).json({
       ok: false,
       mensaje: 'El nombre del grupo debe tener entre 1 y 100 caracteres',
+      codigo: 'nombre_grupo_invalido'
+    });
+  }
+
+  if (!esNombreGrupoValido(nombre)) {
+    return res.status(400).json({
+      ok: false,
+      mensaje: 'Usa solo letras, números, espacios y los signos - _ . , ( ) #.',
       codigo: 'nombre_grupo_invalido'
     });
   }
@@ -96,6 +113,36 @@ function validarUidParticipante(req, res, next) {
   }
 
   req.uidParticipante = uid;
+  return next();
+}
+
+function esUidValido(uid) {
+  return typeof uid === 'string'
+    && uid.length <= 128
+    && uid.trim().length > 0;
+}
+
+function validarSeleccion(req, res, next) {
+  const uids = req.body !== null
+    && typeof req.body === 'object'
+    && !Array.isArray(req.body)
+    ? req.body.uids
+    : undefined;
+
+  if (
+    !Array.isArray(uids)
+    || uids.length < 1
+    || uids.length > MAXIMO_SELECCION
+    || !uids.every(esUidValido)
+  ) {
+    return res.status(400).json({
+      ok: false,
+      mensaje: `Selecciona entre 1 y ${MAXIMO_SELECCION} estudiantes válidos`,
+      codigo: 'seleccion_invalida'
+    });
+  }
+
+  req.uidsSeleccion = [...new Set(uids)];
   return next();
 }
 
@@ -184,6 +231,48 @@ router.post(
         req.uidParticipante
       );
       return res.status(201).json(estudiante);
+    } catch (error) {
+      return responderError(error, res);
+    }
+  }
+);
+
+router.delete(
+  '/:idGrupo/estudiantes',
+  validarIdGrupo,
+  async (req, res) => {
+    if (req.path.endsWith('/')) {
+      return res.status(400).json({
+        ok: false,
+        mensaje: 'El identificador de la cuenta no es válido',
+        codigo: 'uid_invalido'
+      });
+    }
+
+    try {
+      const resultado = await retirarTodosEstudiantes(
+        req.auth.uid,
+        req.params.idGrupo
+      );
+      return res.json(resultado);
+    } catch (error) {
+      return responderError(error, res);
+    }
+  }
+);
+
+router.post(
+  '/:idGrupo/estudiantes/retiros',
+  validarIdGrupo,
+  validarSeleccion,
+  async (req, res) => {
+    try {
+      const resultado = await retirarEstudiantesSeleccionados(
+        req.auth.uid,
+        req.params.idGrupo,
+        req.uidsSeleccion
+      );
+      return res.json(resultado);
     } catch (error) {
       return responderError(error, res);
     }

@@ -2,6 +2,12 @@ const express = require('express');
 const pool = require('../config/database');
 const verificarTokenFirebase = require('../middlewares/verificar-token-firebase');
 const cargarUsuario = require('../middlewares/cargar-usuario');
+const {
+  normalizarNombrePersona,
+  contarCaracteres,
+  esNombrePersonaValido
+} = require('../services/validar-texto');
+const { COLUMNAS_FOTO } = require('../services/fotos-perfil');
 
 const router = express.Router();
 
@@ -26,68 +32,137 @@ function convertirPerfil(usuario) {
     uid: usuario.uid,
     nombreCompleto: usuario.nombre_completo,
     apodo: usuario.nombre_apodo,
-    rol: usuario.rol
+    rol: usuario.rol,
+    tieneFoto: usuario.tieneFoto === true,
+    fotoActualizada: usuario.fotoActualizada ?? null
   };
 }
 
-function limpiarApodo(apodo) {
-  return apodo?.trim() || null;
+const ERRORES = {
+  nombreLongitud: {
+    mensaje: 'El nombre completo debe tener entre 3 y 100 caracteres',
+    codigo: 'nombre_completo_invalido'
+  },
+  nombreCaracteres: {
+    mensaje: "El nombre solo puede tener letras, espacios, apóstrofo (') y guion (-).",
+    codigo: 'nombre_invalido'
+  },
+  apodoLongitud: {
+    mensaje: 'El apodo debe ser texto de hasta 30 caracteres o null',
+    codigo: 'apodo_invalido'
+  },
+  apodoCaracteres: {
+    mensaje: "El apodo solo puede tener letras, espacios, apóstrofo (') y guion (-).",
+    codigo: 'apodo_invalido'
+  }
+};
+
+function revisarNombre(nombre) {
+  if (typeof nombre !== 'string') {
+    return { error: ERRORES.nombreLongitud };
+  }
+
+  const valor = normalizarNombrePersona(nombre);
+  const longitud = contarCaracteres(valor);
+
+  if (longitud < 3 || longitud > 100) {
+    return { error: ERRORES.nombreLongitud };
+  }
+
+  if (!esNombrePersonaValido(valor)) {
+    return { error: ERRORES.nombreCaracteres };
+  }
+
+  return { valor };
 }
 
-function apodoValido(apodo) {
-  return apodo === undefined
-    || apodo === null
-    || (
-      typeof apodo === 'string'
-      && apodo.trim().length <= 30
-    );
+function revisarApodo(apodo) {
+  if (apodo === undefined || apodo === null) {
+    return { valor: null };
+  }
+
+  if (typeof apodo !== 'string') {
+    return { error: ERRORES.apodoLongitud };
+  }
+
+  const valor = normalizarNombrePersona(apodo);
+
+  if (valor === '') {
+    return { valor: null };
+  }
+
+  if (contarCaracteres(valor) > 30) {
+    return { error: ERRORES.apodoLongitud };
+  }
+
+  if (!esNombrePersonaValido(valor)) {
+    return { error: ERRORES.apodoCaracteres };
+  }
+
+  return { valor };
 }
 
-function nombreValido(nombre) {
-  return typeof nombre === 'string'
-    && nombre.trim().length >= 3
-    && nombre.trim().length <= 100;
+function responderInvalido(res, error) {
+  return res.status(400).json({ ok: false, ...error });
 }
 
 router.get(
   '/',
   verificarTokenFirebase,
   cargarUsuario,
-  (req, res) => {
-    return res.json(convertirPerfil(req.usuario));
+  async (req, res) => {
+    try {
+      const resultado = await pool.query(
+        `
+          SELECT ${COLUMNAS_FOTO}
+          FROM usuarios
+          WHERE uid = $1
+        `,
+        [req.usuario.uid]
+      );
+
+      return res.json(convertirPerfil({
+        ...req.usuario,
+        ...resultado.rows[0]
+      }));
+    } catch (error) {
+      console.error('Error al consultar la foto del perfil:', error.message);
+
+      return res.status(503).json({
+        ok: false,
+        mensaje: 'No fue posible consultar el perfil'
+      });
+    }
   }
 );
 
 router.post('/', verificarTokenFirebase, validarCuerpo, async (req, res) => {
   const { nombreCompleto, apodo } = req.body;
 
-  if (!nombreValido(nombreCompleto)) {
-    return res.status(400).json({
-      ok: false,
-      mensaje: 'El nombre completo debe tener entre 3 y 100 caracteres',
-      codigo: 'nombre_completo_invalido'
-    });
+  const nombre = revisarNombre(nombreCompleto);
+
+  if (nombre.error) {
+    return responderInvalido(res, nombre.error);
   }
 
-if (!apodoValido(apodo)) {
-  return res.status(400).json({
-    ok: false,
-    mensaje: 'El apodo debe ser texto de hasta 30 caracteres o null',
-    codigo: 'apodo_invalido'
-  });
-}
+  const apodoRevisado = revisarApodo(apodo);
+
+  if (apodoRevisado.error) {
+    return responderInvalido(res, apodoRevisado.error);
+  }
 
   try {
     const resultado = await pool.query(
       `
         INSERT INTO usuarios (uid, nombre_completo, nombre_apodo)
         VALUES ($1, $2, $3)
-        RETURNING uid, nombre_completo, nombre_apodo, rol
+        RETURNING uid, nombre_completo, nombre_apodo, rol,
+          ${COLUMNAS_FOTO}
       `,
       [
         req.auth.uid,
-        nombreCompleto.trim(),
-        limpiarApodo(apodo)
+        nombre.valor,
+        apodoRevisado.valor
       ]
     );
 
@@ -129,20 +204,16 @@ router.patch(
       });
     }
 
-    if (cambiarNombre && !nombreValido(nombreCompleto)) {
-      return res.status(400).json({
-        ok: false,
-        mensaje: 'El nombre completo debe tener entre 3 y 100 caracteres',
-        codigo: 'nombre_completo_invalido'
-      });
+    const nombre = cambiarNombre ? revisarNombre(nombreCompleto) : { valor: null };
+
+    if (nombre.error) {
+      return responderInvalido(res, nombre.error);
     }
 
-    if (!apodoValido(apodo)) {
-      return res.status(400).json({
-        ok: false,
-        mensaje: 'El apodo debe ser texto de hasta 30 caracteres o null',
-        codigo: 'apodo_invalido'
-      });
+    const apodoRevisado = revisarApodo(apodo);
+
+    if (apodoRevisado.error) {
+      return responderInvalido(res, apodoRevisado.error);
     }
 
     try {
@@ -159,13 +230,14 @@ router.patch(
               END
           WHERE uid = $5
             AND activo = true
-          RETURNING uid, nombre_completo, nombre_apodo, rol
+          RETURNING uid, nombre_completo, nombre_apodo, rol,
+            ${COLUMNAS_FOTO}
         `,
         [
           cambiarNombre,
-          cambiarNombre ? nombreCompleto.trim() : null,
+          nombre.valor,
           cambiarApodo,
-          cambiarApodo ? limpiarApodo(apodo) : null,
+          apodoRevisado.valor,
           req.auth.uid
         ]
       );

@@ -13,13 +13,17 @@ class ErrorOperacionUsuario extends Error {
 async function ejecutarCambioAdministrativo(
   uidSolicitante,
   uidDestino,
-  realizarCambio
+  realizarCambio,
+  errorPropio = {
+    mensaje: 'No puedes modificar tu propio rol o estado desde esta operación',
+    codigo: 'modificacion_propia_no_permitida'
+  }
 ) {
   if (uidSolicitante === uidDestino) {
     throw new ErrorOperacionUsuario(
       403,
-      'No puedes modificar tu propio rol o estado desde esta operación',
-      'modificacion_propia_no_permitida'
+      errorPropio.mensaje,
+      errorPropio.codigo
     );
   }
 
@@ -38,7 +42,9 @@ async function ejecutarCambioAdministrativo(
           nombre_completo AS "nombreCompleto",
           nombre_apodo AS apodo,
           rol,
-          activo
+          activo,
+          foto_archivo IS NOT NULL AS "tieneFoto",
+          to_jsonb(foto_actualizada) #>> '{}' AS "fotoActualizada"
         FROM usuarios
         WHERE uid IN ($1, $2)
         ORDER BY uid

@@ -1,15 +1,17 @@
 import { auth } from '../config/firebase.js'
 
-function crearError(mensaje, estado, codigo) {
+// errores: desglose opcional [{ ruta, codigo, mensaje }] (por ejemplo en contenido_invalido)
+function crearError(mensaje, estado, codigo, errores) {
   return Object.assign(new Error(mensaje), {
     estado,
     codigo,
+    ...(Array.isArray(errores) ? { errores } : {}),
   })
 }
 
 export async function solicitarApi(
   ruta,
-  { metodo = 'GET', datos, signal } = {}
+  { metodo = 'GET', datos, signal, formato = 'json' } = {}
 ) {
   const urlBase = import.meta.env.VITE_API_URL?.trim()
 
@@ -39,7 +41,9 @@ export async function solicitarApi(
     Authorization: `Bearer ${token}`,
   }
 
-  if (datos !== undefined) {
+  const esFormulario = datos instanceof FormData
+
+  if (datos !== undefined && !esFormulario) {
     headers['Content-Type'] = 'application/json'
   }
 
@@ -51,7 +55,7 @@ export async function solicitarApi(
       {
         method: metodo,
         headers,
-        body: datos === undefined ? undefined : JSON.stringify(datos),
+        body: datos === undefined || esFormulario ? datos : JSON.stringify(datos),
         signal,
       }
     )
@@ -71,13 +75,18 @@ export async function solicitarApi(
     return undefined
   }
 
+  if (respuesta.ok && formato === 'blob') {
+    return respuesta.blob()
+  }
+
   const cuerpo = await respuesta.json().catch(() => null)
 
   if (!respuesta.ok) {
     throw crearError(
       cuerpo?.mensaje || 'No se pudo completar la solicitud',
       respuesta.status,
-      cuerpo?.codigo
+      cuerpo?.codigo,
+      cuerpo?.errores
     )
   }
 
