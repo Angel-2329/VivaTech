@@ -99,7 +99,7 @@ function ResumenAlumno({ enCurso, certificados, grupos }) {
           </span>
           <span className="vt-headline-sm">Mis cursos</span>
           <span className="vt-text-muted">
-            {enCurso.length > 0 ? plural(enCurso.length, 'curso en curso', 'cursos en curso') : 'Aún no empiezas ningún curso'}
+            {enCurso.length > 0 ? plural(enCurso.length, 'curso en curso', 'cursos en curso') : 'Ningún curso en curso'}
           </span>
         </Link>
 
