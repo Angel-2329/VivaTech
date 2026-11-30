@@ -45,7 +45,7 @@ function MisCursos({ seccion }) {
       {error && <EstadoError error={error} onReintentar={reintentar} />}
 
       {cursos?.length === 0 && seccion === 'en-curso' && (
-        <EstadoVacio icono="menu_book" titulo="Aún no empiezas ningún curso">
+        <EstadoVacio icono="menu_book" titulo="No tienes cursos en curso">
           <div>
             <Link className="vt-btn vt-btn-primary" to={RUTA_CURSOS_DISPONIBLES}>
               Ver cursos disponibles
