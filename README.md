@@ -1,615 +1,498 @@
-# Viva Tech
+<div align="center">
 
-Plataforma educativa para la alfabetización digital de personas adultas, con enfoque en simplicidad, seguridad y accesibilidad.
+<img src="docs/img/banner.svg" alt="Viva Tech: alfabetización digital para personas adultas. Banca móvil y pagos digitales, paso a paso y sin miedo." width="100%">
 
-El proyecto se desarrolla con Scrum, un modelo de prototipos, dos integrantes, ocho semanas operativas y cuatro sprints.
+<br>
 
-## Estado del prototipo
+[![Plataforma en línea](https://img.shields.io/badge/Plataforma-vivatech.proyectos--ito.lat-006194?style=for-the-badge&labelColor=001d31)](https://vivatech.proyectos-ito.lat)
 
-Funcionalidades implementadas y conectadas a la API real:
+![React](https://img.shields.io/badge/React-19-004870?logo=react&logoColor=93ccff&labelColor=001d31)
+![Vite](https://img.shields.io/badge/Vite-8-004870?logo=vite&logoColor=93ccff&labelColor=001d31)
+![Node.js](https://img.shields.io/badge/Node.js-24-004870?logo=nodedotjs&logoColor=93ccff&labelColor=001d31)
+![Express](https://img.shields.io/badge/Express-5-004870?logo=express&logoColor=93ccff&labelColor=001d31)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-004870?logo=postgresql&logoColor=93ccff&labelColor=001d31)
+![Firebase](https://img.shields.io/badge/Firebase-Authentication-004870?logo=firebase&logoColor=93ccff&labelColor=001d31)
+![Nginx](https://img.shields.io/badge/Nginx-HTTPS-004870?logo=nginx&logoColor=93ccff&labelColor=001d31)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-004870?logo=ubuntu&logoColor=93ccff&labelColor=001d31)
 
-- Acceso telefónico mediante Firebase Authentication.
-- Solicitud, confirmación y reenvío del código.
-- Registro de nombre completo obligatorio y apodo opcional.
-- Consulta y actualización del perfil mediante la API.
-- Recuperación y cierre de sesión.
-- Navegación según los roles estudiante, maestro y administrador.
-- Rechazo de cuentas desactivadas.
-- Manejo de errores de conexión y reintento.
-- Script para configurar el primer administrador.
-- Script de carga de las categorías iniciales aprobadas.
-- Consulta administrativa de cuentas, búsqueda por nombre, filtro por rol y paginación.
-- Cambio de roles y desactivación/reactivación de otras cuentas, sujetos a las restricciones del backend.
-- Creación, listado, renombrado y eliminación de grupos sin estudiantes asignados.
-- Acceso del maestro únicamente a sus grupos asignados y acceso del administrador a todos los grupos.
-- Asignación y retiro de estudiantes; asignación y retiro de maestros únicamente por administrador.
-- Resumen administrativo con desglose de cuentas activas y desactivadas.
-- Consulta de progreso por grupo y progreso general desde PostgreSQL, sin duplicar finalizaciones por pertenencia a varios grupos.
-- Paneles administrativos y de grupos conectados mediante `adminService.js` y `gruposService.js`, incluyendo respuestas DELETE 204 sin contenido.
+</div>
 
-Incorporado en el sprint 4:
+---
 
-- Contenido educativo real en PostgreSQL: categorías, cursos, lecciones y pasos, con carga del contenido inicial por script.
-- Recorrido del estudiante por lecciones y pasos (teoría, video de YouTube y actividades), con guardado del progreso.
-- Inicio del estudiante con la tarjeta «Mi grupo»; pestañas «Cursos disponibles» y «Mis cursos» (subpestañas En curso y Terminados) y «Mis certificados».
-- Editor de contenido para maestros y administrador: categorías, cursos, lecciones y pasos, con reordenado, vista previa, publicación, despublicación, fecha de cierre, retiro y eliminación de cursos, conservando el historial del estudiante.
-- Permiso de edición que el administrador da a otros maestros sobre un curso; el maestro con permiso solo edita, no publica ni elimina.
-- Certificados con folio, duración aproximada, QR y enlace para compartir en LinkedIn (sin API de LinkedIn), y verificación pública por código sin iniciar sesión.
-- Retiro de varios estudiantes de un grupo, o de todos, conservando sus cuentas y su avance.
-- Nombres de grupo únicos en el sistema y títulos de curso únicos por categoría.
-- Validación de caracteres en nombres de grupo, nombre completo y apodo.
-- Cambio del número de teléfono de una cuenta por el administrador, con registro de quién hizo el cambio.
-- Cambio del número de teléfono por la propia persona desde «Mi perfil», con código SMS al número nuevo; el UID de la cuenta no cambia.
-- Foto de perfil guardada en el servidor, visible solo para la persona, el administrador y sus maestros.
-- PWA mínima: manifiesto, íconos, instalación y aviso sin conexión, sin service worker ni datos privados guardados en el dispositivo.
+<table>
+  <tr><td><b>Institución</b></td><td>Tecnológico Nacional de México, Instituto Tecnológico de Oaxaca</td></tr>
+  <tr><td><b>Carrera</b></td><td>Ingeniería en Sistemas Computacionales</td></tr>
+  <tr><td><b>Materia</b></td><td>Gestión de Proyectos de Software (SCG-1009)</td></tr>
+  <tr><td><b>Docente</b></td><td>Martinez Nieto Adelina</td></tr>
+  <tr><td><b>Equipo</b></td><td>Equipo 7, grupo 8SC</td></tr>
+  <tr><td><b>Integrantes</b></td><td>Mendez Garcia Angel De Jesus · Mendoza Jimenez Melody Nathalie</td></tr>
+  <tr><td><b>Periodo</b></td><td>12 de octubre al 30 de noviembre de 2026</td></tr>
+</table>
 
-Las pantallas de permiso de edición, cambio de teléfono por el administrador y por la propia persona, y foto de perfil se integraron en `integracion` el 26 de noviembre de 2026, junto con su API. El cambio de teléfono por la propia persona solo se ha probado con números de prueba de Firebase; si la prueba con SMS real falla, la opción se oculta con `VITE_CAMBIO_TELEFONO=false`.
+## Contenido
 
-El prototipo cuenta con verificaciones locales y limitaciones explícitas; no está validado como listo para producción ni acredita conformidad completa con WCAG 2.2 AA. El merge a `integracion` no sustituye las pruebas conjuntas ni la aceptación formal del incremento.
+<table>
+  <tr>
+    <td valign="top">
+      <b>Proyecto</b><br>
+      1. <a href="#descripción">Descripción</a><br>
+      2. <a href="#funcionalidades">Funcionalidades</a><br>
+      3. <a href="#capturas-de-pantalla">Capturas de pantalla</a><br>
+      4. <a href="#recorrido-de-un-estudiante">Recorrido de un estudiante</a>
+    </td>
+    <td valign="top">
+      <b>Parte técnica</b><br>
+      5. <a href="#arquitectura">Arquitectura</a><br>
+      6. <a href="#tecnologías">Tecnologías</a><br>
+      7. <a href="#estructura-del-repositorio">Estructura del repositorio</a><br>
+      8. <a href="#instalación-local">Instalación local</a><br>
+      9. <a href="#despliegue">Despliegue</a><br>
+      10. <a href="#api">API</a>
+    </td>
+    <td valign="top">
+      <b>Calidad y cierre</b><br>
+      11. <a href="#seguridad-y-privacidad">Seguridad y privacidad</a><br>
+      12. <a href="#accesibilidad">Accesibilidad</a><br>
+      13. <a href="#pruebas">Pruebas</a><br>
+      14. <a href="#metodología-y-flujo-de-trabajo">Metodología y flujo de trabajo</a><br>
+      15. <a href="#limitaciones-conocidas">Limitaciones conocidas</a><br>
+      16. <a href="#documentación">Documentación</a><br>
+      17. <a href="#equipo">Equipo</a> · <a href="#licencia">Licencia</a>
+    </td>
+  </tr>
+</table>
 
-## Resumen funcional
+## Descripción
 
-### Roles
+Muchas personas adultas evitan la aplicación de su banco o los pagos en línea por miedo a equivocarse o a caer en un fraude. Viva Tech les ofrece un lugar seguro para practicar: cursos divididos en lecciones de menos de 15 minutos, con explicaciones sencillas y prácticas en un celular simulado de un banco ficticio. En ninguna práctica se usan datos bancarios reales ni dinero. Los requerimientos parten de una encuesta aplicada a 102 personas.
 
-| Rol | Qué puede hacer |
+La plataforma también da a las maestras y los maestros las herramientas para acompañar a sus grupos: ven el avance de cada estudiante y crean sus propios cursos sin programar. Un administrador gestiona las cuentas, los grupos, las categorías y los permisos.
+
+> **Nota. Público objetivo.** Personas adultas de 30 a 50 años que trabajan en el centro del estado de Oaxaca y que usan principalmente el celular para conectarse. Por eso la plataforma está pensada primero para pantallas de teléfono.
+
+**Objetivo general.** Desarrollar una plataforma web accesible que permita a personas adultas adquirir habilidades básicas de banca móvil y pagos digitales mediante lecciones cortas y prácticas guiadas, con seguimiento de su avance por parte de sus maestros.
+
+**Contenido publicado.** La carga inicial incluye 4 cursos con 15 lecciones y 82 pasos en dos categorías: *Banca móvil* y *Pagos digitales*. Algunos de ellos son *Tu banco en el celular, sin miedo* y *Paga la luz y el agua desde tu celular*.
+
+<p align="center">
+  <img src="docs/img/cifras.svg" alt="Viva Tech en cifras: 102 personas encuestadas, 4 cursos iniciales, 15 lecciones, 82 pasos guiados y 3 roles con cuenta." width="100%">
+</p>
+
+## Funcionalidades
+
+### Por rol
+
+| Rol | Funciones |
 |---|---|
-| Estudiante | Registrar su perfil y su foto, consultar su grupo, tomar cursos publicados por lecciones y pasos, retomar su avance, repasar cursos terminados, obtener certificados y compartirlos |
-| Maestro | Crear y administrar sus grupos y estudiantes, consultar el avance de sus estudiantes, y crear y editar sus cursos o aquellos en los que el administrador le dio permiso de edición |
-| Administrador | Todo lo del maestro sobre cualquier grupo y curso, además de gestionar cuentas (rol, activación y teléfono), categorías, maestros de grupo y permisos de edición, y consultar el resumen y el progreso general |
-| Público sin cuenta | Verificar un certificado con su código o QR |
+| **Estudiante** | Entrar con su número de celular, tomar cursos publicados, avanzar por lecciones y pasos con guardado automático, retomar donde se quedó, repasar cursos terminados, obtener certificados con folio y código QR, imprimirlos y compartirlos en LinkedIn. |
+| **Maestra o maestro** | Crear y administrar sus grupos, agregar y retirar estudiantes, consultar el avance y la última actividad de cada uno, y crear cursos con el editor de contenido. |
+| **Administrador** | Todo lo anterior sobre cualquier grupo y curso, además de cambiar roles, desactivar cuentas, cambiar el número de celular de una cuenta, asignar maestros a grupos, administrar categorías, mover cursos y dar permisos de edición. Consulta el resumen y el progreso general. |
+| **Público sin cuenta** | Verificar la autenticidad de un certificado con su código o escaneando el QR. |
 
-### Historias de usuario (resumen)
+### Principales características
 
-- Como persona adulta, quiero entrar solo con mi número de celular y un código, para no tener que recordar una contraseña.
-- Como estudiante, quiero aprender paso a paso con explicaciones, videos y prácticas, y continuar donde me quedé.
-- Como estudiante, quiero un certificado verificable de los cursos que termino, para demostrar lo aprendido.
-- Como maestro, quiero organizar a mis estudiantes en grupos y ver su avance.
-- Como maestro, quiero crear y publicar cursos sin programar, y que otro maestro autorizado me ayude a editarlos.
-- Como administrador, quiero gestionar cuentas, roles, categorías y permisos para mantener el orden y la seguridad de la plataforma.
+- **Acceso sin contraseñas.** Número de celular, código de un solo uso por SMS y reCAPTCHA, con Firebase Authentication.
+- **Lecciones con tres tipos de paso.** Lectura (texto, ícono, lista, aviso y video de YouTube), *Toca el botón correcto* en un celular simulado y *Elige la respuesta correcta*. Cada práctica da una pista cuando la persona se equivoca.
+- **Editor de contenido.** Cursos, lecciones y pasos con vista previa, reordenamiento, validación de reglas de publicación (de 3 a 8 pasos y al menos una práctica por lección), fecha de cierre, regreso a borrador y retiro de cursos conservando el historial de los estudiantes.
+- **Certificados verificables.** Folio único, duración, lecciones completadas y código QR que abre una página pública de verificación.
+- **Seguimiento.** Avance por grupo y progreso general, sin duplicar finalizaciones de estudiantes que pertenecen a varios grupos.
+- **Perfil.** Foto de perfil con acceso restringido, corrección de nombre y apodo, y cambio del propio número con confirmación por SMS.
+- **Accesibilidad.** Tres tamaños de letra, diseño adaptable desde 320 px, navegación con teclado y textos en lenguaje claro.
+- **Aplicación instalable.** Manifiesto web, íconos y aviso sin conexión.
 
-### Flujo principal
+## Capturas de pantalla
 
-1. La persona escribe su número de celular, resuelve el reCAPTCHA y confirma el código SMS (Firebase Authentication).
-2. Si es su primer acceso, registra su nombre completo y su apodo; la cuenta inicia con el rol estudiante.
-3. El administrador asigna roles y organiza grupos; los maestros crean y publican cursos.
-4. El estudiante elige un curso en «Cursos disponibles» y avanza lección por lección; su progreso se guarda en cada paso.
-5. Al completar todas las lecciones obtiene su certificado, con folio y código QR.
-6. Cualquier persona puede verificar el certificado en `/verificar` con el código o el QR, sin iniciar sesión.
+Capturas tomadas de la versión en producción. Los nombres que aparecen son de cuentas de prueba del equipo.
 
-### Acceso sin contraseñas
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4 align="center">Figura 1 · Acceso sin contraseñas</h4>
+      <img src="docs/capturas/acceso.jpg" alt="Pantalla «Entra a Viva Tech» con el paso 1 de 2: campo para el número de celular con prefijo +52, casilla del Aviso de Privacidad y botón Enviar código por SMS.">
+      <p><sub>La persona escribe su número de 10 dígitos, acepta el Aviso de Privacidad y recibe un código de 6 números por SMS. Los dos pasos se muestran arriba para que sepa siempre en qué punto va, y un recuadro al final le recuerda que puede pedir apoyo a su maestra o maestro.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4 align="center">Figura 2 · Inicio del estudiante</h4>
+      <img src="docs/capturas/inicio-estudiante.jpg" alt="Inicio del estudiante con el saludo ¡Hola, Mel!, botón Ver cursos disponibles y tarjetas de Cursos disponibles, Mis cursos, Mis certificados y Mi grupo.">
+      <p><sub>Después de entrar, el estudiante ve un saludo con su apodo, un acceso directo para empezar un curso y cuatro tarjetas: cursos disponibles, cursos en curso, certificados obtenidos y su grupo con el nombre de su maestra. Arriba están los botones para reducir o aumentar el tamaño del texto.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4 align="center">Figura 3 · Práctica en un celular simulado</h4>
+      <img src="docs/capturas/leccion-practica.jpg" alt="Paso 3 de 6 de una lección: un celular simulado muestra tres resultados en la tienda de aplicaciones y la indicación de tocar el que sí es del banco.">
+      <p><sub>Paso de tipo <i>Toca el botón correcto</i>: la historia de Doña Rosa pide elegir la aplicación oficial del Banco Ejemplo entre tres resultados parecidos, dos de ellos falsos. La franja verde recuerda que es una práctica y no la aplicación real del banco. La barra superior muestra el avance por pasos.</sub></p>
+    </td>
+    <td valign="top">
+      <h4 align="center">Figura 4 · Certificado verificable</h4>
+      <img src="docs/capturas/certificado.jpg" alt="Certificado de finalización del curso Tu banco en el celular, sin miedo, con folio VT-2026-000004, lecciones completadas, fechas, sello y código QR.">
+      <p><sub>Al terminar todas las lecciones de un curso se genera un certificado con folio único, duración aproximada, lecciones completadas y fechas. El código QR abre la página pública de verificación, que confirma su autenticidad sin mostrar el número de celular.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4 align="center">Figura 5 · Editor de contenido con vista previa</h4>
+      <img src="docs/capturas/editor-vista-previa.jpg" alt="Vista previa de un paso en el editor: celular simulado con la opción Pagar servicios marcada como correcta y el mensaje ¡Muy bien! Ahí se pagan la luz, el agua y el teléfono.">
+      <p><sub>Las maestras y los maestros crean lecciones sin programar. Antes de publicar, la vista previa muestra el paso tal como lo verá el alumno, incluida la respuesta a un acierto. El botón <i>Reiniciar vista previa</i> permite probarlo otra vez.</sub></p>
+    </td>
+    <td valign="top">
+      <h4 align="center">Figura 6 · Panel del administrador</h4>
+      <img src="docs/capturas/inicio-administrador.jpg" alt="Panel de administración con tarjetas de resumen de estudiantes, maestros, grupos y lecciones, y accesos a Cuentas y roles, Grupos, Progreso general y Contenido.">
+      <p><sub>El resumen muestra cuántos estudiantes y maestros hay (activos y desactivados), los grupos y las lecciones publicadas y completadas. Debajo están los accesos a las cuatro áreas de gestión: cuentas y roles, grupos, progreso general y contenido.</sub></p>
+    </td>
+  </tr>
+</table>
 
-El acceso usa el número de teléfono y un código de un solo uso enviado por SMS, protegido con reCAPTCHA. La plataforma no guarda contraseñas: Firebase Authentication verifica la identidad y emite un token que el backend comprueba en cada solicitud. Rol, estado de la cuenta y permisos se deciden en el servidor con los datos de PostgreSQL, nunca con lo que envía el navegador. Equivale a un inicio de sesión con usuario y contraseña en cuanto a identificación y control de acceso, sin el riesgo de almacenar ni filtrar contraseñas.
+## Recorrido de un estudiante
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#cce5ff", "primaryTextColor": "#001d31", "primaryBorderColor": "#006194", "lineColor": "#006194", "fontFamily": "Segoe UI, Arial, sans-serif"}}}%%
+flowchart LR
+    A["Entra con su<br/>número de celular"] --> B["Elige un curso<br/>disponible"]
+    B --> C["Avanza por lecciones<br/>de menos de 15 min"]
+    C --> D{"¿Terminó todas<br/>las lecciones?"}
+    D -- "No, sigue después" --> C
+    D -- "Sí" --> E["Obtiene su certificado<br/>con folio y QR"]
+    E --> F["Lo imprime o lo<br/>comparte en LinkedIn"]
+```
+
+El avance se guarda en cada paso, así que la persona puede cerrar la página y retomar después en el mismo punto. Su maestra o maestro ve ese avance desde el panel del grupo.
+
+## Arquitectura
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#cce5ff", "primaryTextColor": "#001d31", "primaryBorderColor": "#006194", "lineColor": "#006194", "secondaryColor": "#eaedff", "tertiaryColor": "#f2f3ff", "fontFamily": "Segoe UI, Arial, sans-serif"}}}%%
+flowchart LR
+    U["Navegador<br/>celular o computadora"]
+    FA["Firebase<br/>Authentication"]
+    subgraph VPS["Servidor VPS · Ubuntu 24.04"]
+        N["Nginx<br/>proxy inverso y TLS"]
+        S["Frontend React<br/>archivos estáticos"]
+        B["API REST · Node.js + Express<br/>servicio systemd en 127.0.0.1:3000"]
+        P[("PostgreSQL 18<br/>solo local")]
+        D["Fotos de perfil<br/>disco del servidor"]
+    end
+    U -- HTTPS --> N
+    U -- "SMS y reCAPTCHA" --> FA
+    N -- "/" --> S
+    N -- "/api" --> B
+    B --> P
+    B --> D
+    B -- "verifica el token" --> FA
+```
+
+- El frontend obtiene un token de Firebase al iniciar sesión y lo envía en cada solicitud a la API.
+- El backend verifica el token con Firebase Admin SDK. El rol, el estado de la cuenta y los permisos se deciden en el servidor con los datos de PostgreSQL, nunca con lo que envía el navegador.
+- El número de celular lo administra Firebase Authentication; no se guarda en la base de datos de la aplicación.
+- La página y la API comparten dominio: Nginx entrega el frontend y redirige `/api` al backend, que solo escucha dentro del servidor.
 
 ## Tecnologías
+| Capa | Tecnología |
+|---|---|
+| Frontend | React 19, Vite 8, React Router 8, CSS propio basado en un sistema de diseño (`vt-*`), `qrcode.react` |
+| Backend | Node.js 24, Express 5, `multer` para la carga de fotos |
+| Base de datos | PostgreSQL 18, migraciones con `node-pg-migrate` |
+| Autenticación | Firebase Authentication por teléfono (cliente) y Firebase Admin SDK (servidor) |
+| Servidor | VPS en DigitalOcean con Ubuntu 24.04, Nginx, systemd y certificado de Let's Encrypt |
+| Herramientas | ESLint, pruebas con `node:test`, colección de API en Bruno, GitHub y GitHub Projects |
 
-- Frontend: React, Vite y React Router.
-- Backend: Node.js y Express.
-- Base de datos: PostgreSQL, con migraciones de node-pg-migrate.
-- Autenticación: Firebase Authentication por teléfono.
-- Verificación de tokens y cambio de teléfono por administrador: Firebase Admin SDK.
-- Carga de la foto de perfil: multer, con archivos guardados en el disco del servidor.
+### Sistema de diseño
 
-PostgreSQL almacena los perfiles de la aplicación. El número telefónico es administrado por Firebase Authentication y no se almacena en la tabla de usuarios.
+La interfaz usa una paleta propia, definida en `frontend/src/styles/viva-tech-design-system.css`, con contrastes revisados para texto sobre fondo claro.
 
-No se utiliza Firestore como base de datos de la aplicación.
+| Muestra | Variable | Uso |
+|:---:|---|---|
+| ![#004870](https://img.shields.io/badge/-%23004870-004870?style=flat-square) | `--vt-primary` | Azul oscuro: énfasis y estado *hover* |
+| ![#006194](https://img.shields.io/badge/-%23006194-006194?style=flat-square) | `--vt-primary-container` | Azul de acción principal (botones) |
+| ![#cce5ff](https://img.shields.io/badge/-%23cce5ff-cce5ff?style=flat-square) | `--vt-primary-fixed` | Fondos suaves y paso actual |
+| ![#006c4a](https://img.shields.io/badge/-%23006c4a-006c4a?style=flat-square) | `--vt-secondary` | Verde de acierto y avisos de práctica |
+| ![#8d4b00](https://img.shields.io/badge/-%238d4b00-8d4b00?style=flat-square) | `--vt-tertiary-container` | Ámbar de certificados y logros |
+| ![#131b2e](https://img.shields.io/badge/-%23131b2e-131b2e?style=flat-square) | `--vt-on-surface` | Texto principal (16.9:1 sobre blanco) |
 
-## Estructura
+## Estructura del repositorio
 
 ```text
 VivaTech/
-├── frontend/
-│   ├── public/
+├── frontend/                 Aplicación React
+│   ├── public/               Manifiesto, íconos e imágenes públicas
 │   └── src/
-│       ├── components/
-│       ├── config/
-│       ├── context/
+│       ├── components/       Componentes reutilizables (acceso, lecciones, contenido, grupos…)
+│       ├── config/           Configuración de Firebase
+│       ├── context/          Sesión y tamaño de texto
 │       ├── hooks/
-│       ├── pages/
-│       ├── services/
-│       ├── styles/
+│       ├── pages/            Pantallas por rol (estudiante, maestro, admin, grupos, contenido)
+│       ├── services/         Llamadas a la API
+│       ├── styles/           Sistema de diseño
 │       └── utils/
-├── backend/
-│   ├── migrations/
-│   ├── scripts/
+├── backend/                  API REST
+│   ├── data/                 Contenido educativo inicial (JSON)
+│   ├── migrations/           9 migraciones de PostgreSQL
+│   ├── scripts/              Primer administrador, cargas iniciales y validación de contenido
 │   ├── src/
-│   │   ├── config/
-│   │   ├── middlewares/
+│   │   ├── config/           Base de datos y Firebase Admin
+│   │   ├── middlewares/      Autenticación y autorización por rol
 │   │   ├── routes/
 │   │   └── services/
-│   └── test/
+│   └── test/                 Pruebas automatizadas
 ├── docs/
-│   └── bruno/
-│       └── VivaTech API/
+│   ├── bruno/VivaTech API/   Colección de solicitudes de la API
+│   ├── capturas/             Capturas de este README
+│   ├── contenido/            Ejemplos de cursos en JSON
+│   └── img/                  Banner y gráficos de este README
 └── README.md
 ```
 
-## Requisitos
+## Instalación local
 
-- Node.js y npm.
-- PostgreSQL en ejecución.
-- Un proyecto Firebase con Authentication por teléfono habilitado.
-- Configuración de una aplicación web en ese proyecto.
+### Requisitos
 
-El entorno de trabajo reportado utiliza Node.js 24.18.0. Se recomienda mantener la misma versión en el equipo y respetar los requisitos de las dependencias instaladas.
+- Node.js 24 y npm.
+- PostgreSQL con una base de datos vacía para desarrollo.
+- Un proyecto de Firebase con Authentication por teléfono habilitado, una aplicación web registrada y números de prueba configurados.
+- Una llave de cuenta de servicio de Firebase, guardada fuera del repositorio (solo para el cambio de teléfono por administrador).
 
-Para desarrollo local se utilizan números ficticios configurados en Firebase, no teléfonos personales.
+### 1. Clonar e instalar dependencias
 
-## Instalación de dependencias
+El frontend y el backend tienen su propio `package.json`.
 
-El frontend y el backend tienen sus propios archivos `package.json`. No se instalan las dependencias desde la raíz.
+```bash
+git clone https://github.com/Angel-2329/VivaTech.git
+cd VivaTech
 
-Desde la raíz del repositorio:
-
-```powershell
-cd frontend
-npm ci
+cd backend && npm ci
+cd ../frontend && npm ci
 ```
 
-En otra terminal, también desde la raíz:
+### 2. Variables de entorno
 
-```powershell
-cd backend
-npm ci
-```
+**Backend**: crear `backend/.env` a partir de `backend/.env.example`.
 
-`npm ci` utiliza las versiones registradas en cada `package-lock.json`.
+| Variable | Descripción |
+|---|---|
+| `PORT` | Puerto de la API. Por defecto, `3000`. |
+| `NODE_ENV` | `development` o `production`. En producción se desactivan las rutas de diagnóstico. |
+| `DATABASE_URL` | Cadena de conexión de PostgreSQL. |
+| `FIREBASE_PROJECT_ID` | ID del proyecto de Firebase; debe coincidir con el del frontend. |
+| `FRONTEND_ORIGIN` | Origen permitido por CORS, sin `/` final. Ejemplo: `http://localhost:5173`. |
+| `FOTOS_DIR` | Ruta absoluta, fuera del repositorio, donde se guardan las fotos de perfil. |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Ruta absoluta a la llave de la cuenta de servicio de Firebase. |
 
-Si npm informa scripts pendientes de autorización, revisarlos antes de permitir su ejecución. No autorizar todos automáticamente ni ejecutar `npm audit fix --force` sin analizar sus efectos.
+**Frontend**: crear `frontend/.env.local` a partir de `frontend/.env.example`.
 
-## Configuración del frontend
+| Variable | Descripción |
+|---|---|
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Configuración de la aplicación web de Firebase. |
+| `VITE_FIREBASE_AUTH_TESTING` | `true` para usar números de prueba en desarrollo sin reCAPTCHA real. Solo tiene efecto con `npm run dev`. |
+| `VITE_API_URL` | URL de la API, incluido `/api`. Ejemplo: `http://localhost:3000/api`. |
+| `VITE_URL_PUBLICA` | Origen público HTTPS para el QR y el enlace de LinkedIn. Vacío usa el dominio con el que se abrió la página. |
+| `VITE_CAMBIO_TELEFONO` | `false` oculta la opción «Cambiar mi número» de *Mi perfil*. |
 
-Crear `frontend/.env.local` tomando como referencia `frontend/.env.example`.
+> **Advertencia.** Las variables `VITE_*` quedan visibles en el navegador. No coloques ahí llaves privadas. Ningún archivo `.env`, llave de servicio, token o UID real debe subirse al repositorio.
 
-Variables necesarias:
+### 3. Base de datos
 
-```env
-VITE_FIREBASE_API_KEY=tu-api-key-web
-VITE_FIREBASE_AUTH_DOMAIN=tu-proyecto.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=tu-id-de-proyecto
-VITE_FIREBASE_APP_ID=tu-app-id-web
-VITE_FIREBASE_AUTH_TESTING=true
+Desde `backend`:
 
-VITE_API_URL=http://localhost:3000/api
-
-VITE_URL_PUBLICA=
-
-VITE_CAMBIO_TELEFONO=true
-```
-
-Los valores de Firebase deben pertenecer a la aplicación web del proyecto utilizado por el backend.
-
-- `VITE_URL_PUBLICA` es el origen HTTPS público del frontend, sin `/` final (por ejemplo `https://tu-dominio`). Se usa para el QR y el enlace de LinkedIn del certificado. Si está vacía o apunta a `localhost` o a una IP privada, el certificado no muestra el QR ni el enlace.
-- `VITE_CAMBIO_TELEFONO` controla la opción «Cambiar mi número» de «Mi perfil». Con `false` la opción se oculta; con cualquier otro valor, o si falta, se muestra. Después de cambiarla hay que volver a generar el build.
-
-- Vite carga `.env.local`.
-- Las variables `VITE_*` pueden quedar expuestas en el código del navegador: no colocar claves privadas ni credenciales de Firebase Admin.
-- `VITE_API_URL` incluye `/api`; los servicios agregan rutas como `/perfil`.
-- Reiniciar Vite después de modificar las variables.
-
-### Modo de prueba de Firebase
-
-Con `VITE_FIREBASE_AUTH_TESTING=true` y Vite en desarrollo, se activa la verificación de aplicación de prueba.
-
-Este modo:
-
-- Requiere números ficticios y códigos configurados en Firebase Console.
-- No envía SMS reales a esos números.
-- No sustituye Firebase por el antiguo simulador.
-- No demuestra el funcionamiento del reCAPTCHA real.
-
-El código restringe esta opción a `import.meta.env.DEV`. No se activa en una compilación de producción.
-
-La prueba de reCAPTCHA real con el modo de prueba desactivado sigue pendiente en un entorno autorizado.
-
-## Configuración del backend
-
-Crear `backend/.env` tomando como referencia `backend/.env.example`.
-
-Ejemplo:
-
-```env
-DATABASE_URL=postgresql://USUARIO:CONTRASENA@localhost:5432/BASE_DE_DESARROLLO
-FIREBASE_PROJECT_ID=tu-id-de-proyecto
-FRONTEND_ORIGIN=http://localhost:5173
-PORT=3000
-NODE_ENV=development
-FOTOS_DIR=C:/ruta/absoluta/fuera-del-repo/fotos
-GOOGLE_APPLICATION_CREDENTIALS=C:/ruta/absoluta/fuera-del-repo/cuenta-de-servicio.json
-```
-
-- El backend carga `.env` mediante dotenv; no carga automáticamente `.env.local` como Vite.
-- `DATABASE_URL` debe apuntar a la base autorizada.
-- `FIREBASE_PROJECT_ID` debe coincidir con el proyecto del frontend.
-- `FRONTEND_ORIGIN` debe coincidir exactamente con el origen de Vite, sin barra final.
-- `FOTOS_DIR` es la carpeta absoluta donde se guardan las fotos de perfil, fuera del repositorio y de cualquier carpeta pública. Es obligatoria y no tiene valor por defecto: si falta, las rutas de foto responden `503`.
-- `GOOGLE_APPLICATION_CREDENTIALS` apunta a la llave de una cuenta de servicio de Firebase, guardada fuera del repositorio. La necesita el cambio de teléfono por administrador; sin ella, esa ruta responde `503`. Cada persona genera su propia llave; no se comparten ni se suben al repositorio.
-- Reiniciar el backend después de modificar las variables.
-
-No subir archivos de entorno reales, contraseñas, tokens ni credenciales privadas al repositorio.
-
-## Migraciones
-
-Crear primero la base de datos y configurar su conexión.
-
-Para aplicar las migraciones, desde `backend`:
-
-```powershell
+```bash
 npm run migrate:up
 ```
 
-El repositorio tiene 9 migraciones en `backend/migrations`:
+Se aplican 9 migraciones en orden. `npm run migrate:down` revierte la última y, si es la inicial, borra las tablas: no se usa para arrancar el proyecto ni sobre una base con datos.
 
-| Migración | Cambio |
+### 4. Primer administrador y contenido inicial
+
+1. Inicia el backend y el frontend (paso 5), entra con un número de prueba y registra el nombre.
+2. Copia el *User UID* de esa cuenta en Firebase Console (*Authentication* → *Users*).
+3. Desde `backend`:
+
+```bash
+npm run crear-admin -- "UID_DEL_USUARIO"
+npm run cargar-categorias -- "UID_DEL_USUARIO"
+npm run cargar-contenido -- "UID_DEL_USUARIO"
+```
+
+Las cargas se ejecutan en una transacción y no duplican datos si se repiten.
+
+### 5. Ejecutar
+
+En dos terminales:
+
+```bash
+# Terminal 1
+cd backend
+npm run dev        # API en http://localhost:3000
+
+# Terminal 2
+cd frontend
+npm run dev        # Aplicación en http://localhost:5173
+```
+
+## Despliegue
+
+La versión en producción está en **https://vivatech.proyectos-ito.lat**, en un servidor privado virtual (VPS) de DigitalOcean con Ubuntu 24.04.
+
+| Componente | Configuración |
 |---|---|
-| `1792909072380_crear-esquema-inicial` | Esquema inicial |
-| `1793923200000_cursos-cierre-historial` | Fecha de cierre de cursos e historial de cursos retirados |
-| `1793923200001_registro-contenido-inicial` | Registro de la carga del contenido inicial |
-| `1793923200002_grupos-nombre-unico` | Índice único de nombres de grupo |
-| `1793923200003_cursos-titulo-unico` | Índice único de títulos de curso por categoría |
-| `1793923200004_certificados-duracion` | Duración en los certificados |
-| `1793923200005_curso-editores` | Permisos de edición de cursos |
-| `1793923200006_cambios-telefono` | Registro de cambios de teléfono |
-| `1793923200007_usuarios-foto` | Referencia de la foto de perfil |
+| Código | Clon del repositorio en `/srv/vivatech/app`, en la rama `main`, propiedad del usuario de sistema `vivatech`. |
+| Backend | Servicio de systemd `vivatech-api`, con su propio usuario de sistema sin acceso por consola. Escucha solo en `127.0.0.1:3000` y se reinicia solo si falla o si se reinicia el servidor. |
+| Variables | `/etc/vivatech/api.env` para la API y `/etc/vivatech/migraciones.env` para migraciones y scripts, ambas con permisos `0600` y fuera del repositorio. |
+| Frontend | Compilación de producción publicada en `/var/www/vivatech`. |
+| Nginx | Sirve el frontend, redirige `/api/` a `127.0.0.1:3000`, devuelve `index.html` en las rutas de React Router y limita por IP las solicitudes a la verificación pública de certificados. |
+| HTTPS | Certificado de Let's Encrypt con renovación automática (Certbot) y redirección de HTTP a HTTPS. |
+| PostgreSQL | Versión 18, solo accesible desde el propio servidor. Dos roles: uno dueño del esquema para migraciones y otro con permisos mínimos para la API. |
+| Fotos de perfil | Carpeta `/var/lib/vivatech/fotos`, accesible solo para el servicio de la API. |
+| Respaldos | Respaldo diario de la base de datos y de las fotos, con suma de verificación SHA-256. |
+| Firewall | UFW con solo SSH, HTTP y HTTPS abiertos; acceso SSH reforzado. |
+| Firebase | Dominio de producción agregado en *Authorized domains*. |
 
-Las migraciones de índices únicos revisan primero los datos y se detienen sin modificarlos si encuentran duplicados. Sin las migraciones más recientes, el perfil, la administración de usuarios y el detalle de grupo responden `503`; aplicar las migraciones antes de iniciar una versión nueva del backend.
+Para publicar una versión nueva, en el servidor y después de un respaldo:
 
-### Advertencia sobre la reversión
+```bash
+cd /srv/vivatech/app
+sudo -u vivatech git pull --ff-only
 
-```powershell
-npm run migrate:down
+cd backend
+sudo -u vivatech npm ci --omit=dev
+sudo -u vivatech env NODE_ENV=production DOTENV_CONFIG_PATH=/etc/vivatech/migraciones.env npm run migrate:up
+
+cd ../frontend
+sudo -u vivatech npm ci
+sudo -u vivatech npm run build
+sudo rsync -a --delete dist/ /var/www/vivatech/
+
+sudo systemctl restart vivatech-api
 ```
 
-revierte la última migración aplicada. La reversión de la migración inicial elimina las tablas del esquema de la aplicación y sus datos.
+En producción el frontend se compila con `frontend/.env.production.local`, que usa `VITE_API_URL=/api` y no activa el modo de prueba de Firebase, por lo que el reCAPTCHA es real.
 
-No ejecutarla para arrancar el proyecto, resolver errores de acceso ni sobre una base con información que deba conservarse.
-
-La edición de la migración inicial se acordó durante el prototipo, cuando no había datos reales. No debe utilizarse como estrategia de actualización de una base con datos reales.
-
-## Ejecución local
-
-Mantener dos terminales abiertas.
-
-### Backend
-
-Desde `backend`:
-
-```powershell
-npm run dev
-```
-
-Puerto predeterminado: `3000`.
-
-Para ejecutar sin nodemon:
-
-```powershell
-npm start
-```
-
-### Frontend
-
-Desde `frontend`:
-
-```powershell
-npm run dev
-```
-
-Abrir la dirección que indique Vite. Si utiliza un puerto distinto de `5173`, ajustar `FRONTEND_ORIGIN` en el backend y reiniciarlo.
+> **Consejo.** Antes de cada despliegue se guarda una copia del frontend publicado y un respaldo de la base. Si algo falla, se vuelve al commit anterior, se publica la copia del frontend y se reinicia el servicio; la base solo se restaura si los datos se dañaron.
 
 ## API
 
-La API se monta en `/api`. Salvo las rutas públicas indicadas, todas requieren:
+API REST montada en `/api`. Salvo las rutas públicas, todas requieren el encabezado:
 
 ```text
-Authorization: Bearer TOKEN_DE_FIREBASE
+Authorization: Bearer <token de Firebase>
 ```
 
-El frontend obtiene el token desde Firebase Authentication; no se almacena manualmente en `localStorage` ni debe imprimirse. El backend obtiene el UID del token verificado y el rol y el estado de la cuenta desde PostgreSQL: el cliente no concede permisos enviando un rol en el cuerpo o en los filtros. Una cuenta desactivada recibe `403 cuenta_desactivada` y un rol no permitido, `403 rol_no_autorizado`.
-
-### Rutas por área
-
-| Área | Rutas | Acceso |
+| Área | Rutas principales | Acceso |
 |---|---|---|
-| Diagnóstico | `GET /api/health` | Pública |
-| Perfil | `GET`, `POST` y `PATCH /api/perfil` | Persona autenticada (su propio perfil) |
-| Foto de perfil | `PUT` y `DELETE /api/perfil/foto` | Persona autenticada (su propia foto) |
-| Foto de otra persona | `GET /api/usuarios/:uid/foto` | La propia persona, el administrador o un maestro asignado a un grupo donde la persona es estudiante |
-| Búsqueda de estudiantes | `GET /api/estudiantes` | Maestro o administrador |
-| Administración de cuentas | `GET /api/admin/usuarios`; `PATCH /api/admin/usuarios/:uid/rol`, `/activo` y `/telefono` | Administrador |
-| Resumen y progreso | `GET /api/admin/resumen` y `GET /api/admin/progreso` | Administrador |
-| Permiso de edición de cursos | `GET` y `POST /api/admin/cursos/:idCurso/editores`; `DELETE /api/admin/cursos/:idCurso/editores/:uid` | Administrador |
-| Grupos | `GET` y `POST /api/grupos`; `GET`, `PATCH` y `DELETE /api/grupos/:idGrupo` | Maestro asignado o administrador (el maestro solo ve sus grupos) |
-| Estudiantes del grupo | `POST` y `DELETE /api/grupos/:idGrupo/estudiantes`; `POST /api/grupos/:idGrupo/estudiantes/retiros`; `DELETE /api/grupos/:idGrupo/estudiantes/:uid` | Maestro asignado o administrador |
-| Maestros del grupo | `POST /api/grupos/:idGrupo/maestros`; `DELETE /api/grupos/:idGrupo/maestros/:uid` | Administrador |
-| Mi grupo | `GET /api/mis-grupos` | Estudiante |
-| Cursos del estudiante | `GET /api/cursos-disponibles`; `GET /api/mis-cursos/en-curso` y `/terminados` | Estudiante |
-| Lecciones y progreso | `GET /api/lecciones/:idLeccion`; `PUT /api/lecciones/:idLeccion/progreso` | Estudiante |
-| Certificados | `POST /api/cursos/:idCurso/certificado`; `GET /api/mis-certificados` | Estudiante |
-| Verificación de certificados | `GET /api/certificados/verificar/:codigo` | Pública, sin token |
-| Consulta del editor | `GET /api/contenido`; `GET /api/contenido/cursos/:idCurso` | Maestro o administrador |
-| Categorías | `POST /api/categorias`; `PATCH` y `DELETE /api/categorias/:idCategoria`; `PUT /api/categorias/orden` | Administrador |
-| Cursos | `POST /api/cursos`; `PATCH` y `DELETE /api/cursos/:idCurso`; `POST /api/cursos/:idCurso/lecciones`; `PUT /api/cursos/:idCurso/orden-lecciones` | Maestro autor, maestro con permiso de edición o administrador |
-| Lecciones y pasos (editor) | `PATCH` y `DELETE /api/lecciones/:idLeccion`; `POST /api/lecciones/:idLeccion/pasos`; `PUT /api/lecciones/:idLeccion/orden-pasos`; `PATCH` y `DELETE /api/pasos/:idPaso` | Maestro autor, maestro con permiso de edición o administrador |
+| Diagnóstico | `GET /health` | Público |
+| Perfil y foto | `/perfil`, `/perfil/foto`, `/usuarios/:uid/foto` | Persona autenticada (foto ajena: administrador o su maestro) |
+| Cursos del estudiante | `/cursos-disponibles`, `/mis-cursos/en-curso`, `/mis-cursos/terminados`, `/mis-grupos` | Estudiante |
+| Lecciones y progreso | `GET /lecciones/:id`, `PUT /lecciones/:id/progreso` | Estudiante |
+| Certificados | `POST /cursos/:id/certificado`, `GET /mis-certificados` | Estudiante |
+| Verificación | `GET /certificados/verificar/:codigo` | Público (con límite de solicitudes por IP) |
+| Grupos | `/grupos`, `/grupos/:id/estudiantes`, `/grupos/:id/maestros` | Maestro asignado o administrador; maestros del grupo, solo administrador |
+| Contenido | `/contenido`, `/categorias`, `/cursos`, `/lecciones`, `/pasos` | Maestro autor, maestro con permiso o administrador; categorías, solo administrador |
+| Administración | `/admin/usuarios`, `/admin/resumen`, `/admin/progreso`, `/admin/cursos/:id/editores` | Administrador |
 
-`GET /api/mis-cursos` se quitó porque había quedado obsoleta y responde 404: el frontend usa `/api/cursos-disponibles`, `/api/mis-cursos/en-curso` y `/api/mis-cursos/terminados`.
-
-### Reglas principales
-
-- **Perfil:** nombre completo de 3 a 100 caracteres y apodo opcional de hasta 30; solo letras (incluidos acentos y ñ), espacios, apóstrofo y guion. Se guardan normalizados (espacios repetidos a uno y sin espacios externos). El apodo vacío se guarda como `NULL`. El perfil nuevo recibe el rol estudiante y estas rutas no permiten cambiar el rol ni el estado.
-- **Grupos:** nombre de 1 a 100 caracteres con letras, números, espacios y `- _ . , ( ) #`, y único en todo el sistema sin distinguir mayúsculas ni acentos (`409 grupo_duplicado`). Un grupo con estudiantes no se elimina (`409 grupo_con_participantes`). El retiro de estudiantes, uno, varios (hasta 100) o todos, conserva sus cuentas y su avance.
-- **Cursos:** título único dentro de la categoría sin contar los cursos retirados (`409 curso_duplicado`). El maestro con permiso de edición solo edita datos, lecciones y pasos; publicar, despublicar, trasladar, retirar o eliminar el curso responde `403 permiso_solo_edicion`. Retirar un curso conserva el historial del estudiante.
-- **Certificados:** el servidor revisa que el curso esté completo; el folio lo genera la base. La emisión repetida devuelve el certificado existente sin regenerarlo. `duracionMinutos` es la suma de la duración de las lecciones o `null` en certificados anteriores. La verificación pública devuelve solo nombre, curso, lecciones, folio, duración y fechas.
-- **Foto de perfil:** campo multipart `foto`, solo JPEG o WebP según el contenido real del archivo y hasta 307 200 bytes. Se guarda con nombre aleatorio en `FOTOS_DIR`, fuera de la carpeta pública; la base guarda solo la referencia. Desactivar una cuenta borra su foto.
-- **Cambio de teléfono por administrador:** número `+52` con 10 dígitos. El UID no cambia y se registra quién hizo el cambio, guardando solo los últimos 4 dígitos de cada número.
-- **Identificadores:** `idGrupo` y otros BIGINT se devuelven como cadena decimal; no convertirlos a `Number` en el cliente.
-- Las respuestas privadas usan `Cache-Control: no-store`. Los DELETE exitosos responden `204 No Content`, sin cuerpo.
-
-Los errores controlados utilizan:
+Los errores tienen un formato común:
 
 ```json
-{
-  "ok": false,
-  "mensaje": "Descripción del problema",
-  "codigo": "codigo_opcional"
-}
+{ "ok": false, "mensaje": "Descripción del problema", "codigo": "codigo_opcional" }
 ```
 
-| HTTP | Significado general |
+| HTTP | Significado |
 |---|---|
-| 400 | Datos inválidos (por ejemplo `nombre_invalido`, `nombre_grupo_invalido`, `telefono_invalido`) |
-| 401 | Autenticación ausente o rechazada |
-| 403 | Rol no autorizado, cuenta desactivada o acción no permitida |
-| 404 | Recurso inexistente o ajeno, con la misma respuesta para no revelar su existencia |
-| 409 | Conflicto: duplicados, curso incompleto o estado que no permite la operación |
-| 503 | El servicio (base de datos, disco o Firebase) no pudo completar la operación |
+| `400` | Datos inválidos |
+| `401` | Sin autenticación o token rechazado |
+| `403` | Rol no autorizado, cuenta desactivada o acción no permitida |
+| `404` | Recurso inexistente o ajeno |
+| `409` | Conflicto: duplicado, curso incompleto o estado que no permite la operación |
+| `429` | Demasiadas solicitudes de verificación desde la misma IP |
+| `503` | Base de datos, disco o Firebase no disponibles |
 
-Una falla de conexión no se interpreta como primer acceso.
+Las solicitudes de ejemplo de cada ruta están en la [colección de Bruno](docs/bruno/VivaTech%20API/).
 
-## Primer administrador
+## Seguridad y privacidad
 
-El script es una herramienta operativa de preparación inicial, no una ruta pública ni un sustituto de la gestión de roles que ya ofrece la interfaz administrativa.
+- **Sin contraseñas.** La identidad la verifica Firebase con código SMS y reCAPTCHA; el backend valida el token en cada solicitud.
+- **Autorización en el servidor.** Rol, estado y permisos se consultan en PostgreSQL. Una cuenta desactivada recibe `403` aunque tenga un token válido.
+- **Datos mínimos.** El número de celular no se guarda en la base de la aplicación. Los cambios de número solo registran los últimos 4 dígitos.
+- **Fotos protegidas.** Se validan por su contenido real (JPEG o WebP, hasta 300 KB), se guardan con nombre aleatorio fuera de la carpeta pública y solo las ven la persona, sus maestros y los administradores.
+- **Verificación pública acotada.** La página del certificado muestra nombre, curso, lecciones, folio y fechas; nunca el número de celular. Nginx limita las consultas por IP para evitar que se prueben folios de forma masiva.
+- **Mínimo privilegio en el servidor.** La API corre con un usuario de sistema propio y se conecta a PostgreSQL con un rol que no puede modificar el esquema.
+- **Respuestas privadas** con `Cache-Control: no-store`.
+- **Aviso de Privacidad** en `/aviso-de-privacidad`, con los derechos ARCO.
 
-Antes de utilizarlo:
+## Accesibilidad
 
-1. Acceder mediante Firebase.
-2. Registrar el perfil desde la interfaz.
-3. Obtener el UID del usuario en Firebase Authentication.
-4. Confirmar que se trata de la cuenta autorizada para la configuración inicial y que no participa en grupos.
+La plataforma se diseñó para personas adultas con poca experiencia digital:
 
-Desde `backend`:
+- Botones grandes, textos en lenguaje claro e instrucciones paso a paso.
+- Controles para aumentar o reducir el tamaño del texto en tres niveles.
+- Diseño adaptable probado desde 320 px de ancho y con zoom del navegador al 200 %.
+- Navegación con teclado, foco visible y diálogos que retienen el foco.
+- Etiquetas y anuncios para lectores de pantalla, revisados con Narrador de Windows en el flujo de acceso y con NVDA en títulos de página, vistas previas del editor y manejo del foco.
+- Colores con contraste revisado para texto normal (ver [Sistema de diseño](#sistema-de-diseño)).
 
-```powershell
-npm run crear-admin -- "UID_DEL_USUARIO"
+> **Importante.** Estas comprobaciones son parciales; el proyecto no declara conformidad completa con WCAG 2.2 AA.
+
+## Pruebas
+
+| Tipo | Cómo se ejecuta | Alcance |
+|---|---|---|
+| Automatizadas (backend) | `cd backend && npm test` | 57 archivos con `node:test` y alrededor de 2 900 casos: rutas, servicios, migraciones y scripts, con Firebase y PostgreSQL simulados. |
+| Estáticas (frontend) | `cd frontend && npm run lint && npm run build` | ESLint y compilación de producción. |
+| API manual | Colección de Bruno en `docs/bruno/VivaTech API/` | Escenarios numerados por área: acceso, grupos, progreso, editor, certificados, permisos, teléfono y fotos. |
+| Dispositivos reales | Navegador del celular | Instalación como aplicación, aviso sin conexión y lectura del QR desde otro teléfono, en Android y iPhone. |
+| Funcionales | Recorrido en el servidor de producción | Recorrido completo con los tres roles el 29 y 30 de noviembre de 2026, antes de la entrega. |
+
+## Metodología y flujo de trabajo
+
+El proyecto se desarrolló con **Scrum** y un modelo de prototipos, en **cuatro sprints** y una etapa de cierre.
+
+| Sprint | Objetivo | Fechas |
+|:---:|---|---|
+| **1** | Requerimientos, modelo de datos, repositorio en GitHub y diseño base | 12 al 18 de octubre |
+| **2** | Módulo de acceso: número de celular, código SMS, registro y navegación por rol | 21 al 26 de octubre |
+| **3** | Paneles del estudiante, el maestro y el administrador: cuentas, grupos y progreso | 26 de octubre al 2 de noviembre |
+| **4** | Lecciones, editor de contenido y certificados, más las observaciones de la revisión del 17 de noviembre (permisos de edición, cambio de teléfono y foto de perfil) | 3 al 26 de noviembre |
+| **Cierre** | Despliegue final, pruebas de regresión, integración en `main` y documentación | 27 al 30 de noviembre |
+
+Las tareas se registraron en GitHub Projects y cada *pull request* fue revisado por el otro integrante antes de aceptarse.
+
+**Ramas.** Cada cambio se hace en una rama propia (las más recientes usan el prefijo `funcionalidad/`), entra por *pull request* a `frontend` o `backend`, se integra en `integracion` para las pruebas conjuntas y llega a `main` cuando se acepta. `main` contiene la versión entregada y es la que está desplegada.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#cce5ff", "primaryTextColor": "#001d31", "primaryBorderColor": "#006194", "lineColor": "#006194", "fontFamily": "Segoe UI, Arial, sans-serif"}}}%%
+flowchart LR
+    F["rama del cambio"] -- "pull request" --> FE["frontend"]
+    F -- "pull request" --> BE["backend"]
+    FE --> I["integracion<br/>pruebas conjuntas"]
+    BE --> I
+    I -- "versión aceptada" --> M["main<br/>producción"]
 ```
 
-Sustituir el texto entre comillas por el UID real del usuario. No utilizar el identificador del proyecto ni escribir los signos `< >`.
+## Limitaciones conocidas
 
-El script cambia el rol de un perfil existente; no crea usuarios ni perfiles. Ejecutarlo solo como parte de la configuración inicial autorizada.
+- El envío de SMS reales depende del plan de Firebase; para pruebas en clase se usan números ficticios con código fijo.
+- La aplicación instalable no guarda contenido para usarse sin internet (no tiene *service worker*).
+- El paquete principal de JavaScript supera los 500 kB; Vite muestra un aviso al compilar.
+- Los certificados son constancias de participación sin validez oficial.
+- Las pruebas de accesibilidad y de carga son parciales; no se hicieron pruebas con usuarios finales a gran escala.
 
-El código actual no impone una única ejecución ni comprueba que sea el primer administrador de la base. Las restricciones de uso inicial y de ausencia de participaciones deben respetarse como precondiciones operativas; no asumir que el script aplica las mismas comprobaciones de las rutas administrativas.
+## Documentación
 
-No publicar su salida con datos de usuarios.
-
-## Categorías iniciales
-
-Las categorías aprobadas se cargan durante la preparación de la plataforma y no se crean desde la interfaz. Este comando necesita acceso autorizado al backend y a su configuración de PostgreSQL; el UID identifica al creador y no funciona como contraseña.
-
-Antes de utilizarlo:
-
-1. Aplicar las migraciones sobre la base autorizada.
-2. Contar con un perfil existente de administrador activo.
-3. Comprobar que la conexión corresponde al entorno donde se autoriza cargar los datos.
-
-Desde `backend`:
-
-```powershell
-npm run cargar-categorias -- "UID_DEL_ADMINISTRADOR"
-```
-
-Sustituir el marcador localmente. No guardar UID reales en scripts, documentación, capturas o archivos de entorno compartidos. El comando carga:
-
-| Nombre | Orden |
-|---|---:|
-| Banca móvil | 1 |
-| Pagos digitales | 2 |
-
-- El creador de las categorías nuevas es el administrador activo indicado.
-- Ambas categorías se procesan en una transacción. Durante la comprobación y carga se bloquean escrituras concurrentes sobre `categorias`; no se presenta este mecanismo como patrón general para las operaciones habituales.
-- Si ya existe una categoría con el nombre y orden esperados, se conserva sin actualizar su autoría ni los demás campos.
-- Si falta una categoría y el estado existente es compatible, se inserta únicamente la faltante.
-- Si un nombre corresponde a otro orden, un orden está ocupado por otro nombre o existen coincidencias incompatibles, se rechaza la carga y se solicita revertir la transacción, sin sobrescribir esos datos.
-- Una ejecución inicial sobre categorías vacías informa `Creadas: 2. Ya existentes: 0.`; una repetición compatible informa `Creadas: 0. Ya existentes: 2.`.
-- El comando sin UID muestra su uso y termina con código de salida 1. Una cuenta inexistente, desactivada o sin rol de administrador se rechaza.
-- La carga no crea ni publica cursos o lecciones y no genera progreso. No ejecutar migraciones destructivas para repetirla.
-
-## Contenido inicial
-
-Después de cargar las categorías, el contenido educativo inicial (4 cursos publicados con 15 lecciones y 82 pasos) se carga desde `backend`:
-
-```powershell
-npm run cargar-contenido -- "UID_DEL_ADMINISTRADOR"
-```
-
-Se aplican las mismas precauciones que en las categorías: migraciones aplicadas, administrador activo, conexión a la base autorizada y UID sustituido localmente. La carga se registra en la base y se ejecuta en una transacción; si encuentra un título de curso repetido, se detiene y revierte sin modificar datos.
-
-## Comprobaciones y pruebas
-
-### Frontend
-
-Desde `frontend`:
-
-```powershell
-npm run lint
-npm run build
-npm audit
-```
-
-La compilación genera `frontend/dist`, que no debe incluirse en el repositorio. La última comprobación registrada (22 de noviembre de 2026, Node.js 24.18.0) reportó lint sin errores y compilación correcta, con el aviso conocido de Vite por un archivo JavaScript mayor de 500 kB (563 kB).
-
-La última ejecución de `npm audit` registrada en el frontend (21 de noviembre de 2026) reportó 0 vulnerabilidades. El resultado de auditoría mencionado en la sección del override corresponde a evidencia histórica y no garantiza el estado actual de las dependencias.
-
-### Backend
-Las pruebas utilizan Firebase y PostgreSQL simulados según el archivo; las del script de categorías inyectan un pool simulado. Comprueban validaciones, respuestas, parámetros y orden de consultas, confirmación o reversión solicitada y liberación de conexiones. No ejecutan migraciones ni la colección de Bruno y no sustituyen las pruebas con servicios reales.
-
-Un `ROLLBACK` solicitado a un cliente simulado no demuestra la reversión real de PostgreSQL. Los cambios simulados de permisos no prueban concurrencia real. Las comprobaciones sobre el texto SQL y las filas simuladas no recalculan agregados en una base real. El comando operativo completo de categorías y su entorno tampoco quedan cubiertos solo por las pruebas de su función exportada.
-
-### Pruebas manuales realizadas
-
-Las pruebas de esta sección fueron ejecutadas y reportadas por el desarrollador; no se atribuyen al asistente. Son escenarios seleccionados, no una ejecución automática completa de todos los recorridos.
-
-Antecedentes de acceso y perfiles del sprint 2:
-
-- Acceso con los tres roles.
-- Primer acceso, validación y registro del perfil.
-- Acceso de una persona con perfil existente.
-- Código incorrecto y posterior confirmación correcta.
-- Reenvío y cambio de número.
-- Recuperación y cierre de sesión.
-- Restricción de rutas de interfaz sin sesión.
-- Cuenta desactivada y posterior reactivación.
-- Recuperación mediante reintento tras detener y reiniciar el backend.
-- Uso con teclado.
-- Zoom del navegador al 200 %.
-- Redistribución de los pasos de acceso a 320 píxeles CSS.
-- Identificación de controles y anuncios de errores con Narrador de Windows.
-
-Verificaciones de API y conexión del sprint 3:
-
-- Categorías: carga inicial, repetición sin duplicados, rechazo de UID inexistente o cuenta sin rol de administrador, conflicto de datos y restauración de los datos temporales.
-- Grupos: creación por administrador y maestro, autoasignación del maestro, listado por asignación, renombrado, validaciones y rechazo de grupo ajeno.
-- Participantes: asignación por rol permitido, rechazo de duplicados, cuentas inexistentes, roles incorrectos y UID ausente; retiro y asignación inexistente.
-- Estudiantes desactivados conservados en el detalle consultado por API y bloqueo de eliminación del grupo con estudiantes activos o desactivados.
-- Maestros: asignación y retiro exclusivamente administrativos, conservación de la asignación al desactivar la cuenta, retiro de maestro desactivado y pérdida de acceso después de retirarlo y reactivarlo.
-- Resumen contrastado con PostgreSQL; búsqueda, filtros y paginación de las rutas administrativas.
-- Con dos cursos y cuatro lecciones temporales: exclusión de lección borrador y de lección publicada en curso borrador, dos lecciones consideradas, una finalización y última actividad de una lección visible en progreso.
-- Registros excluidos con fechas posteriores no alteraron la última actividad considerada.
-- Estudiante en dos grupos sin duplicación del progreso o de finalizaciones en el resumen; consistencia con el detalle de grupo.
-- Retiro de asignaciones con conservación comprobada de los cuatro registros temporales de progreso y consulta general del estudiante sin grupos.
-- Desde las pantallas conectadas: lectura de cuentas, filtros y búsqueda, estado vacío, desactivación/reactivación, cambio temporal de rol y retirada del resultado que deja de cumplir el filtro.
-- Actualización del resumen y visibilidad del estudiante desactivado en Progreso; restauración posterior del estado activo y rol de las cuentas.
-- Caída temporal del backend y recuperación mediante Reintentar, sin tratar el error como una consulta vacía exitosa.
-- Paginación de Cuentas y Progreso con 21 perfiles ficticios: 20 resultados en Página 1 y uno en Página 2, sin duplicados, retorno y reinicio a Página 1 al buscar.
-- Desde las pantallas: creación, persistencia y renombrado del grupo, búsqueda y asignación de participantes, bloqueo visual de eliminación con estudiantes, acceso del maestro y pérdida de acceso al retirar su asignación.
-- Retiro de estudiante por maestro, retiro de maestro activo por administrador y eliminación del grupo vacío, sin mostrar errores al procesar respuestas vacías. No se registró una comprobación directa en Network del HTTP 204 durante esos recorridos de navegador.
-- Limpieza verificada de los cursos, lecciones, progresos, grupos, asignaciones y perfiles ficticios utilizados; categorías y cuentas originales conservadas.
-
-Comprobaciones de accesibilidad y navegador durante la conexión:
-
-- En Cuentas, diálogo de desactivación cancelado con teclado: foco visible, entrada al diálogo, contención con Tab y Shift+Tab, cierre con Escape y retorno al botón que lo abrió.
-- Cuentas con zoom del navegador al 200 %, sin pérdida de contenido o funcionalidad reportada.
-- Cuentas a 320 píxeles CSS de ancho, con redistribución y controles accesibles reportados. No se generaliza ese resultado a todas las pantallas.
-- Consola sin errores nuevos tras limpiar mensajes, recargar y realizar la consulta de Cuentas revisada.
-
-Estas comprobaciones son evidencia parcial y no constituyen una evaluación completa de conformidad WCAG 2.2 AA. La verificación ampliada con lector de pantalla de los recorridos nuevos sigue pendiente; la evidencia de Narrador del sprint 2 no se presenta como una prueba nueva de los paneles.
-
-Limitaciones de esta evidencia:
-
-- Las variantes concretas de algunas pruebas de desplazamiento de API no se registraron; no se atribuye una variante específica. La navegación integrada de Cuentas y Progreso con 21 perfiles sí se comprobó de forma explícita.
-- Faltan varias páginas en los buscadores de participantes, especialmente con candidatos maestros desactivados entre resultados.
-- Falta comprobar desde la interfaz conectada el estudiante desactivado en el detalle de grupo. Su conservación sí se verificó previamente por API.
-- La consulta general incluyó un estudiante desactivado sin progreso educativo; falta ese escenario con progreso existente y la verificación del criterio de rol actual mediante datos de progreso y cambio de rol.
-- La normalización de espacios del filtro de rol tiene pruebas simuladas; no se reportó una comprobación manual específica de esa variante.
-- Las reversiones, interrupciones y concurrencia reales, y las validaciones completas de producción, no quedan acreditadas por estas pruebas locales.
-
-### Rutas de diagnóstico
-
-- `/api/health`: disponibilidad básica del servidor.
-- `/api/db-check`: comprobación de conexión con PostgreSQL.
-- `/api/auth-check`: comprobación del token de Firebase.
-
-Las dos últimas solo se registran cuando `NODE_ENV` es distinto de `production`.
-
-Se comprobó localmente que en modo producción `/api/health` responde y las dos rutas de diagnóstico devuelven 404. Esto no equivale a validar un despliegue completo de producción.
-
-## Colección manual de Bruno
-
-La colección está en `docs/bruno/VivaTech API/`, con su archivo `opencollection.yml`. Abrir esa carpeta como colección existente en Bruno; no es necesario copiar sus solicitudes a otra colección ni ejecutar todos los escenarios para consultar su organización.
-
-Organización de las solicitudes guardadas:
-
-| Carpeta o escenario | Numeración |
+| Documento | Contenido |
 |---|---|
-| Autenticación, perfiles y autorización | 1 a 61 |
-| Paneles, grupos y consulta de progreso | 62 a 153 |
-| Lecciones y progreso | 160 a 201 |
-| Editor de contenido | 202 a 315 (sin 305) |
-| Certificados | 316 a 326 y 383 a 386 |
-| Verificación Correccion de los Grupos | 327 a 382 |
-| Validación de caracteres | 387 a 406 |
-| Permiso de edición | 407 a 438 |
-| Cambio de teléfono | 439 a 452 |
-| Foto de perfil | 453 a 480 |
+| [Ejemplos de contenido](docs/contenido/) | Cursos, lecciones y pasos de ejemplo en formato JSON. |
+| [Colección de Bruno](docs/bruno/VivaTech%20API/) | Solicitudes de la API organizadas por área. |
 
-La numeración identifica escenarios y conserva la continuidad entre sprints; las carpetas los agrupan por propósito. Dentro de un recorrido puede ser necesario usar solicitudes anteriores para preparar o restaurar cuentas y grupos. Las consultas SQL manuales y las comprobaciones de interfaz no se cuentan como solicitudes adicionales de Bruno.
+## Equipo
 
-### Variables y secretos locales
+| Integrante | Rol en Scrum | Responsabilidades |
+|---|---|---|
+| **Mendez Garcia Angel De Jesus** | Product Owner y desarrollador | Requerimientos, backend, base de datos, integración y despliegue. |
+| **Mendoza Jimenez Melody Nathalie** | Scrum Master y desarrolladora | Coordinación, diseño de la interfaz, frontend, contenido educativo y manual de usuario. |
 
-Configurar los valores en cada computadora sin publicar tokens ni datos personales. Los archivos compartidos deben conservar referencias a variables, no valores reales de autenticación.
+## Licencia
 
-| Referencia | Uso |
-|---|---|
-| `{{baseUrl}}` | Origen local del backend, por ejemplo `http://localhost:3000`; las solicitudes de la colección agregan `/api` |
-| `{{tokenAdministrador}}` | Token vigente de la cuenta ficticia de administrador |
-| `{{tokenEstudiante}}` | Token vigente de la cuenta ficticia de estudiante |
-| `{{tokenMaestro}}` | Token vigente de la cuenta ficticia de maestro (antes `tokenNuevo`) |
-| `{{uidEstudiante}}` | UID de la cuenta ficticia de estudiante |
-| `{{uidMaestro}}` | UID de la cuenta ficticia de maestro (antes `uidNuevo`) |
-| `{{idGrupoAdministradorPrueba}}` | Identificador actual del grupo administrativo del escenario; en la comparación de progreso por grupos corresponde al grupo A preparado para esa prueba |
-| `{{idGrupoMaestroPrueba}}` | Identificador actual del grupo creado por el maestro en los escenarios que lo requieren |
+Proyecto académico desarrollado en el Instituto Tecnológico de Oaxaca para la materia Gestión de Proyectos de Software. No se distribuye con una licencia de código abierto; para reutilizar el código o el contenido, contacta a los autores.
 
-`baseUrl` de Bruno no tiene el mismo formato que `VITE_API_URL`: esta última incluye `/api`. Evitar duplicar ese segmento. Guardar los tokens en el mecanismo de secretos locales de Bruno, no en variables versionadas, scripts ni capturas compartidas. Mantener también los UID reales fuera de los archivos compartidos.
+---
 
-Los tokens deben corresponder a cuentas registradas con el rol y estado previstos. Un 401 por token vencido no demuestra un rechazo por rol. Para solicitudes sin token, revisar que no exista un encabezado Authorization habilitado ni autenticación heredada que altere el escenario.
-
-### Preparación y ejecución por escenarios
-
-Las solicitudes almacenadas no constituyen una suite de aserciones automáticas ni preparan los datos por sí solas. El estado HTTP incluido en el nombre es una expectativa que debe contrastarse con la respuesta y con las condiciones de la base.
-
-1. Confirmar que el backend utiliza una base local autorizada y las cuentas son ficticias.
-2. Revisar la solicitud completa: método, URL, parámetros de consulta, autenticación y cuerpo. `buscar`, `rol`, `limite` y `desplazamiento` son parámetros de URL, no encabezados.
-3. Preparar únicamente los registros que necesita el escenario y guardar sus identificadores. Actualizar las referencias locales con los ID devueltos al crear grupos; no reutilizar los de una prueba anterior que ya se limpió.
-4. Ejecutar las solicitudes pertinentes una por una y registrar estado, cuerpo y verificaciones de datos, sin compartir credenciales.
-5. Restaurar roles y estados de las cuentas modificadas. Retirar asignaciones temporales antes de eliminar sus grupos y verificar que perfiles y progreso se conserven cuando corresponda.
-6. Verificar la limpieza y el estado final de las cuentas antes de iniciar otro escenario.
-
-No ejecutar la colección completa indiscriminadamente: hay solicitudes que crean perfiles, cambian roles o estados, asignan participantes y eliminan grupos. Una creación exitosa no debe repetirse para inspeccionar su respuesta: los nombres de grupo no son únicos y podría crear otro registro. Repetir un registro de perfil o retirar una asignación ya eliminada tampoco conserva la misma respuesta esperada.
-
-Las pruebas con cuentas desactivadas requieren desactivar temporalmente la cuenta ficticia correcta mediante un administrador, verificar las consultas y reactivarla al terminar. No utilizar el administrador principal como destinatario ni modificar una cuenta real para preparar el escenario. La solicitud 78 necesita un estudiante asignado antes de intentar eliminar el grupo; después debe retirarse esa asignación para completar la limpieza.
-
-### Escenarios con progreso educativo temporal
-
-Las solicitudes de resumen y progreso con contenido requieren una preparación autorizada independiente. El conjunto manual utilizado fue:
-
-- Dos cursos: uno publicado y otro borrador.
-- Dos lecciones publicadas dentro del curso publicado, una con progreso completado y otra en progreso.
-- Una lección borrador en el curso publicado y una publicada en el curso borrador, ambas con progreso completado que debe excluirse.
-- Fechas de actualización controladas: la actividad considerada más reciente pertenece a la lección visible en progreso; los registros excluidos tienen fechas posteriores.
-- Dos grupos con el mismo estudiante, para comprobar una sola finalización en el resumen y una sola aparición en progreso general con ambos nombres de grupo.
-
-Sobre una base sin otro contenido considerado, la preparación debe producir dos lecciones visibles, una finalización y la última actividad de la lección visible en progreso. Retirar todas las asignaciones mantiene el progreso del estudiante sin grupos; solo después de comprobarlo se retiran los registros educativos temporales.
-
-La limpieza respeta las claves foráneas: retirar asignaciones y grupos; eliminar únicamente los progresos preparados, después sus lecciones y finalmente sus cursos. Conservar las categorías y cuentas originales. No usar migraciones destructivas ni borrados generales. Si se preparan perfiles ficticios exclusivamente para paginación, su retiro se limita a sus identificadores reservados y autorizados; no constituye una función de eliminación de usuarios de la plataforma.
-
-La preparación no está automatizada mediante semillas o scripts compartidos. No asumir que los ID de cursos y lecciones de una ejecución anterior siguen disponibles. Comprobar títulos, relaciones y estado antes de insertar o limpiar, y revertir una transacción si sus filas afectadas no coinciden con las esperadas.
-
-### Alcance de las solicitudes guardadas
-
-Los escenarios se ejecutaron manualmente durante las actividades y después se guardaron o reorganizaron como archivos. Se verificó su carga visual en Bruno, pero no se reportó una nueva ejecución completa de esos archivos después de guardarlos. La solicitud 127 conserva una variante de búsqueda por fragmento sin espacios que no se volvió a ejecutar exactamente como quedó almacenada.
-
-La aceptación de resultados depende de la preparación actual y de las comprobaciones realizadas, no del nombre o la cantidad de archivos. Los resultados históricos no garantizan el funcionamiento de todos los escenarios sobre una versión futura.
-
-## Dependencias: override temporal
-
-El frontend incluye un override de `@grpc/grpc-js` a `1.13.6`, limitado a la dependencia de `@firebase/firestore`.
-
-Se agregó para corregir las alertas de seguridad observadas al instalar Firebase. La aplicación utiliza Firebase Authentication, no Firestore como base de datos.
-
-Después del ajuste se reportaron:
-
-- Auditoría del frontend sin vulnerabilidades conocidas.
-- Lint y compilación satisfactorios.
-- Pruebas manuales de autenticación satisfactorias.
-
-Revisar este override al actualizar Firebase. No conservarlo indefinidamente sin reevaluar su necesidad y compatibilidad.
-
-
-
+<div align="center">
+<sub><b>Viva Tech</b> · Instituto Tecnológico de Oaxaca · Ingeniería en Sistemas Computacionales · 2026</sub>
+</div>
