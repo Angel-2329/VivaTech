@@ -188,7 +188,8 @@ function PasoCodigo({
         </span>
         <div className="vt-alert__content">
           <p>
-            Te enviamos un código al <strong>+52 {formatearTelefono(telefono)}</strong>
+            Te mandamos un mensaje de texto al <strong>+52 {formatearTelefono(telefono)}</strong> con un código de 6
+            números.
           </p>
           <button
             type="button"
@@ -209,7 +210,8 @@ function PasoCodigo({
           Código de seguridad (6 números)
         </label>
         <p id={`${id}-ayuda`} className="vt-field-help">
-          Revisa la aplicación de mensajes de texto de tu celular.
+          Abre la aplicación de Mensajes de tu celular (no es WhatsApp). Busca el mensaje más nuevo y escribe aquí los 6
+          números.
         </p>
         <input
           ref={codigoRef}

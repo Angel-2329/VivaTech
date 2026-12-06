@@ -140,8 +140,8 @@ function PasoTelefono({
           <span className="vt-field-required">Obligatorio</span>
         </label>
         <p id={`${id}-ayuda`} className="vt-field-help">
-          Usa el número donde puedas recibir mensajes de texto (SMS) en este momento. Ejemplo:
-          951 123 4567.
+          A este número te vamos a mandar un mensaje de texto con un código de 6 números para entrar. Ten tu
+          celular a la mano. Ejemplo: 951 123 4567.
         </p>
 
         <div className="vt-input-group" data-invalid={errores.telefono ? 'true' : undefined}>
@@ -233,7 +233,7 @@ function PasoTelefono({
           disabled={enviando}
           aria-describedby={`${id}-nota`}
         >
-          {enviando ? 'Enviando código…' : 'Enviar código por SMS'}
+          {enviando ? 'Enviando código…' : 'Mandarme el código'}
           <span className="vt-icon" aria-hidden="true">
             arrow_forward
           </span>

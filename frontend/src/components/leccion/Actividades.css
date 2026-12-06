@@ -71,3 +71,40 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Ayuda progresiva: después de 2 errores se marca la respuesta correcta */
+.marca-ayuda {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.4rem;
+  border-radius: var(--vt-radius-full);
+  background-color: var(--vt-action);
+  color: var(--vt-on-primary);
+  font-family: var(--vt-font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  animation: marca-ayuda-latido 1.2s ease-in-out infinite;
+}
+
+.marca-ayuda .vt-icon {
+  font-size: 1.25rem;
+}
+
+.opciones__boton.is-sugerida {
+  border-color: var(--vt-action);
+  box-shadow: 0 0 0 2px var(--vt-action);
+}
+
+@keyframes marca-ayuda-latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marca-ayuda {
+    animation: none;
+  }
+}

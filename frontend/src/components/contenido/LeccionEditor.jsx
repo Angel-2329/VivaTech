@@ -52,7 +52,7 @@ function LeccionEditor({
     <li className="vt-card vt-stack editor__leccion">
       <div className="vt-stack vt-stack-sm">
         <p className="vt-body-sm vt-text-muted">
-          Lección {posicion + 1} · {leccion.duracionEstimadaMinutos} min · {plural(total, 'paso', 'pasos')}
+          Módulo {posicion + 1} · {leccion.duracionEstimadaMinutos} min · {plural(total, 'actividad', 'actividades')}
         </p>
         <h2 className="vt-headline-sm">{leccion.titulo}</h2>
         <p>{leccion.objetivo}</p>
@@ -78,19 +78,19 @@ function LeccionEditor({
             disabled={bloqueado}
           >
             Editar datos
-            <span className="vt-visually-hidden"> de la lección {leccion.titulo}</span>
+            <span className="vt-visually-hidden"> del módulo {leccion.titulo}</span>
           </button>
           {!estructuraBloqueada && (
             <>
               <BotonMover
                 direccion="subir"
-                que={`la lección ${leccion.titulo}`}
+                que={`el módulo ${leccion.titulo}`}
                 disabled={bloqueado || posicion === 0}
                 onClick={() => onMoverLeccion(leccion, posicion - 1)}
               />
               <BotonMover
                 direccion="bajar"
-                que={`la lección ${leccion.titulo}`}
+                que={`el módulo ${leccion.titulo}`}
                 disabled={bloqueado || posicion === totalLecciones - 1}
                 onClick={() => onMoverLeccion(leccion, posicion + 1)}
               />
@@ -100,7 +100,7 @@ function LeccionEditor({
                 onClick={() => onEliminarLeccion(leccion)}
                 disabled={bloqueado}
               >
-                Eliminar lección
+                Eliminar módulo
                 <span className="vt-visually-hidden"> {leccion.titulo}</span>
               </button>
             </>
@@ -112,7 +112,7 @@ function LeccionEditor({
         <FormularioLeccion
           leccionInicial={leccion}
           soloTextos={estructuraBloqueada}
-          textoBoton="Guardar lección"
+          textoBoton="Guardar módulo"
           onGuardar={async (datos) => {
             await onGuardarLeccion(leccion, datos)
             cerrar()
@@ -122,14 +122,14 @@ function LeccionEditor({
       )}
 
       {total === 0 ? (
-        <p className="vt-body-sm vt-text-muted">Esta lección todavía no tiene pasos.</p>
+        <p className="vt-body-sm vt-text-muted">Este módulo todavía no tiene actividades.</p>
       ) : (
-        <ol className="vt-stack vt-stack-sm editor__pasos" aria-label={`Pasos de ${leccion.titulo}`}>
+        <ol className="vt-stack vt-stack-sm editor__pasos" aria-label={`Actividades de ${leccion.titulo}`}>
           {leccion.pasos.map((paso, numero) => (
             <li key={paso.idPaso} className="vt-stack vt-stack-sm editor__paso">
               <div className="vt-stack vt-stack-sm">
                 <p className="vt-label-lg">
-                  Paso {numero + 1} · {TIPOS_ACTIVIDAD[paso.actividad.tipo]}
+                  Actividad {numero + 1} · {TIPOS_ACTIVIDAD[paso.actividad.tipo]}
                 </p>
                 <p className="editor__resumen-paso">{paso.instruccion}</p>
               </div>
@@ -145,7 +145,7 @@ function LeccionEditor({
                       disabled={bloqueado}
                     >
                       Editar
-                      <span className="vt-visually-hidden"> el paso {numero + 1}</span>
+                      <span className="vt-visually-hidden"> la actividad {numero + 1}</span>
                     </button>
                   )}
                   <button
@@ -160,19 +160,19 @@ function LeccionEditor({
                       visibility
                     </span>
                     {esAbierto('vista', paso.idPaso) ? 'Ocultar vista previa' : 'Vista previa'}
-                    <span className="vt-visually-hidden"> del paso {numero + 1}</span>
+                    <span className="vt-visually-hidden"> de la actividad {numero + 1}</span>
                   </button>
                   {!estructuraBloqueada && (
                     <>
                       <BotonMover
                         direccion="subir"
-                        que={`el paso ${numero + 1}`}
+                        que={`la actividad ${numero + 1}`}
                         disabled={bloqueado || numero === 0}
                         onClick={() => onMoverPaso(leccion, paso, numero - 1)}
                       />
                       <BotonMover
                         direccion="bajar"
-                        que={`el paso ${numero + 1}`}
+                        que={`la actividad ${numero + 1}`}
                         disabled={bloqueado || numero === total - 1}
                         onClick={() => onMoverPaso(leccion, paso, numero + 1)}
                       />
@@ -183,7 +183,7 @@ function LeccionEditor({
                         disabled={bloqueado}
                       >
                         Eliminar
-                        <span className="vt-visually-hidden"> el paso {numero + 1}</span>
+                        <span className="vt-visually-hidden"> la actividad {numero + 1}</span>
                       </button>
                     </>
                   )}
@@ -197,7 +197,7 @@ function LeccionEditor({
                   pasoInicial={paso}
                   numero={numero + 1}
                   soloTextos={estructuraBloqueada}
-                  textoBoton="Guardar paso"
+                  textoBoton="Guardar actividad"
                   onGuardar={async (datos) => {
                     await onGuardarPaso(paso, datos)
                     cerrar()
@@ -223,11 +223,11 @@ function LeccionEditor({
               <span className="vt-icon" aria-hidden="true">
                 add
               </span>
-              Agregar paso
+              Agregar actividad
               <span className="vt-visually-hidden"> a {leccion.titulo}</span>
             </button>
           </div>
-          {total >= MAX_PASOS && <p className="vt-btn-hint">Una lección puede tener hasta {MAX_PASOS} pasos.</p>}
+          {total >= MAX_PASOS && <p className="vt-btn-hint">Un módulo puede tener hasta {MAX_PASOS} actividades.</p>}
         </div>
       )}
 
@@ -235,7 +235,7 @@ function LeccionEditor({
         <FormularioPaso
           numero={total + 1}
           soloTextos={false}
-          textoBoton="Agregar paso"
+          textoBoton="Agregar actividad"
           onGuardar={async (datos) => {
             await onCrearPaso(leccion, datos)
             cerrar()

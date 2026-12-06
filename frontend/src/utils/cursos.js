@@ -22,6 +22,6 @@ export function rutaLeccion(idLeccion) {
 }
 
 export function textoDuracion(curso) {
-  const lecciones = plural(curso.totalLecciones, 'lección', 'lecciones')
+  const lecciones = plural(curso.totalLecciones, 'módulo', 'módulos')
   return curso.duracionTotalMinutos ? `${lecciones} · ${curso.duracionTotalMinutos} min aprox.` : lecciones
 }

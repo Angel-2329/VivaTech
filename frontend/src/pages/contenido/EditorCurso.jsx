@@ -159,7 +159,7 @@ function EditorCurso() {
 
   if (cargando || error || !curso) {
     return (
-      <PlantillaPanel titulo="Editar lecciones" regresarA={rutaContenido} textoRegresar="Regresar a Contenido">
+      <PlantillaPanel titulo="Editar módulos" regresarA={rutaContenido} textoRegresar="Regresar a Contenido">
         {cargando && <EstadoCarga texto="Cargando el curso…" />}
         {error && <EstadoError error={error} onReintentar={reintentar} titulo="No pudimos abrir el curso" />}
       </PlantillaPanel>
@@ -175,7 +175,7 @@ function EditorCurso() {
   return (
     <PlantillaPanel
       titulo={curso.titulo}
-      descripcion="Lecciones y pasos del curso"
+      descripcion="Módulos y actividades del curso"
       regresarA={rutaContenido}
       textoRegresar="Regresar a Contenido"
     >
@@ -194,11 +194,11 @@ function EditorCurso() {
       <MensajeExito texto={mensaje} enfoqueRef={mensajeRef} />
 
       {curso.lecciones.length === 0 ? (
-        <EstadoVacio icono="menu_book" titulo="Este curso todavía no tiene lecciones">
-          {!estructuraBloqueada && <p>Agrega la primera con el botón "Agregar lección".</p>}
+        <EstadoVacio icono="menu_book" titulo="Este curso todavía no tiene módulos">
+          {!estructuraBloqueada && <p>Agrega la primera con el botón "Agregar módulo".</p>}
         </EstadoVacio>
       ) : (
-        <ol className="vt-stack editor__lecciones" aria-label="Lecciones del curso">
+        <ol className="vt-stack editor__lecciones" aria-label="Módulos del curso">
           {curso.lecciones.map((leccion, posicion) => (
             <LeccionEditor
               key={leccion.idLeccion}
@@ -209,27 +209,27 @@ function EditorCurso() {
               estructuraBloqueada={estructuraBloqueada}
               bloqueado={bloqueado}
               onGuardarLeccion={(actual, datos) =>
-                guardarFormulario(() => actualizarLeccion(actual.idLeccion, datos, usuario), `Se guardó la lección "${datos.titulo ?? actual.titulo}".`)
+                guardarFormulario(() => actualizarLeccion(actual.idLeccion, datos, usuario), `Se guardó el módulo "${datos.titulo ?? actual.titulo}".`)
               }
               onMoverLeccion={(actual, nuevaPosicion) =>
                 ejecutarOrden(
                   () => ordenarLecciones(curso.idCurso, moverId(idsLecciones, actual.idLeccion, nuevaPosicion), usuario),
-                  `"${actual.titulo}" ahora es la lección ${nuevaPosicion + 1}.`,
+                  `"${actual.titulo}" ahora es el módulo ${nuevaPosicion + 1}.`,
                 )
               }
               onEliminarLeccion={(actual) => {
                 setErrorDialogo('')
                 setDialogo({
-                  titulo: `¿Eliminar la lección "${actual.titulo}"?`,
+                  titulo: `¿Eliminar el módulo "${actual.titulo}"?`,
                   contenido: <p>Se borrarán también sus {actual.pasos.length} pasos. Esta acción no se puede deshacer.</p>,
                   textoConfirmar: 'Sí, eliminar',
                   peligro: true,
                   accion: () => eliminarLeccion(actual.idLeccion, usuario),
-                  textoExito: `Se eliminó la lección "${actual.titulo}".`,
+                  textoExito: `Se eliminó el módulo "${actual.titulo}".`,
                 })
               }}
               onCrearPaso={(actual, paso) =>
-                guardarFormulario(() => crearPaso(actual.idLeccion, paso, usuario), `Se agregó un paso a "${actual.titulo}".`)
+                guardarFormulario(() => crearPaso(actual.idLeccion, paso, usuario), `Se agregó una actividad a "${actual.titulo}".`)
               }
               onGuardarPaso={(paso, datos) => guardarFormulario(() => actualizarPaso(paso.idPaso, datos, usuario), 'Se guardó el paso.')}
               onMoverPaso={(actual, paso, nuevaPosicion) =>
@@ -244,18 +244,18 @@ function EditorCurso() {
                       ),
                       usuario,
                     ),
-                  `El paso ahora es el número ${nuevaPosicion + 1}.`,
+                  `La actividad ahora es la número ${nuevaPosicion + 1}.`,
                 )
               }
               onEliminarPaso={(actual, paso, numero) => {
                 setErrorDialogo('')
                 setDialogo({
-                  titulo: `¿Eliminar el paso ${numero + 1} de "${actual.titulo}"?`,
+                  titulo: `¿Eliminar la actividad ${numero + 1} de "${actual.titulo}"?`,
                   contenido: <p>Esta acción no se puede deshacer.</p>,
                   textoConfirmar: 'Sí, eliminar',
                   peligro: true,
                   accion: () => eliminarPaso(paso.idPaso, usuario),
-                  textoExito: `Se eliminó el paso ${numero + 1}.`,
+                  textoExito: `Se eliminó la actividad ${numero + 1}.`,
                 })
               }}
             />
@@ -276,7 +276,7 @@ function EditorCurso() {
               <span className="vt-icon" aria-hidden="true">
                 add
               </span>
-              Agregar lección
+              Agregar módulo
             </button>
           </div>
           {curso.lecciones.length >= MAX_LECCIONES && (
@@ -288,12 +288,12 @@ function EditorCurso() {
       {agregandoLeccion && (
         <section className="vt-stack vt-stack-sm" aria-labelledby="titulo-nueva-leccion">
           <h2 id="titulo-nueva-leccion" className="vt-headline-sm">
-            Nueva lección
+            Nuevo módulo
           </h2>
           <FormularioLeccion
-            textoBoton="Agregar lección"
+            textoBoton="Agregar módulo"
             onGuardar={async (datos) => {
-              await guardarFormulario(() => crearLeccion(curso.idCurso, datos, usuario), `Se agregó la lección "${datos.titulo}".`)
+              await guardarFormulario(() => crearLeccion(curso.idCurso, datos, usuario), `Se agregó el módulo "${datos.titulo}".`)
               setAgregandoLeccion(false)
             }}
             onCancelar={() => {
@@ -325,16 +325,16 @@ function AvisoEdicion({ curso, soloLectura, estructuraBloqueada }) {
   if (curso.estadoPublicacion === 'retirado') {
     texto = 'Este curso fue retirado y es de solo lectura.'
   } else if (soloLectura) {
-    texto = 'Solo quien creó este curso, un administrador o un maestro con permiso puede editarlo. Aquí puedes ver sus lecciones y pasos.'
+    texto = 'Solo quien creó este curso, un administrador o un maestro con permiso puede editarlo. Aquí puedes ver sus módulos y actividades.'
   } else if (curso.estadoPublicacion === 'publicado') {
     texto =
-      'Este curso está publicado: puedes corregir textos, pero no agregar, quitar ni reordenar lecciones o pasos, ni cambiar el tipo de paso, las opciones o la respuesta correcta. Para eso hay que regresarlo a borrador desde Contenido, y solo se puede si nadie tiene avance.'
+      'Este curso está publicado: puedes corregir textos, pero no agregar, quitar ni reordenar módulos o actividades, ni cambiar el tipo de actividad, las opciones o la respuesta correcta. Para eso hay que regresarlo a borrador desde Contenido, y solo se puede si nadie tiene avance.'
   } else if (estructuraBloqueada) {
     texto = 'Este curso ya tiene avance de alumnos: solo puedes corregir textos.'
   }
 
   if (!texto && curso.permisoCurso === 'editor') {
-    texto = 'Tienes permiso para editar las lecciones y los pasos de este curso. Publicarlo, eliminarlo o cambiar su fecha de cierre le corresponde a quien lo creó o a un administrador.'
+    texto = 'Tienes permiso para editar los módulos y las actividades de este curso. Publicarlo, eliminarlo o cambiar su fecha de cierre le corresponde a quien lo creó o a un administrador.'
   } else if (curso.permisoCurso === 'editor') {
     texto = `${texto} Publicarlo, eliminarlo o cambiar su fecha de cierre le corresponde a quien lo creó o a un administrador.`
   }
@@ -342,7 +342,7 @@ function AvisoEdicion({ curso, soloLectura, estructuraBloqueada }) {
   if (!texto) {
     return (
       <p className="vt-body-sm vt-text-muted">
-        Para publicar, cada lección necesita de 3 a 8 pasos y al menos una práctica. Puedes publicar desde Contenido.
+        Para publicar, cada módulo necesita de 3 a 8 actividades y al menos una práctica. Puedes publicar desde Contenido.
       </p>
     )
   }

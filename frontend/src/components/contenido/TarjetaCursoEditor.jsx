@@ -23,7 +23,7 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
             {estado.texto}
           </span>
           {!retirado && (
-            <span className="vt-body-sm vt-text-muted">{plural(curso.totalLecciones, 'lección', 'lecciones')}</span>
+            <span className="vt-body-sm vt-text-muted">{plural(curso.totalLecciones, 'módulo', 'módulos')}</span>
           )}
         </p>
         <h3 className="vt-headline-sm">{curso.titulo}</h3>
@@ -69,7 +69,7 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
           </p>
           <div>
             <Link className="vt-btn vt-btn-outline vt-btn-sm" to={rutaEditor}>
-              Ver lecciones
+              Ver módulos
               <span className="vt-visually-hidden"> de {curso.titulo}</span>
             </Link>
           </div>
@@ -80,12 +80,12 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
         <div className="vt-stack vt-stack-sm">
           <div>
             <Link className="vt-btn vt-btn-secondary vt-btn-sm" to={rutaEditor}>
-              Editar lecciones
+              Editar módulos
               <span className="vt-visually-hidden"> de {curso.titulo}</span>
             </Link>
           </div>
           <p className="vt-btn-hint">
-            Puedes editar las lecciones y los pasos. Publicar, eliminar y la fecha de cierre los maneja quien creó el
+            Puedes editar los módulos y las actividades. Publicar, eliminar y la fecha de cierre los maneja quien creó el
             curso o un administrador.
           </p>
         </div>
@@ -131,7 +131,7 @@ function AccionesCurso({ curso, rutaEditor, bloqueado, onPedirAccion, esAdmin, c
     <div className="vt-stack vt-stack-sm">
       <div className="vt-cluster">
         <Link className="vt-btn vt-btn-secondary vt-btn-sm" to={rutaEditor}>
-          Editar lecciones
+          Editar módulos
           <span className="vt-visually-hidden"> de {curso.titulo}</span>
         </Link>
 
