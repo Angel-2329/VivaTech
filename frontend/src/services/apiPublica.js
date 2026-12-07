@@ -1,9 +1,9 @@
 // Cliente para rutas públicas: nunca envía token ni cookies.
-function crearError(mensaje, estado, codigo) {
-  return Object.assign(new Error(mensaje), { estado, codigo })
+function crearError(mensaje, estado, codigo, detalles = {}) {
+  return Object.assign(new Error(mensaje), { estado, codigo, ...detalles })
 }
 
-export async function solicitarApiPublica(ruta, { signal } = {}) {
+export async function solicitarApiPublica(ruta, { metodo = 'GET', datos, signal } = {}) {
   const urlBase = import.meta.env.VITE_API_URL?.trim()
 
   if (!urlBase) {
@@ -13,8 +13,12 @@ export async function solicitarApiPublica(ruta, { signal } = {}) {
   let respuesta
   try {
     respuesta = await fetch(`${urlBase.replace(/\/+$/, '')}/${ruta.replace(/^\/+/, '')}`, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
+      method: metodo,
+      headers: {
+        Accept: 'application/json',
+        ...(datos === undefined ? {} : { 'Content-Type': 'application/json' }),
+      },
+      body: datos === undefined ? undefined : JSON.stringify(datos),
       credentials: 'omit',
       cache: 'no-store',
       signal,
@@ -31,7 +35,10 @@ export async function solicitarApiPublica(ruta, { signal } = {}) {
   const cuerpo = await respuesta.json().catch(() => null)
 
   if (!respuesta.ok) {
-    throw crearError(cuerpo?.mensaje || 'No se pudo completar la solicitud', respuesta.status, cuerpo?.codigo)
+    throw crearError(cuerpo?.mensaje || 'No se pudo completar la solicitud', respuesta.status, cuerpo?.codigo, {
+      intentosRestantes: cuerpo?.intentosRestantes,
+      segundosRestantes: cuerpo?.segundosRestantes,
+    })
   }
 
   if (cuerpo === null) {
