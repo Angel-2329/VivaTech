@@ -90,7 +90,7 @@ async function enviarCodigoWhatsApp(telefono, codigo, { entorno = process.env, f
   if (codigoMeta === NUMERO_NO_PERMITIDO) {
     throw new ErrorWhatsApp(
       403,
-      'Este número todavía no puede recibir el código por WhatsApp. Elige «Prefiero mensaje de texto»',
+      'Este número todavía no puede recibir el código por WhatsApp. Elige «Por mensaje de texto»',
       'numero_no_permitido'
     );
   }
@@ -98,7 +98,7 @@ async function enviarCodigoWhatsApp(telefono, codigo, { entorno = process.env, f
   if (codigoMeta === SIN_WHATSAPP) {
     throw new ErrorWhatsApp(
       400,
-      'No pudimos mandarte el código por WhatsApp. Revisa que tengas WhatsApp en este número o elige «Prefiero mensaje de texto»',
+      'No pudimos mandarte el código por WhatsApp. Revisa que tengas WhatsApp en este número o elige «Por mensaje de texto»',
       'whatsapp_no_recibe'
     );
   }

@@ -86,7 +86,7 @@ function crearServicioCodigos({ pool, firebaseAuth, enviarCodigo, entorno = proc
       if (enviosUltimaHora >= MAX_ENVIOS_POR_HORA) {
         throw new ErrorCodigoWhatsApp(
           429,
-          'Pediste muchos códigos. Espera una hora o elige «Prefiero mensaje de texto»',
+          'Pediste muchos códigos. Espera una hora o elige «Por mensaje de texto»',
           'demasiados_envios'
         );
       }
