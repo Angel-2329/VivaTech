@@ -159,7 +159,7 @@ export function pasoParaVistaPrevia(paso) {
 
 export function validarLeccion({ titulo, objetivo, duracionEstimadaMinutos }) {
   const errores = {}
-  const problemaTitulo = revisarTexto(titulo, LIMITES_PASO.titulo, 'el título de la lección')
+  const problemaTitulo = revisarTexto(titulo, LIMITES_PASO.titulo, 'el título del módulo')
   const problemaObjetivo = revisarTexto(objetivo, LIMITES_PASO.objetivo, 'lo que se va a aprender')
   if (problemaTitulo) errores.titulo = problemaTitulo
   if (problemaObjetivo) errores.objetivo = problemaObjetivo
@@ -177,7 +177,7 @@ export function validarPaso(paso) {
     if (problema) errores[ruta] = problema
   }
 
-  revisar('instruccion', paso.instruccion, LIMITES_PASO.instruccion, 'el texto del paso')
+  revisar('instruccion', paso.instruccion, LIMITES_PASO.instruccion, 'el texto de la actividad')
 
   paso.recursos.forEach((recurso, posicion) => {
     const ruta = `recursos.${posicion}`
@@ -193,7 +193,7 @@ export function validarPaso(paso) {
     if (recurso.tipo === 'aviso') revisar(`${ruta}.texto`, recurso.texto, LIMITES_PASO.aviso, 'el aviso')
     if (recurso.tipo === 'video') {
       if (paso.actividad.tipo !== 'lectura') {
-        errores[ruta] = 'El video solo se puede usar en pasos de lectura.'
+        errores[ruta] = 'El video solo se puede usar en actividades de lectura.'
       } else if (recurso.url !== undefined && !extraerIdVideo(recurso.url)) {
         errores[`${ruta}.url`] = recortar(recurso.url)
           ? 'Ese enlace no es de un video de YouTube. Cópialo desde el botón "Compartir" del video.'
@@ -205,7 +205,7 @@ export function validarPaso(paso) {
     }
   })
   if (paso.recursos.filter((recurso) => recurso.tipo === 'video').length > 1) {
-    errores.recursos = 'Un paso puede tener solo un video.'
+    errores.recursos = 'Una actividad puede tener solo un video.'
   }
 
   const { actividad } = paso
@@ -271,14 +271,14 @@ export function erroresDelServidor(error) {
 // Para publicar: de 1 a 10 lecciones, cada una de 3 a 8 pasos y con al menos una práctica.
 // Devuelve el primer problema en palabras sencillas, o '' si se puede publicar.
 export function problemaParaPublicar(lecciones) {
-  if (lecciones.length === 0) return 'Agrega al menos una lección antes de publicar el curso.'
-  if (lecciones.length > MAX_LECCIONES) return `Un curso puede tener hasta ${MAX_LECCIONES} lecciones.`
+  if (lecciones.length === 0) return 'Agrega al menos un módulo antes de publicar el curso.'
+  if (lecciones.length > MAX_LECCIONES) return `Un curso puede tener hasta ${MAX_LECCIONES} módulos.`
   for (const leccion of lecciones) {
     if (leccion.pasos.length < MIN_PASOS_PUBLICAR) {
-      return `La lección "${leccion.titulo}" necesita al menos ${MIN_PASOS_PUBLICAR} pasos.`
+      return `El módulo "${leccion.titulo}" necesita al menos ${MIN_PASOS_PUBLICAR} actividades.`
     }
     if (!leccion.pasos.some((paso) => paso.actividad.tipo !== 'lectura')) {
-      return `La lección "${leccion.titulo}" necesita al menos una práctica (toque u opción).`
+      return `El módulo "${leccion.titulo}" necesita al menos una práctica (toque u opción).`
     }
   }
   return ''

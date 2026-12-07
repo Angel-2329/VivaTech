@@ -115,7 +115,7 @@ function FormularioPaso({ pasoInicial, numero, soloTextos, textoBoton, onGuardar
           errorAlGuardar.message || 'No se pudo guardar el recurso de video. Revisa el enlace HTTPS de YouTube y el título.'
       }
       setErrores(delServidor)
-      setErrorGeneral(errorAlGuardar.message || 'No pudimos guardar el paso. Inténtalo otra vez.')
+      setErrorGeneral(errorAlGuardar.message || 'No pudimos guardar la actividad. Inténtalo otra vez.')
       setGuardando(false)
       const primeroServidor = Object.keys(delServidor)[0]
       if (primeroServidor) document.getElementById(idDe(primeroServidor))?.focus()
@@ -141,7 +141,7 @@ function FormularioPaso({ pasoInicial, numero, soloTextos, textoBoton, onGuardar
             lock
           </span>
           <p className="vt-alert__content">
-            Solo puedes corregir textos. El tipo de paso, los recursos, las opciones y la respuesta correcta están
+            Solo puedes corregir textos. El tipo de actividad, los recursos, las opciones y la respuesta correcta están
             bloqueados.
           </p>
         </div>
@@ -149,7 +149,7 @@ function FormularioPaso({ pasoInicial, numero, soloTextos, textoBoton, onGuardar
 
       <div className="vt-field">
         <label className="vt-field-label" htmlFor={idDe('tipo')}>
-          Tipo de paso
+          Tipo de actividad
         </label>
         <select
           id={idDe('tipo')}
@@ -166,7 +166,7 @@ function FormularioPaso({ pasoInicial, numero, soloTextos, textoBoton, onGuardar
         </select>
       </div>
 
-      <CampoTexto {...campo('instruccion', 'Texto del paso', LIMITES_PASO.instruccion, { multilinea: true })} />
+      <CampoTexto {...campo('instruccion', 'Texto de la actividad', LIMITES_PASO.instruccion, { multilinea: true })} />
 
       <Recursos paso={paso} soloTextos={soloTextos} campo={campo} errores={errores} idDe={idDe} cambiar={cambiar} />
 
@@ -255,7 +255,7 @@ function Recursos({ paso, soloTextos, campo, errores, idDe, cambiar }) {
     <fieldset className="vt-stack vt-stack-sm editor__grupo">
       <legend className="vt-label-lg">Recursos de apoyo (opcionales)</legend>
 
-      {paso.recursos.length === 0 && <p className="vt-body-sm vt-text-muted">Este paso no tiene recursos.</p>}
+      {paso.recursos.length === 0 && <p className="vt-body-sm vt-text-muted">Esta actividad no tiene recursos.</p>}
 
       {paso.recursos.map((recurso, posicion) => {
         const ruta = `recursos.${posicion}`

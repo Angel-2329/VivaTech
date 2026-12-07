@@ -8,8 +8,8 @@ import './Actividades.css'
 
 function ActividadToque({ actividad, guardando, onCompletar }) {
   const respuesta = useRespuesta(actividad.correcta)
-  const { acerto, ultimaIncorrecta, intentosFallidos, elegir } = respuesta
-  const titulo = actividad.pantalla?.titulo ?? 'Banco Ejemplo'
+  const { acerto, ultimaIncorrecta, intentosFallidos, mostrarAyuda, elegir } = respuesta
+  const titulo = actividad.pantalla?.titulo ?? 'Banco Oaxaca'
 
   let aviso = null
   if (acerto) {
@@ -40,12 +40,18 @@ function ActividadToque({ actividad, guardando, onCompletar }) {
             acerto={acerto}
             ultimaIncorrecta={ultimaIncorrecta}
             intentosFallidos={intentosFallidos}
+            mostrarAyuda={mostrarAyuda}
             onElegir={elegir}
           />
         </div>
       </TelefonoSimulado>
 
-      <MensajesRespuesta {...respuesta} mensajeAcierto={actividad.mensajeAcierto} pista={actividad.pista} />
+      <MensajesRespuesta
+        {...respuesta}
+        mensajeAcierto={actividad.mensajeAcierto}
+        pista={actividad.pista}
+        textoAyuda="Te marcamos con una mano el botón correcto. Tócalo para seguir."
+      />
 
       {acerto && <BotonContinuar guardando={guardando} onCompletar={onCompletar} />}
     </div>

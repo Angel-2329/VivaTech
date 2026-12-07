@@ -1,4 +1,12 @@
-export function MensajesRespuesta({ acerto, ultimaIncorrecta, intentosFallidos, mensajeAcierto, pista }) {
+export function MensajesRespuesta({
+  acerto,
+  ultimaIncorrecta,
+  intentosFallidos,
+  mostrarAyuda,
+  mensajeAcierto,
+  pista,
+  textoAyuda,
+}) {
   return (
     <div aria-live="polite">
       {acerto && (
@@ -18,6 +26,7 @@ export function MensajesRespuesta({ acerto, ultimaIncorrecta, intentosFallidos, 
           <div className="vt-alert__content">
             <p className="vt-alert__title">Esa no es. Inténtalo otra vez</p>
             <p>{pista}</p>
+            {mostrarAyuda && textoAyuda && <p className="vt-alert__title">{textoAyuda}</p>}
           </div>
         </div>
       )}

@@ -72,7 +72,7 @@ function PermisosCurso() {
       editores: [...anterior.editores.filter((actual) => actual.uid !== editor.uid), editor]
         .sort((a, b) => a.nombreCompleto.localeCompare(b.nombreCompleto, 'es')),
     }))
-    setMensaje(`${editor.nombreCompleto} ya puede editar las lecciones y los pasos de "${curso.titulo}".`)
+    setMensaje(`${editor.nombreCompleto} ya puede editar los módulos y las actividades de "${curso.titulo}".`)
     focoPendienteRef.current = mensajeRef
   }
 
@@ -135,7 +135,7 @@ function PermisosCurso() {
                 info
               </span>
               <p className="vt-alert__content">
-                Un maestro con permiso puede editar las lecciones y los pasos de este curso. No puede publicarlo,
+                Un maestro con permiso puede editar los módulos y las actividades de este curso. No puede publicarlo,
                 regresarlo a borrador, eliminarlo, moverlo de categoría, cambiar la fecha de cierre ni dar permisos.
               </p>
             </div>
@@ -221,7 +221,7 @@ function PermisosCurso() {
         onConfirmar={confirmarQuitar}
         onCancelar={() => setPorQuitar(null)}
       >
-        <p>Ya no podrá editar las lecciones ni los pasos de este curso. Puedes volver a darle permiso cuando quieras.</p>
+        <p>Ya no podrá editar los módulos ni las actividades de este curso. Puedes volver a darle permiso cuando quieras.</p>
       </DialogoConfirmacion>
     </PlantillaPanel>
   )

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import Encabezado from '../components/Encabezado.jsx'
 import PiePagina from '../components/PiePagina.jsx'
 import { EstadoCarga, EstadoError } from '../components/panel/EstadosCarga.jsx'
@@ -8,6 +8,30 @@ import { verificarCertificado } from '../services/certificadosService.js'
 import { fechaLarga, textoDuracion } from '../utils/certificados.js'
 import '../components/certificado/Certificado.css'
 
+
+// Si la persona llegó desde la plataforma, regresa a donde estaba.
+// Si abrió la página directo (al escanear el QR), la lleva al inicio de Viva Tech.
+function BotonRegresarVerificacion() {
+  const ubicacion = useLocation()
+  const navegar = useNavigate()
+  // React Router marca con la clave 'default' la primera página que se abrió en la pestaña
+  const vieneDeLaPlataforma = ubicacion.key !== 'default'
+
+  function manejarClic(evento) {
+    if (!vieneDeLaPlataforma) return
+    evento.preventDefault()
+    navegar(-1)
+  }
+
+  return (
+    <Link className="vt-back-link" to="/" onClick={manejarClic}>
+      <span className="vt-icon" aria-hidden="true">
+        arrow_back
+      </span>
+      {vieneDeLaPlataforma ? 'Regresar' : 'Ir a Viva Tech'}
+    </Link>
+  )
+}
 
 function VerificarCertificado() {
   const { codigo } = useParams()
@@ -42,6 +66,8 @@ function VerificarCertificado() {
 
       <main id="contenido" className="vt-main">
         <div className="vt-container vt-stack vt-stack-lg verificar">
+          <BotonRegresarVerificacion />
+
           {cargando && <EstadoCarga texto="Verificando el certificado…" />}
 
           {datos && (
@@ -90,7 +116,7 @@ function VerificarCertificado() {
               {datos.lecciones?.length > 0 && (
                 <section className="vt-stack vt-stack-sm" aria-labelledby="verificar-lecciones">
                   <h2 id="verificar-lecciones" className="vt-label-lg">
-                    Lecciones completadas
+                    Módulos completados
                   </h2>
                   <ul className="verificar__lecciones">
                     {datos.lecciones.map((leccion, posicion) => (

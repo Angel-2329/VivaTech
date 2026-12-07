@@ -278,7 +278,7 @@ function dialogoDeCurso(curso, tipo, usuario) {
       contenido: (
         <>
           <p>Los alumnos lo verán en Cursos disponibles.</p>
-          <p>Ya publicado, solo podrás corregir textos: no se podrán agregar, quitar ni reordenar lecciones o pasos.</p>
+          <p>Ya publicado, solo podrás corregir textos: no se podrán agregar, quitar ni reordenar módulos o actividades.</p>
         </>
       ),
       textoConfirmar: 'Sí, publicar',
@@ -303,7 +303,7 @@ function dialogoDeCurso(curso, tipo, usuario) {
       <>
         <p>Algunos alumnos ya tienen avance en este curso.</p>
         <p>
-          Se borrarán sus lecciones y pasos, y el curso quedará como <strong>retirado</strong>: se conservan el título,
+          Se borrarán sus módulos y actividades, y el curso quedará como <strong>retirado</strong>: se conservan el título,
           la descripción, el avance de los alumnos y sus certificados. Los alumnos lo verán como "Curso retirado".
           Esta acción no se puede deshacer.
         </p>
@@ -313,7 +313,7 @@ function dialogoDeCurso(curso, tipo, usuario) {
         <p>No se muestra avance activo en este curso.</p>
         <p>
           El servidor comprobará si hay avance, historial o certificados que conservar. Si existen, el curso quedará
-          retirado y se conservará esa evidencia; si no existen, se eliminarán el curso, sus lecciones y sus pasos.
+          retirado y se conservará esa evidencia; si no existen, se eliminarán el curso, sus módulos y sus actividades.
           Esta acción no se puede deshacer.
         </p>
       </>

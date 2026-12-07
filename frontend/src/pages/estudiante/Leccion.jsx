@@ -22,11 +22,11 @@ const ERRORES_SIN_REINTENTO = {
   curso_retirado: {
     icono: 'archive',
     titulo: 'Este curso fue retirado',
-    texto: 'Sus lecciones ya no están disponibles. Si lo terminaste, lo encontrarás en Mis cursos, sección Terminados.',
+    texto: 'Sus módulos ya no están disponibles. Si lo terminaste, lo encontrarás en Mis cursos, sección Terminados.',
   },
   leccion_no_encontrada: {
     icono: 'search_off',
-    titulo: 'No encontramos esta lección',
+    titulo: 'No encontramos este módulo',
     texto: 'Puede que el enlace esté incompleto. Búscala en Mis cursos.',
   },
 }
@@ -46,12 +46,12 @@ function Leccion() {
 
   return (
     <PlantillaPanel
-      titulo={leccion?.titulo ?? 'Lección'}
+      titulo={leccion?.titulo ?? 'Módulo'}
       descripcion={leccion ? `Curso: ${leccion.tituloCurso}` : undefined}
       regresarA={RUTA_MIS_CURSOS}
-      textoRegresar="Salir de la lección"
+      textoRegresar="Salir del módulo"
     >
-      {cargando && <EstadoCarga texto="Cargando la lección…" />}
+      {cargando && <EstadoCarga texto="Cargando el módulo…" />}
 
       {errorConocido && (
         <EstadoVacio icono={errorConocido.icono} titulo={errorConocido.titulo}>
@@ -65,7 +65,7 @@ function Leccion() {
       )}
 
       {error && !errorConocido && (
-        <EstadoError error={error} onReintentar={reintentar} titulo="No pudimos abrir la lección" />
+        <EstadoError error={error} onReintentar={reintentar} titulo="No pudimos abrir el módulo" />
       )}
 
       {/* key: si cambia la lección, el recorrido empieza de nuevo */}
@@ -159,8 +159,8 @@ function RecorridoLeccion({ leccion }) {
 
   if (total === 0) {
     return (
-      <EstadoVacio icono="hourglass_empty" titulo="Esta lección todavía no tiene pasos">
-        <p>Vuelve más tarde o elige otra lección en Mis cursos.</p>
+      <EstadoVacio icono="hourglass_empty" titulo="Este módulo todavía no tiene actividades">
+        <p>Vuelve más tarde o elige otro módulo en Mis cursos.</p>
       </EstadoVacio>
     )
   }
@@ -198,7 +198,7 @@ function RecorridoLeccion({ leccion }) {
             error
           </span>
           <div className="vt-alert__content vt-stack vt-stack-sm">
-            <p className="vt-alert__title">No pudimos guardar este paso</p>
+            <p className="vt-alert__title">No pudimos guardar esta actividad</p>
             <p>{mensajeErrorAlGuardar(errorGuardado)}</p>
             {sePuedeReintentar(errorGuardado) && (
               <>
@@ -222,7 +222,7 @@ function RecorridoLeccion({ leccion }) {
         </div>
       )}
 
-      <nav className="vt-lesson-nav" aria-label="Pasos de la lección">
+      <nav className="vt-lesson-nav" aria-label="Actividades del módulo">
         <div className="vt-lesson-nav__inner">
           <button
             type="button"
@@ -233,11 +233,11 @@ function RecorridoLeccion({ leccion }) {
             <span className="vt-icon" aria-hidden="true">
               arrow_back
             </span>
-            Paso anterior
+            Actividad anterior
           </button>
 
           {!pasoHecho && !esUltimo && (
-            <p className="vt-btn-hint leccion__ayuda">Termina este paso para pasar al siguiente</p>
+            <p className="vt-btn-hint leccion__ayuda">Termina esta actividad para pasar a la siguiente</p>
           )}
 
           <button
@@ -246,7 +246,7 @@ function RecorridoLeccion({ leccion }) {
             onClick={() => irAlPaso(posicion + 1)}
             disabled={esUltimo || !pasoHecho || guardando}
           >
-            Paso siguiente
+            Siguiente actividad
             <span className="vt-icon" aria-hidden="true">
               arrow_forward
             </span>

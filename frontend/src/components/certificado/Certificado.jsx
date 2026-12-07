@@ -49,7 +49,7 @@ function Certificado({ certificado }) {
         {certificado.lecciones?.length > 0 && (
           <section className="certificado__lecciones" aria-labelledby="certificado-lecciones">
             <h3 id="certificado-lecciones" className="certificado__etiqueta">
-              Lecciones completadas
+              Módulos completados
             </h3>
             <ul>
               {certificado.lecciones.map((leccion, posicion) => (

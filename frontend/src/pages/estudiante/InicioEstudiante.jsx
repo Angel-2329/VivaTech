@@ -30,7 +30,7 @@ function InicioEstudiante() {
   return (
     <PlantillaPanel
       titulo={nombre ? `¡Hola, ${nombre}!` : '¡Hola!'}
-      descripcion="Qué gusto verte. Cada lección toma menos de 15 minutos y puedes pausar cuando quieras."
+      descripcion="Qué gusto verte. Cada módulo toma menos de 15 minutos y puedes pausar cuando quieras."
     >
       {cargando && <EstadoCarga texto="Cargando tu inicio…" />}
       {error && <EstadoError error={error} onReintentar={reintentar} />}
@@ -54,12 +54,12 @@ function ResumenAlumno({ enCurso, certificados, grupos }) {
               </h2>
               <p className="vt-text-muted">
                 Curso: {reciente.titulo} · {reciente.leccionesCompletadas} de{' '}
-                {plural(reciente.totalLecciones, 'lección terminada', 'lecciones terminadas')}
+                {plural(reciente.totalLecciones, 'módulo terminado', 'módulos terminados')}
               </p>
             </div>
             <div>
               <Link className="vt-btn vt-btn-primary" to={rutaLeccion(reciente.siguienteLeccion.idLeccion)}>
-                Continuar lección
+                Continuar módulo
                 <span className="vt-icon" aria-hidden="true">
                   arrow_forward
                 </span>

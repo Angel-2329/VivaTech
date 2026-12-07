@@ -30,7 +30,7 @@ const TITULOS_POR_RUTA = [
   ['/estudiante/cursos-disponibles', 'Cursos disponibles'],
   ['/estudiante/mis-cursos/en-curso', 'Mis cursos: en curso'],
   ['/estudiante/mis-cursos/terminados', 'Mis cursos: terminados'],
-  ['/estudiante/lecciones/:idLeccion', 'Lección'],
+  ['/estudiante/lecciones/:idLeccion', 'Módulo'],
   ['/estudiante/certificados', 'Mis certificados'],
   ['/estudiante/certificados/:idCertificado', 'Certificado'],
   ['/maestro', 'Mis grupos'],

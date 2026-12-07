@@ -292,6 +292,13 @@
   animation-timing-function: ease-in-out;
 }
 
+.app-banco__acceso.is-sugerida,
+.app-banco__fila.is-sugerida {
+  border-color: var(--vt-action);
+  box-shadow: inset 0 0 0 3px var(--vt-action);
+  background-color: var(--vt-primary-fixed);
+}
+
 /* Avisos dentro del celular (lo que se lee en voz alta está fuera) */
 .app-banco__aviso {
   position: absolute;
