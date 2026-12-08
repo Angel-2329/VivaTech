@@ -190,8 +190,8 @@ function crearServicioCodigos({ pool, firebaseAuth, enviarCodigo, entorno = proc
     try {
       const uid = await obtenerUid(`+52${telefono}`);
       return { token: await firebaseAuth.createCustomToken(uid) };
-    } catch {
-      console.error('No fue posible crear la sesión de Firebase para el acceso por WhatsApp');
+        } catch (error) {
+      console.error(`No fue posible crear la sesión de Firebase para el acceso por WhatsApp (${error?.code ?? 'sin código'})`);
       throw new ErrorCodigoWhatsApp(503, 'No pudimos iniciar tu sesión. Pide un código nuevo', 'acceso_no_disponible');
     }
   }
