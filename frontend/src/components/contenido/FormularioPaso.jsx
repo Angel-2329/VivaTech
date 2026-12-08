@@ -517,7 +517,7 @@ function Opciones({ actividad, soloTextos, campo, errores, idDe, cambiar }) {
               </label>
               <input
                 id={idDe(`actividad.opciones.${posicion}.icono`)}
-                className="vt-input editor__icono-nombre"
+                className="vt-input"
                 type="text"
                 value={opcion.icono ?? ''}
                 onChange={(evento) => cambiar(`actividad.opciones.${posicion}.icono`, evento.target.value)}

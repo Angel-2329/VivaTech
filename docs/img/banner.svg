@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+  <title id="t">Viva Tech</title>
+  <desc id="d">Plataforma web de alfabetización digital para personas adultas: banca móvil y pagos digitales sin miedo.</desc>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#001d31"/>
+      <stop offset="0.55" stop-color="#004870"/>
+      <stop offset="1" stop-color="#006194"/>
+    </linearGradient>
+    <linearGradient id="pantalla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cce5ff"/>
+      <stop offset="1" stop-color="#eaedff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="24" fill="url(#fondo)"/>
+  <circle cx="1080" cy="40" r="170" fill="#93ccff" opacity="0.10"/>
+  <circle cx="930" cy="330" r="130" fill="#93ccff" opacity="0.08"/>
+  <circle cx="90" cy="300" r="90" fill="#93ccff" opacity="0.06"/>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="72" y="70" width="56" height="56" rx="14" fill="#93ccff"/>
+    <text x="100" y="110" text-anchor="middle" font-size="34" font-weight="700" fill="#001d31">V</text>
+    <text x="146" y="110" font-size="52" font-weight="700" fill="#ffffff">Viva Tech</text>
+    <text x="74" y="170" font-size="26" fill="#cce5ff">Alfabetización digital para personas adultas</text>
+    <text x="74" y="208" font-size="20" fill="#93ccff">Banca móvil y pagos digitales, paso a paso y sin miedo</text>
+
+    <g font-size="15" font-weight="600">
+      <rect x="74" y="238" width="168" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#93ccff" stroke-opacity="0.5"/>
+      <text x="158" y="260" text-anchor="middle" fill="#ffffff">Lecciones cortas</text>
+      <rect x="254" y="238" width="168" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#93ccff" stroke-opacity="0.5"/>
+      <text x="338" y="260" text-anchor="middle" fill="#ffffff">Prácticas simuladas</text>
+      <rect x="434" y="238" width="190" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#93ccff" stroke-opacity="0.5"/>
+      <text x="529" y="260" text-anchor="middle" fill="#ffffff">Certificados con QR</text>
+    </g>
+  </g>
+
+  <!-- Celular ilustrado -->
+  <g transform="translate(870 46)">
+    <rect x="0" y="0" width="150" height="250" rx="26" fill="#001d31" stroke="#93ccff" stroke-width="3"/>
+    <rect x="12" y="14" width="126" height="222" rx="16" fill="url(#pantalla)"/>
+    <rect x="55" y="20" width="40" height="8" rx="4" fill="#001d31"/>
+    <rect x="12" y="36" width="126" height="30" fill="#004870"/>
+    <rect x="22" y="43" width="16" height="16" rx="4" fill="#ffffff"/>
+    <rect x="46" y="47" width="62" height="8" rx="4" fill="#cce5ff"/>
+    <rect x="22" y="80" width="106" height="10" rx="5" fill="#40474f" opacity="0.5"/>
+    <rect x="22" y="100" width="48" height="48" rx="10" fill="#ffffff" stroke="#c0c7d0"/>
+    <rect x="80" y="100" width="48" height="48" rx="10" fill="#9af1c6" stroke="#006c4a" stroke-width="2"/>
+    <path d="M93 124 l8 8 l15 -16" fill="none" stroke="#006c4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="22" y="158" width="48" height="48" rx="10" fill="#ffffff" stroke="#c0c7d0"/>
+    <rect x="80" y="158" width="48" height="48" rx="10" fill="#ffffff" stroke="#c0c7d0"/>
+    <rect x="50" y="220" width="50" height="5" rx="2.5" fill="#717880"/>
+  </g>
+  <g transform="translate(1046 196)" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="0" y="0" width="112" height="40" rx="12" fill="#ffffff"/>
+    <text x="56" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#006c4a">¡Correcto!</text>
+  </g>
+</svg>
