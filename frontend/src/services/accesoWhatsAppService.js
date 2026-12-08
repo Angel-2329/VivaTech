@@ -1,0 +1,37 @@
+import { solicitarApiPublica } from './apiPublica.js'
+import { entrarConPaseDelBackend } from './firebaseAuthService.js'
+
+// Se activa con VITE_ACCESO_WHATSAPP=true en el .env del frontend
+export const ACCESO_WHATSAPP_ACTIVO = import.meta.env.VITE_ACCESO_WHATSAPP === 'true'
+
+function revisarTelefono(telefono) {
+  if (typeof telefono !== 'string' || !/^\d{10}$/.test(telefono)) {
+    throw new Error('Escribe los 10 números de tu celular')
+  }
+}
+
+// Pide al backend que mande el código por WhatsApp
+export async function pedirCodigoWhatsApp(telefono) {
+  revisarTelefono(telefono)
+
+  return solicitarApiPublica('acceso/whatsapp/codigo', {
+    metodo: 'POST',
+    datos: { telefono },
+  })
+}
+
+// Manda el código al backend; si coincide, entra con el pase que devuelve
+export async function entrarConCodigoWhatsApp(telefono, codigo) {
+  revisarTelefono(telefono)
+
+  if (typeof codigo !== 'string' || !/^\d{6}$/.test(codigo)) {
+    throw new Error('Escribe los 6 números del código')
+  }
+
+  const respuesta = await solicitarApiPublica('acceso/whatsapp/verificar', {
+    metodo: 'POST',
+    datos: { telefono, codigo },
+  })
+
+  return entrarConPaseDelBackend(respuesta.token)
+}

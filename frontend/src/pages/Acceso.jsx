@@ -43,6 +43,7 @@ function Acceso() {
   const [moverFoco, setMoverFoco] = useState(false)
   const [confirmacion, setConfirmacion] = useState(null)
   const [aceptaAviso, setAceptaAviso] = useState(false)
+  const [medio, setMedio] = useState('whatsapp')
 
   if (cargando || errorSesion) {
     return <EstadoSesion />
@@ -50,9 +51,10 @@ function Acceso() {
 
   if (usuario) return <Navigate to={rutaDeInicio(usuario)} replace />
 
-  function irAlPasoCodigo(numero, nuevaConfirmacion) {
+  function irAlPasoCodigo(numero, nuevaConfirmacion, medioElegido) {
     setTelefono(numero)
     setConfirmacion(nuevaConfirmacion)
+    setMedio(medioElegido)
     setPaso(2)
     setMoverFoco(true)
   }
@@ -95,6 +97,7 @@ function Acceso() {
             {paso === 1 ? (
               <PasoTelefono
                 telefonoInicial={telefono}
+                medioInicial={medio}
                 aceptaAviso={aceptaAviso}
                 onCambiarAceptacion={setAceptaAviso}
                 enfocarTitulo={moverFoco}
@@ -103,6 +106,7 @@ function Acceso() {
             ) : (
               <PasoCodigo
                 telefono={telefono}
+                medio={medio}
                 confirmacion={confirmacion}
                 onConfirmacionActualizada={setConfirmacion}
                 enfocarTitulo={moverFoco}

@@ -4,6 +4,7 @@ import {
   enviarCodigoFirebase,
   confirmarCodigoFirebase,
 } from '../../services/firebaseAuthService.js'
+import { entrarConCodigoWhatsApp, pedirCodigoWhatsApp } from '../../services/accesoWhatsAppService.js'
 
 const LARGO_CODIGO = 6
 const SEGUNDOS_PARA_REENVIAR = 60
@@ -22,6 +23,7 @@ function formatearTiempo(segundos) {
 
 function PasoCodigo({
   telefono,
+  medio,
   confirmacion,
   onConfirmacionActualizada,
   enfocarTitulo,
@@ -42,6 +44,7 @@ function PasoCodigo({
   const [reenviando, setReenviando] = useState(false)
 
   const ocupado = revisando || reenviando
+  const porWhatsApp = medio === 'whatsapp'
   const id = useId()
 
   useEffect(() => {
@@ -77,6 +80,27 @@ function PasoCodigo({
     setReenviando(true)
     setError('')
     setMensaje('')
+
+    if (porWhatsApp) {
+      try {
+        await pedirCodigoWhatsApp(telefono)
+        if (!componenteActivoRef.current) return
+        setSegundos(SEGUNDOS_PARA_REENVIAR)
+        setCodigo('')
+        setMensaje('Te mandamos un código nuevo. Revisa tu WhatsApp.')
+        codigoRef.current?.focus()
+      } catch (errorEnvio) {
+        if (!componenteActivoRef.current) return
+        if (errorEnvio.codigo === 'espera_reenvio' && Number.isInteger(errorEnvio.segundosRestantes)) {
+          setSegundos(errorEnvio.segundosRestantes)
+        }
+        setError(errorEnvio.message || 'No pudimos reenviar el código. Inténtalo nuevamente.')
+      } finally {
+        operacionEnCursoRef.current = false
+        if (componenteActivoRef.current) setReenviando(false)
+      }
+      return
+    }
 
     try {
       verificadorRef.current?.clear()
@@ -132,6 +156,25 @@ function PasoCodigo({
       return
     }
 
+    if (porWhatsApp) {
+      operacionEnCursoRef.current = true
+      setRevisando(true)
+
+      try {
+        // Si el código coincide, Firebase abre la sesión y SesionContext lleva a la persona a su inicio
+        await entrarConCodigoWhatsApp(telefono, codigo)
+      } catch (errorAcceso) {
+        if (!componenteActivoRef.current) return
+        // El backend ya explica el problema: código incorrecto, vencido o demasiados intentos
+        setError(errorAcceso.message || 'No pudimos confirmar el código. Inténtalo nuevamente.')
+        codigoRef.current?.focus()
+      } finally {
+        operacionEnCursoRef.current = false
+        if (componenteActivoRef.current) setRevisando(false)
+      }
+      return
+    }
+
     if (!confirmacion) {
       setError('Solicita nuevamente tu código para continuar.')
       return
@@ -184,12 +227,12 @@ function PasoCodigo({
       {/* Se muestra el número completo para que la persona confirme que lo escribió bien */}
       <div className="vt-alert vt-alert-info vt-alert-soft">
         <span className="vt-icon" aria-hidden="true">
-          sms
+          {porWhatsApp ? 'chat' : 'sms'}
         </span>
         <div className="vt-alert__content">
           <p>
-            Te mandamos un mensaje de texto al <strong>+52 {formatearTelefono(telefono)}</strong> con un código de 6
-            números.
+            {porWhatsApp ? 'Te mandamos un WhatsApp al ' : 'Te mandamos un mensaje de texto al '}
+            <strong>+52 {formatearTelefono(telefono)}</strong> con un código de 6 números.
           </p>
           <button
             type="button"
@@ -210,8 +253,9 @@ function PasoCodigo({
           Código de seguridad (6 números)
         </label>
         <p id={`${id}-ayuda`} className="vt-field-help">
-          Abre la aplicación de Mensajes de tu celular (no es WhatsApp). Busca el mensaje más nuevo y escribe aquí los 6
-          números.
+          {porWhatsApp
+            ? 'Abre WhatsApp y busca el mensaje más nuevo con tu código. Toca «Copiar código» y pégalo aquí, o escribe los 6 números.'
+            : 'Abre la aplicación de Mensajes de tu celular (no es WhatsApp). Busca el mensaje más nuevo y escribe aquí los 6 números.'}
         </p>
         <input
           ref={codigoRef}
