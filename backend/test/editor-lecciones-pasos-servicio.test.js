@@ -256,7 +256,7 @@ test('Editor escritura: editar sin cambios no hace UPDATE', async (t) => {
 
 for (const [metodo, id, datos, contador, esperado] of [
   ['crearLeccion', '10', META, { total: 10, ultimo: 10 }, 'limite_lecciones'],
-  ['crearPaso', '21', LECTURA, { total: 8, ultimo: 8 }, 'limite_pasos']
+  ['crearPaso', '21', LECTURA, { total: 12, ultimo: 12 }, 'limite_pasos']
 ]) {
   test(`Editor escritura: ${esperado} antes de insertar`, async (t) => {
     const s = simular(t, { contador });
