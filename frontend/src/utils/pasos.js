@@ -19,7 +19,7 @@ export const LIMITES_PASO = {
 
 export const MAX_LECCIONES = 10
 export const MIN_PASOS_PUBLICAR = 3
-export const MAX_PASOS = 8
+export const MAX_PASOS = 12
 export const MIN_OPCIONES = 2
 export const MAX_OPCIONES = { toque: 6, opcion: 4 }
 export const MIN_ELEMENTOS_LISTA = 2
@@ -268,7 +268,7 @@ export function erroresDelServidor(error) {
   )
 }
 
-// Para publicar: de 1 a 10 lecciones, cada una de 3 a 8 pasos y con al menos una práctica.
+// Para publicar: de 1 a 10 lecciones, cada una de 3 a 12 pasos y con al menos una práctica.
 // Devuelve el primer problema en palabras sencillas, o '' si se puede publicar.
 export function problemaParaPublicar(lecciones) {
   if (lecciones.length === 0) return 'Agrega al menos un módulo antes de publicar el curso.'
