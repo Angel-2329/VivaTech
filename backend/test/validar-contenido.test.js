@@ -133,14 +133,14 @@ test('Contenido: acepta diez lecciones y rechaza once también en borrador', () 
   }
 });
 
-test('Contenido: límites de tres a ocho pasos y máximo también en borrador', () => {
+test('Contenido: límites de tres a doce pasos y máximo también en borrador', () => {
   const leccion = crearLeccion();
   leccion.pasos = [crearPaso(1), crearPaso(2, 'opcion')];
   contieneError(validarLeccion(leccion), 'leccion.pasos', 'cantidad_invalida');
   assert.equal(validarLeccion(leccion, { publicable: false }).valido, true);
-  leccion.pasos = Array.from({ length: 8 }, (_, i) => crearPaso(i + 1, i === 0 ? 'opcion' : 'lectura'));
+  leccion.pasos = Array.from({ length: 12 }, (_, i) => crearPaso(i + 1, i === 0 ? 'opcion' : 'lectura'));
   assert.equal(validarLeccion(leccion).valido, true);
-  leccion.pasos.push(crearPaso(9));
+  leccion.pasos.push(crearPaso(13));
   for (const publicable of [true, false]) {
     contieneError(validarLeccion(leccion, { publicable }), 'leccion.pasos', 'cantidad_invalida');
   }

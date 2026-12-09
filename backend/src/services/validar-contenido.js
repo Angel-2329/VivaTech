@@ -193,7 +193,7 @@ function crearContexto(publicable) {
     texto(valor.objetivo, `${ruta}.objetivo`, LIMITES_TEXTO.objetivo);
     entero(valor.duracionEstimadaMinutos, `${ruta}.duracionEstimadaMinutos`, 1, 15);
 
-    if (arreglo(valor.pasos, `${ruta}.pasos`, publicable ? 3 : 0, 8)) {
+    if (arreglo(valor.pasos, `${ruta}.pasos`, publicable ? 3 : 0, 12)) {
       valor.pasos.forEach((elemento, indice) => {
         const ubicacion = `${ruta}.pasos[${indice}]`;
         paso(elemento, ubicacion);

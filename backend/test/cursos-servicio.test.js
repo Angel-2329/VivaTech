@@ -466,13 +466,13 @@ test('Cursos publicación: valida y guarda simultáneamente textos, fecha y tras
   cerrar(s);
 });
 
-test('Cursos publicación: acepta diez lecciones con ocho pasos cada una y video persistido', async (t) => {
-  const lecciones = Array.from({ length: 10 }, (_, i) => leccionPublicable(String(21 + i), i + 1, 8));
+test('Cursos publicación: acepta diez lecciones con doce pasos cada una y video persistido', async (t) => {
+  const lecciones = Array.from({ length: 10 }, (_, i) => leccionPublicable(String(21 + i), i + 1, 12));
   lecciones[0].pasos[0].recursos = [{ tipo: 'video', plataforma: 'youtube', idVideo: 'abcDEF12345', titulo: 'Ejemplo' }];
   const s = simular(t, { lecciones });
   const resultado = await editar({ estadoPublicacion: 'publicado' });
   assert.equal(resultado.lecciones.length, 10);
-  assert.ok(resultado.lecciones.every((l) => l.pasos.length === 8));
+  assert.ok(resultado.lecciones.every((l) => l.pasos.length === 12));
   assert.deepEqual(s.estadosLecciones(), Array(10).fill('publicado'));
   cerrar(s);
 });
@@ -482,7 +482,7 @@ const CONTENIDOS_INCOMPLETOS = [
   ['once lecciones', () => Array.from({ length: 11 }, (_, i) => leccionPublicable(String(i + 21), i + 1))],
   ['sin pasos', () => [leccionPublicable('21', 1, 0)]],
   ['dos pasos', () => [leccionPublicable('21', 1, 2)]],
-  ['nueve pasos', () => [leccionPublicable('21', 1, 9)]],
+  ['trece pasos', () => [leccionPublicable('21', 1, 13)]],
   ['sin práctica', () => { const l = leccionPublicable(); l.pasos.forEach((p) => { p.actividad = { tipo: 'lectura' }; }); return [l]; }],
   ['objetivo vacío', () => [{ ...leccionPublicable(), objetivo: ' ' }]],
   ['duración inválida', () => [{ ...leccionPublicable(), duracionEstimadaMinutos: 16 }]],

@@ -7,7 +7,7 @@ const { tienePermisoEditor } = require('./permisos-curso');
 
 const MODELOS = {
   leccion: { tabla: 'lecciones', id: 'id_leccion', padre: 'id_curso', clave: 'idLeccion', lista: 'idsLecciones', maximo: 10, limite: 'limite_lecciones' },
-  paso: { tabla: 'pasos', id: 'id_paso', padre: 'id_leccion', clave: 'idPaso', lista: 'idsPasos', maximo: 8, limite: 'limite_pasos' }
+  paso: { tabla: 'pasos', id: 'id_paso', padre: 'id_leccion', clave: 'idPaso', lista: 'idsPasos', maximo: 12, limite: 'limite_pasos' }
 };
 const MAXIMO_ID = '9223372036854775807';
 const esObjeto = (valor) => valor !== null && typeof valor === 'object' && !Array.isArray(valor);
