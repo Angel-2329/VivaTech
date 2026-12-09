@@ -342,7 +342,7 @@ function AvisoEdicion({ curso, soloLectura, estructuraBloqueada }) {
   if (!texto) {
     return (
       <p className="vt-body-sm vt-text-muted">
-        Para publicar, cada módulo necesita de 3 a 8 actividades y al menos una práctica. Puedes publicar desde Contenido.
+        Para publicar, cada módulo necesita de 3 a 12 actividades y al menos una práctica. Puedes publicar desde Contenido.
       </p>
     )
   }
