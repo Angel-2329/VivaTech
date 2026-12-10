@@ -194,7 +194,6 @@ for (const id of ['', '0', '-1', '1.2', '01', '9223372036854775808', 10, null, u
 
 for (const [usuario, estado, valor] of [
   [null, 404, 'perfil_no_registrado'], [{ ...ALUMNO, activo: false }, 403, 'cuenta_desactivada'],
-  [{ ...ALUMNO, rol: 'maestro' }, 403, 'rol_no_autorizado'],
   [{ ...ALUMNO, rol: 'administrador' }, 403, 'rol_no_autorizado'],
   [{ ...ALUMNO, uid: '' }, 403, 'rol_no_autorizado']
 ]) {
@@ -208,7 +207,7 @@ for (const [usuario, estado, valor] of [
 
 for (const [perfil, estado, valor] of [
   [null, 404, 'perfil_no_registrado'], [{ ...ALUMNO, activo: false }, 403, 'cuenta_desactivada'],
-  [{ ...ALUMNO, rol: 'maestro' }, 403, 'rol_no_autorizado']
+  [{ ...ALUMNO, rol: 'administrador' }, 403, 'rol_no_autorizado']
 ]) {
   test(`Certificados servicio: perfil vigente ${valor}`, async (t) => {
     const s = simular(t, { perfil });
@@ -353,3 +352,13 @@ for (const horas of [0, 41, 2.5, '4']) {
     await assert.rejects(listarMisCertificados(ALUMNO), TypeError);
   });
 }
+
+// Vista de estudiante para maestros (observación 7)
+test('Certificados servicio: un maestro también obtiene y lista su certificado', async (t) => {
+  const MAESTRO = { ...ALUMNO, rol: 'maestro' };
+  const s = simular(t, { perfil: { ...MAESTRO, nombre_completo: 'Persona ficticia' } });
+  const resultado = await emitirCertificado(MAESTRO, '10');
+  assert.equal(resultado.creado, true);
+  assert.deepEqual(resultado.certificado, CERTIFICADO);
+  cierre(s);
+});

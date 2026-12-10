@@ -1,5 +1,6 @@
 const pool = require('../config/database');
 const { ErrorReglaCurso } = require('./reglas-cursos');
+const { puedeEstudiar } = require('./roles');
 
 const MAXIMO_ID = '9223372036854775807';
 const esId = (valor) => typeof valor === 'string' && /^[1-9][0-9]{0,18}$/.test(valor)
@@ -31,7 +32,7 @@ const COLUMNAS = `
 function comprobarEstudiante(usuario) {
   if (!usuario) throw new ErrorReglaCurso(404, 'El perfil todavía no está registrado', 'perfil_no_registrado');
   if (usuario.activo !== true) throw new ErrorReglaCurso(403, 'La cuenta está desactivada', 'cuenta_desactivada');
-  if (usuario.rol !== 'estudiante' || !esTexto(usuario.uid) || usuario.uid.length > 128) {
+  if (!puedeEstudiar(usuario.rol) || !esTexto(usuario.uid) || usuario.uid.length > 128) {
     throw new ErrorReglaCurso(403, 'No tienes permisos para realizar esta acción', 'rol_no_autorizado');
   }
 }
