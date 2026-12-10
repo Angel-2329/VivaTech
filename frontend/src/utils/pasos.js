@@ -15,7 +15,11 @@ export const LIMITES_PASO = {
   aviso: 200,
   alt: 80,
   tituloVideo: 100,
+  termino: 40,
+  significado: 200,
 }
+
+export const MAX_PALABRAS = 3
 
 export const MAX_LECCIONES = 10
 export const MIN_PASOS_PUBLICAR = 3
@@ -31,11 +35,27 @@ export const TIPOS_ACTIVIDAD = {
   opcion: 'Elige la respuesta correcta',
 }
 
+// Prácticas que llegan con el contenido del curso: en el editor solo se pueden ver (opción A)
+export const TIPOS_SOLO_CARGA = {
+  pantallas: 'Práctica de varias pantallas',
+  escribir: 'Práctica de escribir',
+  mensajes: 'Práctica de mensajes: ¿real o engaño?',
+}
+
+export function nombreTipoActividad(tipo) {
+  return TIPOS_ACTIVIDAD[tipo] ?? TIPOS_SOLO_CARGA[tipo] ?? tipo
+}
+
+export function esSoloCarga(paso) {
+  return Object.hasOwn(TIPOS_SOLO_CARGA, paso.actividad?.tipo)
+}
+
 export const TIPOS_RECURSO = {
   icono: 'Ícono',
   lista: 'Lista',
   aviso: 'Aviso importante',
   video: 'Video de YouTube',
+  palabra: 'Palabra nueva',
 }
 
 // Un video por paso y solo en pasos de lectura (3.24.8)
@@ -58,6 +78,7 @@ export function recursoVacio(tipo) {
   if (tipo === 'lista') return { tipo, elementos: ['', ''] }
   // Video nuevo: el editor manda el enlace (url) y el backend guarda solo el idVideo
   if (tipo === 'video') return { tipo, url: '', titulo: '' }
+  if (tipo === 'palabra') return { tipo, termino: '', significado: '' }
   return { tipo: 'aviso', texto: '' }
 }
 
@@ -109,6 +130,9 @@ export function limpiarPaso(paso) {
     if (recurso.tipo === 'icono') return { tipo: 'icono', nombre: recortar(recurso.nombre), alt: recortar(recurso.alt) }
     if (recurso.tipo === 'lista') return { tipo: 'lista', elementos: recurso.elementos.map(recortar) }
     if (recurso.tipo === 'aviso') return { tipo: 'aviso', texto: recortar(recurso.texto) }
+    if (recurso.tipo === 'palabra') {
+      return { tipo: 'palabra', termino: recortar(recurso.termino), significado: recortar(recurso.significado) }
+    }
     // Nunca se mandan url e idVideo juntos: enlace nuevo con url, video existente con idVideo
     if (recurso.tipo === 'video') {
       if (recurso.url !== undefined) return { tipo: 'video', plataforma: 'youtube', url: conProtocolo(recortar(recurso.url)), titulo: recortar(recurso.titulo) }
@@ -133,6 +157,8 @@ export function limpiarPaso(paso) {
       mensajeAcierto: recortar(actividad.mensajeAcierto),
     }
     if (actividad.tipo === 'toque') {
+      // Las prácticas guiadas (la demostración empieza sola) conservan su marca al editarlas
+      if (actividad.guiada === true) limpia.guiada = true
       limpia.pantalla = { titulo: recortar(actividad.pantalla.titulo) }
       if (recortar(actividad.pantalla.subtitulo)) limpia.pantalla.subtitulo = recortar(actividad.pantalla.subtitulo)
     } else {
@@ -191,6 +217,10 @@ export function validarPaso(paso) {
       })
     }
     if (recurso.tipo === 'aviso') revisar(`${ruta}.texto`, recurso.texto, LIMITES_PASO.aviso, 'el aviso')
+    if (recurso.tipo === 'palabra') {
+      revisar(`${ruta}.termino`, recurso.termino, LIMITES_PASO.termino, 'la palabra nueva')
+      revisar(`${ruta}.significado`, recurso.significado, LIMITES_PASO.significado, 'qué significa la palabra')
+    }
     if (recurso.tipo === 'video') {
       if (paso.actividad.tipo !== 'lectura') {
         errores[ruta] = 'El video solo se puede usar en actividades de lectura.'
@@ -206,6 +236,9 @@ export function validarPaso(paso) {
   })
   if (paso.recursos.filter((recurso) => recurso.tipo === 'video').length > 1) {
     errores.recursos = 'Una actividad puede tener solo un video.'
+  }
+  if (paso.recursos.filter((recurso) => recurso.tipo === 'palabra').length > MAX_PALABRAS) {
+    errores.recursos = `Una actividad puede tener hasta ${MAX_PALABRAS} palabras nuevas.`
   }
 
   const { actividad } = paso

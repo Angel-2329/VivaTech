@@ -8,7 +8,7 @@ const formatoHora = new Intl.DateTimeFormat('es-MX', {
 })
 
 
-function TelefonoSimulado({ etiqueta, aviso, children }) {
+function TelefonoSimulado({ etiqueta, aviso, barraInferior = false, children }) {
   const [hora] = useState(() => formatoHora.format(new Date()))
 
   return (
@@ -34,11 +34,33 @@ function TelefonoSimulado({ etiqueta, aviso, children }) {
         <div className="telefono__pantalla">
           {aviso}
           {children}
+          {barraInferior && <BarraInferiorBanco />}
         </div>
 
         <div className="telefono__inicio" aria-hidden="true" />
       </div>
     </section>
+  )
+}
+
+// Barra de opciones de abajo, como en una aplicación de banco real. Es solo decoración.
+const OPCIONES_BARRA = [
+  ['home', 'Inicio'],
+  ['receipt_long', 'Movimientos'],
+  ['payments', 'Pagar'],
+  ['menu', 'Más'],
+]
+
+function BarraInferiorBanco() {
+  return (
+    <div className="app-banco__barra" aria-hidden="true">
+      {OPCIONES_BARRA.map(([icono, texto], posicion) => (
+        <span key={texto} className={`app-banco__barra-opcion${posicion === 0 ? ' is-activa' : ''}`}>
+          <span className="vt-icon">{icono}</span>
+          {texto}
+        </span>
+      ))}
+    </div>
   )
 }
 

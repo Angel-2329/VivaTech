@@ -41,6 +41,21 @@ function Recurso({ recurso }) {
     )
   }
 
+  if (recurso.tipo === 'palabra') {
+    return (
+      <div className="palabra-nueva">
+        <span className="vt-icon palabra-nueva__icono" aria-hidden="true">
+          menu_book
+        </span>
+        <div>
+          <p className="palabra-nueva__etiqueta">Palabra nueva</p>
+          <p className="palabra-nueva__termino">{recurso.termino}</p>
+          <p className="palabra-nueva__significado">{recurso.significado}</p>
+        </div>
+      </div>
+    )
+  }
+
   if (recurso.tipo === 'aviso') {
     return (
       <div className="vt-alert vt-alert-warning">
