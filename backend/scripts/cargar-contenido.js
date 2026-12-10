@@ -2,7 +2,12 @@ const { readFile } = require('node:fs/promises');
 const path = require('node:path');
 const { validarCurso } = require('../src/services/validar-contenido');
 
-const ARCHIVO_CONTENIDO = path.join(__dirname, '..', 'data', 'contenido-inicial.json');
+// Archivos de contenido que se pueden cargar y cuántos cursos trae cada uno.
+// «expo» son los dos cursos nuevos de Expoproyectos; los cursos anteriores se retiran desde Contenido.
+const ARCHIVOS_CONTENIDO = Object.freeze({
+  inicial: { ruta: path.join(__dirname, '..', 'data', 'contenido-inicial.json'), nombre: 'contenido-inicial.json', cursos: 4 },
+  expo: { ruta: path.join(__dirname, '..', 'data', 'contenido-expo.json'), nombre: 'contenido-expo.json', cursos: 2 }
+});
 
 class ErrorCargaContenido extends Error {
   constructor(codigo, mensaje) {
@@ -28,9 +33,12 @@ function normalizarTextos(valor) {
   return valor;
 }
 
-function prepararContenido(contenido) {
-  if (!Array.isArray(contenido) || contenido.length !== 4) {
-    throw new ErrorCargaContenido('contenido_invalido', 'El archivo debe contener los cuatro cursos iniciales.');
+function prepararContenido(contenido, cantidad = ARCHIVOS_CONTENIDO.inicial.cursos) {
+  if (!Array.isArray(contenido) || contenido.length !== cantidad) {
+    throw new ErrorCargaContenido(
+      'contenido_invalido',
+      cantidad === 4 ? 'El archivo debe contener los cuatro cursos iniciales.' : `El archivo debe contener ${cantidad} cursos.`
+    );
   }
 
   const claves = new Set();
@@ -62,9 +70,9 @@ function prepararContenido(contenido) {
   return normalizarTextos(contenido);
 }
 
-async function cargarContenido(pool, uid, contenido) {
+async function cargarContenido(pool, uid, contenido, cantidad) {
   const uidAdministrador = validarUid(uid);
-  const cursos = prepararContenido(contenido);
+  const cursos = prepararContenido(contenido, cantidad);
   const cliente = await pool.connect();
   let transaccionActiva = false;
   let descartarConexion = false;
@@ -195,10 +203,17 @@ async function ejecutar(argumentos, {
   informar = console.log,
   informarError = console.error
 } = {}) {
-  if (!Array.isArray(argumentos) || argumentos.length !== 1) {
-    informarError('Uso: npm run cargar-contenido -- "UID_DEL_ADMINISTRADOR"');
+  const conjunto = Array.isArray(argumentos) && argumentos.length === 2 ? argumentos[1] : 'inicial';
+  if (
+    !Array.isArray(argumentos)
+    || argumentos.length < 1
+    || argumentos.length > 2
+    || !Object.hasOwn(ARCHIVOS_CONTENIDO, conjunto)
+  ) {
+    informarError('Uso: npm run cargar-contenido -- "UID_DEL_ADMINISTRADOR" [expo]');
     return 1;
   }
+  const archivo = ARCHIVOS_CONTENIDO[conjunto];
 
   let pool;
   let codigo = 0;
@@ -206,9 +221,9 @@ async function ejecutar(argumentos, {
     const uid = validarUid(argumentos[0]);
     let texto;
     try {
-      texto = await leerArchivo(ARCHIVO_CONTENIDO, 'utf8');
+      texto = await leerArchivo(archivo.ruta, 'utf8');
     } catch {
-      throw new ErrorCargaContenido('archivo_no_disponible', 'No fue posible leer backend/data/contenido-inicial.json.');
+      throw new ErrorCargaContenido('archivo_no_disponible', `No fue posible leer backend/data/${archivo.nombre}.`);
     }
 
     let contenido;
@@ -217,9 +232,9 @@ async function ejecutar(argumentos, {
     } catch {
       throw new ErrorCargaContenido('json_invalido', 'El archivo de contenido inicial no contiene JSON válido.');
     }
-    prepararContenido(contenido);
+    prepararContenido(contenido, archivo.cursos);
     pool = crearPool();
-    const resultado = await cargarContenido(pool, uid, contenido);
+    const resultado = await cargarContenido(pool, uid, contenido, archivo.cursos);
     informar(
       `Carga completada. Cursos creados: ${resultado.cursosCreados}. `
       + `Ya registrados: ${resultado.cursosYaRegistrados}. `

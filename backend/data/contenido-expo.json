@@ -1,0 +1,2805 @@
+[
+  {
+    "claveCarga": "banco-celular-paso-a-paso",
+    "categoria": "Banca móvil",
+    "orden": 30,
+    "titulo": "Mi banco en el celular, paso a paso",
+    "descripcion": "Acompaña a Doña Rosa a usar la aplicación de su banco desde cero: qué es, cómo instalarla, cómo entrar, cómo ver su dinero y cómo reconocer mensajes falsos.",
+    "lecciones": [
+      {
+        "orden": 1,
+        "titulo": "¿Qué es una aplicación del banco?",
+        "duracionEstimadaMinutos": 10,
+        "objetivo": "Entender qué es la aplicación del banco y para qué le sirve a Doña Rosa en su día a día.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Te presentamos a Doña Rosa. Vende tamales en su colonia y cada quincena hace fila en el banco. Su hija le dijo que eso lo puede hacer desde el celular. En este curso la vas a acompañar paso a paso.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "waving_hand",
+                "alt": "Doña Rosa saluda"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Vas a conocer la aplicación de su banco.",
+                  "Vas a practicar en un celular de práctica, sin dinero real.",
+                  "Si te equivocas, no pasa nada: puedes intentarlo otra vez."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "Todo es una práctica: nadie usa tu dinero ni tus datos."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "Una aplicación es un programa del celular. La aplicación del banco se baja de la tienda de aplicaciones y te deja ver tu saldo desde tu casa, sin hacer fila.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Aplicación",
+                "significado": "Es un programa que se usa en el celular, como la cámara o los mensajes. También le dicen app."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Tienda de aplicaciones",
+                "significado": "Es el lugar del celular donde se bajan las aplicaciones. En los celulares Android se llama Play Store y en el iPhone, App Store."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Saldo",
+                "significado": "Es el dinero que tienes hoy en tu cuenta."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Este es el celular de Doña Rosa. Para abrir la aplicación de su banco, toca el botón de Banco Oaxaca.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Mi celular",
+                "subtitulo": "Las aplicaciones de Doña Rosa"
+              },
+              "opciones": [
+                {
+                  "id": "camara",
+                  "texto": "Cámara",
+                  "icono": "photo_camera"
+                },
+                {
+                  "id": "banco",
+                  "texto": "Banco Oaxaca",
+                  "icono": "account_balance"
+                },
+                {
+                  "id": "mensajes",
+                  "texto": "Mensajes",
+                  "icono": "sms"
+                },
+                {
+                  "id": "reloj",
+                  "texto": "Reloj",
+                  "icono": "schedule"
+                }
+              ],
+              "correcta": "banco",
+              "pista": "Busca el dibujo del edificio que dice Banco Oaxaca.",
+              "mensajeAcierto": "¡Muy bien! Así se abre la aplicación del banco.",
+              "guiada": true
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Doña Rosa ya entró a su aplicación. Quiere saber cuánto dinero tiene. Toca el botón correcto.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Inicio",
+                "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?"
+              },
+              "opciones": [
+                {
+                  "id": "transferir",
+                  "texto": "Transferir",
+                  "icono": "swap_horiz"
+                },
+                {
+                  "id": "saldo",
+                  "texto": "Consultar saldo",
+                  "icono": "account_balance_wallet"
+                },
+                {
+                  "id": "pagar",
+                  "texto": "Pagar servicios",
+                  "icono": "receipt_long"
+                },
+                {
+                  "id": "ayuda",
+                  "texto": "Ayuda",
+                  "icono": "help"
+                }
+              ],
+              "correcta": "saldo",
+              "pista": "Recuerda: el saldo es el dinero que tienes hoy.",
+              "mensajeAcierto": "¡Exacto! Doña Rosa tiene $4,830.00 en su cuenta."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Repasemos lo que aprendiste en este módulo.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "quiz",
+                "alt": "Pregunta de repaso"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Qué es la aplicación del banco?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Un programa del celular para ver y usar tu dinero"
+                },
+                {
+                  "id": "b",
+                  "texto": "Una tarjeta nueva que te manda el banco"
+                },
+                {
+                  "id": "c",
+                  "texto": "Un mensaje que te llega por WhatsApp"
+                }
+              ],
+              "correcta": "a",
+              "pista": "Piensa en lo que hiciste en el celular de práctica.",
+              "mensajeAcierto": "¡Correcto! Con ella ves tu dinero sin hacer fila."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Un consejo para la vida real: la aplicación es tan segura como tú la cuides.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "verified_user",
+                "alt": "Escudo de seguridad"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Usa solo la aplicación de tu banco, ninguna otra.",
+                  "No le prestes tu celular abierto a personas desconocidas.",
+                  "Si algo no entiendes, pregunta en tu sucursal."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "El banco nunca te pide tu contraseña ni tu NIP por mensaje o por llamada."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 2,
+        "titulo": "Instala la aplicación correcta",
+        "duracionEstimadaMinutos": 12,
+        "objetivo": "Bajar la aplicación verdadera del banco desde la tienda de aplicaciones y no caer en aplicaciones falsas.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Hay aplicaciones falsas que se parecen a la del banco. Las hacen personas que quieren robar datos. Hoy Doña Rosa va a aprender a reconocer la verdadera.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "download",
+                "alt": "Bajar una aplicación"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Baja la aplicación solo desde la tienda de aplicaciones.",
+                  "Revisa quién la hizo: debe ser el mismo banco.",
+                  "Nunca la bajes desde un enlace que te mandaron por mensaje."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "La Condusef pide no bajar aplicaciones del banco desde enlaces en mensajes, aunque parezcan del banco."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "Para instalar la aplicación, se busca en la tienda de aplicaciones. Ahí cada aplicación dice quién la hizo: a eso le llaman el desarrollador. Un enlace en un mensaje te puede llevar a una aplicación falsa.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Instalar",
+                "significado": "Es bajar una aplicación a tu celular para poder usarla."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Desarrollador",
+                "significado": "Es la empresa que hizo la aplicación. En la aplicación verdadera del banco, el desarrollador es el mismo banco."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Enlace",
+                "significado": "Son letras azules o subrayadas en un mensaje que te llevan a otra página al tocarlas. También le dicen liga o link."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Ayuda a Doña Rosa a instalar la aplicación de Banco Oaxaca. Primero mira cómo se hace.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Tienda de aplicaciones",
+                  "subtitulo": "¿Qué quieres buscar?",
+                  "opciones": [
+                    {
+                      "id": "buscar",
+                      "texto": "Buscar: Banco Oaxaca",
+                      "icono": "search"
+                    },
+                    {
+                      "id": "juegos",
+                      "texto": "Juegos",
+                      "icono": "sports_esports"
+                    },
+                    {
+                      "id": "populares",
+                      "texto": "Más populares",
+                      "icono": "trending_up"
+                    }
+                  ],
+                  "correcta": "buscar",
+                  "pista": "Primero hay que buscar el nombre del banco."
+                },
+                {
+                  "titulo": "Resultados",
+                  "subtitulo": "Resultados para: Banco Oaxaca",
+                  "opciones": [
+                    {
+                      "id": "plus",
+                      "texto": "Banco Oaxaca PLUS · Bonos gratis",
+                      "icono": "redeem"
+                    },
+                    {
+                      "id": "oficial",
+                      "texto": "Banco Oaxaca · Desarrollador: Banco Oaxaca",
+                      "icono": "verified"
+                    },
+                    {
+                      "id": "ya",
+                      "texto": "Préstamos Oaxaca YA · Apps Rápidas",
+                      "icono": "bolt"
+                    }
+                  ],
+                  "correcta": "oficial",
+                  "pista": "Fíjate en el desarrollador: debe ser el mismo banco."
+                },
+                {
+                  "titulo": "Banco Oaxaca",
+                  "subtitulo": "¿Instalar esta aplicación?",
+                  "datos": [
+                    {
+                      "etiqueta": "Desarrollador",
+                      "valor": "Banco Oaxaca"
+                    },
+                    {
+                      "etiqueta": "Descargas",
+                      "valor": "Más de un millón"
+                    }
+                  ],
+                  "opciones": [
+                    {
+                      "id": "instalar",
+                      "texto": "Instalar"
+                    },
+                    {
+                      "id": "cancelar",
+                      "texto": "Cancelar"
+                    }
+                  ],
+                  "correcta": "instalar",
+                  "pista": "Ya revisaste que es la verdadera. Toca Instalar."
+                }
+              ],
+              "mensajeAcierto": "¡Muy bien! Instalaste la aplicación verdadera.",
+              "final": {
+                "titulo": "Aplicación instalada",
+                "texto": "Ya aparece Banco Oaxaca en la pantalla de tu celular."
+              },
+              "guiada": true
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "A Doña Rosa le llegó un mensaje que dice ser del banco. Léelo y decide si puede confiar en él.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "mensajes",
+              "mensajes": [
+                {
+                  "id": "app",
+                  "remitente": "55 8765 4321",
+                  "hora": "9:40",
+                  "texto": "BANCO OAXACA: Descarga nuestra NUEVA app y recibe $500 de regalo: bancoaxaca-app.xyz Solo hoy."
+                },
+                {
+                  "id": "hija",
+                  "remitente": "Lupita (hija)",
+                  "hora": "Ayer",
+                  "texto": "Mamá, mañana te enseño a usar la aplicación del banco."
+                },
+                {
+                  "id": "banco",
+                  "remitente": "Banco Oaxaca",
+                  "hora": "Lunes",
+                  "texto": "Tu pago de $486.00 a Luz del Valle se realizó con éxito.",
+                  "esBanco": true
+                }
+              ],
+              "revisar": "app",
+              "respuesta": "engano",
+              "senales": [
+                "Viene de un número que no conoces.",
+                "Te regala dinero que no pediste.",
+                "Te pide bajar la aplicación desde un enlace.",
+                "Te apura: «Solo hoy»."
+              ],
+              "consejo": "No toques el enlace y bórralo. La aplicación del banco solo se baja desde la tienda de aplicaciones.",
+              "pista": "Recuerda de dónde se baja la aplicación verdadera.",
+              "mensajeAcierto": "¡Bien hecho! Es un engaño."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Repasemos.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "quiz",
+                "alt": "Pregunta de repaso"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Cómo sabes que una aplicación es la verdadera del banco?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Porque promete regalos"
+                },
+                {
+                  "id": "b",
+                  "texto": "Porque el desarrollador es el mismo banco"
+                },
+                {
+                  "id": "c",
+                  "texto": "Porque me llegó en un mensaje"
+                }
+              ],
+              "correcta": "b",
+              "pista": "Piensa en lo que revisaste en la tienda de aplicaciones.",
+              "mensajeAcierto": "¡Exacto! El desarrollador te dice quién hizo la aplicación."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Un consejo para la vida real: si no estás segura de cuál es la aplicación verdadera, pregunta antes de instalar.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "verified_user",
+                "alt": "Escudo de seguridad"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Pide ayuda a alguien de confianza o en tu sucursal.",
+                  "Revisa el nombre del desarrollador antes de instalar.",
+                  "Si ya bajaste una aplicación falsa, avisa a tu banco ese mismo día."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 3,
+        "titulo": "Entra de forma segura",
+        "duracionEstimadaMinutos": 12,
+        "objetivo": "Entrar a la aplicación con huella o contraseña, sin compartir datos secretos, y elegir una conexión segura.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Para entrar a la aplicación necesitas una llave: tu huella, tu cara o una contraseña. Es como la llave de tu casa: solo tú la usas.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "lock",
+                "alt": "Candado"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Tu contraseña no se le dice a nadie, ni a tu familia.",
+                  "No la anotes en un papel junto al celular.",
+                  "Si alguien la vio, cámbiala desde la aplicación."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "La contraseña y el NIP protegen tu dinero. A veces el banco te manda un código de seguridad para confirmar que eres tú.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Contraseña",
+                "significado": "Es una palabra o un número secreto que solo tú sabes y que te deja entrar a la aplicación."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "NIP",
+                "significado": "Son los 4 números secretos de tu tarjeta. Se usan en el cajero y al pagar en las tiendas."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Código de seguridad",
+                "significado": "Son números que el banco te manda por mensaje para confirmar que eres tú. Nunca se le dan a nadie."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Doña Rosa abrió su aplicación. Ayúdala a entrar con su huella. Primero mira cómo se hace.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Bienvenida, Rosa",
+                "subtitulo": "¿Cómo quieres entrar?"
+              },
+              "opciones": [
+                {
+                  "id": "huella",
+                  "texto": "Entrar con huella",
+                  "icono": "fingerprint"
+                },
+                {
+                  "id": "olvide",
+                  "texto": "Olvidé mi contraseña",
+                  "icono": "help"
+                },
+                {
+                  "id": "nueva",
+                  "texto": "Abrir una cuenta nueva",
+                  "icono": "person_add"
+                }
+              ],
+              "correcta": "huella",
+              "pista": "Busca el dibujo de la huella del dedo.",
+              "mensajeAcierto": "¡Adentro! Tu huella es solo tuya y nadie más la puede usar.",
+              "guiada": true
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Doña Rosa está en la plaza y quiere revisar su cuenta. Su celular le ofrece un wifi gratis. Elige la forma segura de conectarse.",
+            "recursos": [
+              {
+                "tipo": "palabra",
+                "termino": "Wifi",
+                "significado": "Es internet sin cables. El de tu casa es seguro; el wifi gratis de lugares públicos puede no serlo."
+              }
+            ],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Conexión",
+                "subtitulo": "¿Cómo te quieres conectar?"
+              },
+              "opciones": [
+                {
+                  "id": "plaza",
+                  "texto": "WiFi gratis Plaza",
+                  "icono": "wifi"
+                },
+                {
+                  "id": "datos",
+                  "texto": "Usar mis datos del celular",
+                  "icono": "signal_cellular_alt"
+                },
+                {
+                  "id": "cafe",
+                  "texto": "WiFi abierta Café Centro",
+                  "icono": "wifi"
+                }
+              ],
+              "correcta": "datos",
+              "pista": "Las redes gratis de lugares públicos pueden ser peligrosas.",
+              "mensajeAcierto": "¡Correcto! Para entrar a tu banco, usa tus datos o el internet de tu casa."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Suena el teléfono: «Le hablo del banco. Para proteger su cuenta, díctame el código que le acaba de llegar».",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "call",
+                "alt": "Llamada"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Qué hace Doña Rosa?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Le dicta el código porque suena amable"
+                },
+                {
+                  "id": "b",
+                  "texto": "Cuelga y llama ella al número de atrás de su tarjeta"
+                },
+                {
+                  "id": "c",
+                  "texto": "Le da su NIP para que la ayude más rápido"
+                }
+              ],
+              "correcta": "b",
+              "pista": "Un empleado del banco nunca te pide tu código ni tu NIP.",
+              "mensajeAcierto": "¡Exacto! Colgar y llamar tú al número oficial te protege."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Un consejo para la vida real: activa la huella o la cara para entrar. Es más rápido y nadie más la puede usar.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "verified_user",
+                "alt": "Escudo de seguridad"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Ponle bloqueo de pantalla a tu celular.",
+                  "Cierra la aplicación cuando termines.",
+                  "Si pierdes tu celular, llama a tu banco para que bloqueen el acceso."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "El banco nunca te pide tu contraseña, tu NIP ni tus códigos por llamada, mensaje o correo."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 4,
+        "titulo": "¿Dónde está mi dinero? Saldo y movimientos",
+        "duracionEstimadaMinutos": 13,
+        "objetivo": "Ver el saldo, leer la lista de movimientos y saber qué hacer ante un cobro que no reconoces.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Doña Rosa quiere saber si ya le depositaron el pago de un pedido de tamales. En la aplicación lo puede ver sin ir al banco.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "account_balance_wallet",
+                "alt": "Cartera"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Vas a ver cuánto dinero tiene.",
+                  "Vas a leer la lista de lo que entró y salió.",
+                  "Vas a encontrar un cobro que ella no hizo."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "En la aplicación verás tus movimientos. Un depósito es dinero que entra y un cargo es dinero que sale.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Movimientos",
+                "significado": "Es la lista de todo el dinero que entró y salió de tu cuenta. Lo más nuevo aparece hasta arriba."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Depósito",
+                "significado": "Es dinero que entra a tu cuenta. En la lista lleva el signo de más (+)."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Cargo",
+                "significado": "Es dinero que sale de tu cuenta, como una compra o un pago. Lleva el signo de menos (−)."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Ayuda a Doña Rosa a revisar si ya le llegó su dinero. Primero mira cómo se hace.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "movimientos",
+                      "texto": "Ver movimientos",
+                      "icono": "list_alt"
+                    },
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    },
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar servicios",
+                      "icono": "receipt_long"
+                    }
+                  ],
+                  "correcta": "movimientos",
+                  "pista": "La lista de lo que entra y sale se llama movimientos."
+                },
+                {
+                  "titulo": "Movimientos",
+                  "subtitulo": "Saldo disponible: $4,830.00",
+                  "opciones": [
+                    {
+                      "id": "deposito",
+                      "texto": "+ $1,200.00 · Depósito · Hoy",
+                      "icono": "arrow_downward"
+                    },
+                    {
+                      "id": "farmacia",
+                      "texto": "− $214.50 · Farmacia del Centro · Ayer",
+                      "icono": "arrow_upward"
+                    },
+                    {
+                      "id": "luz",
+                      "texto": "− $486.00 · Luz del Valle · 18 nov",
+                      "icono": "arrow_upward"
+                    }
+                  ],
+                  "correcta": "deposito",
+                  "pista": "El dinero que entra lleva el signo de más (+)."
+                }
+              ],
+              "mensajeAcierto": "¡Muy bien! Ya le llegó el pago de sus tamales.",
+              "final": {
+                "titulo": "Depósito recibido",
+                "texto": "Llegaron $1,200.00 hoy a las 10:15."
+              },
+              "guiada": true
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Doña Rosa revisa con calma y algo no le cuadra. Toca el cargo que ella NO hizo.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Movimientos",
+                "subtitulo": "Revisa cada cargo con calma"
+              },
+              "opciones": [
+                {
+                  "id": "farmacia",
+                  "texto": "− $214.50 · Farmacia del Centro · Ayer",
+                  "icono": "local_pharmacy"
+                },
+                {
+                  "id": "tienda",
+                  "texto": "− $1,899.00 · TIENDA ONLINE XZ · 3:12 a. m.",
+                  "icono": "shopping_cart"
+                },
+                {
+                  "id": "luz",
+                  "texto": "− $486.00 · Luz del Valle · 18 nov",
+                  "icono": "bolt"
+                }
+              ],
+              "correcta": "tienda",
+              "pista": "Ella no compra por internet, y menos a las 3 de la mañana.",
+              "mensajeAcierto": "¡Bien visto! Un cobro que no reconoces puede ser un fraude."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Para que no le cobren más, bloquea la tarjeta de Doña Rosa desde la aplicación.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    },
+                    {
+                      "id": "tarjeta",
+                      "texto": "Mi tarjeta",
+                      "icono": "credit_card"
+                    },
+                    {
+                      "id": "ayuda",
+                      "texto": "Ayuda",
+                      "icono": "help"
+                    }
+                  ],
+                  "correcta": "tarjeta",
+                  "pista": "Busca la opción de la tarjeta."
+                },
+                {
+                  "titulo": "Mi tarjeta",
+                  "subtitulo": "Tarjeta que termina en 4417",
+                  "opciones": [
+                    {
+                      "id": "limite",
+                      "texto": "Cambiar límite de compras",
+                      "icono": "tune"
+                    },
+                    {
+                      "id": "bloquear",
+                      "texto": "Bloquear tarjeta",
+                      "icono": "credit_card_off"
+                    },
+                    {
+                      "id": "puntos",
+                      "texto": "Ver mis puntos",
+                      "icono": "stars"
+                    }
+                  ],
+                  "correcta": "bloquear",
+                  "pista": "Busca la palabra bloquear."
+                },
+                {
+                  "titulo": "Bloquear tarjeta",
+                  "subtitulo": "¿Seguro que quieres bloquearla?",
+                  "datos": [
+                    {
+                      "etiqueta": "Tarjeta",
+                      "valor": "Termina en 4417"
+                    }
+                  ],
+                  "opciones": [
+                    {
+                      "id": "si",
+                      "texto": "Sí, bloquear"
+                    },
+                    {
+                      "id": "no",
+                      "texto": "Cancelar"
+                    }
+                  ],
+                  "correcta": "si",
+                  "pista": "Toca el botón para confirmar el bloqueo."
+                }
+              ],
+              "mensajeAcierto": "¡Listo! La tarjeta quedó bloqueada.",
+              "final": {
+                "titulo": "Tarjeta bloqueada",
+                "texto": "Ya nadie puede comprar con ella. Pide una nueva en tu banco."
+              }
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "La tarjeta de Doña Rosa ya está bloqueada.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "support_agent",
+                "alt": "Atención del banco"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Qué más debe hacer?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Nada, ya está segura"
+                },
+                {
+                  "id": "b",
+                  "texto": "Reportar el cobro al banco hoy y guardar el folio"
+                },
+                {
+                  "id": "c",
+                  "texto": "Contarlo en sus redes sociales"
+                }
+              ],
+              "correcta": "b",
+              "pista": "El banco revisa el cobro, pero tú le tienes que avisar.",
+              "mensajeAcierto": "¡Correcto! El folio es el número de tu reporte: guárdalo."
+            }
+          },
+          {
+            "orden": 7,
+            "instruccion": "Un consejo para la vida real: revisa tus movimientos una vez a la semana.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "verified_user",
+                "alt": "Escudo de seguridad"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Si ves un cobro que no hiciste, bloquea tu tarjeta.",
+                  "Repórtalo a tu banco ese mismo día.",
+                  "Guarda el folio que te den."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 5,
+        "titulo": "¿Real o engaño? Mensajes y llamadas falsas",
+        "duracionEstimadaMinutos": 13,
+        "objetivo": "Reconocer las señales de mensajes y llamadas falsas a nombre del banco y saber qué hacer.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Hay personas que se hacen pasar por el banco para robar dinero. Mandan mensajes o llaman con prisa, miedo o premios para que no pienses.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "gpp_maybe",
+                "alt": "Alerta"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Te meten prisa: «tu cuenta se bloquea HOY».",
+                  "Te piden tu contraseña, tu NIP o un código.",
+                  "Traen un enlace raro para que lo toques."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "Ningún banco te pide datos secretos por mensaje, llamada o correo. Si te los piden, es un engaño."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "A este tipo de engaño se le llama fraude. Algunos llegan por SMS y otros por llamada.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Fraude",
+                "significado": "Es un engaño para quitarte dinero o tus datos."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "SMS",
+                "significado": "Es un mensaje de texto que llega a tu celular, en la aplicación de Mensajes."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Así se ve un mensaje falso. Lee con calma sus señales: «BANC0 OAXACA: tu cuenta fue BLOQUEADA. Actívala YA en bancoaxaca-seguro.xyz».",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "search",
+                "alt": "Lupa"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Escribe BANC0 con un cero en lugar de la letra O.",
+                  "Te mete prisa: «YA».",
+                  "Trae un enlace raro para que lo toques."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Ahora tú. A Doña Rosa le llegó este mensaje. Léelo y decide si puede confiar.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "mensajes",
+              "mensajes": [
+                {
+                  "id": "compra",
+                  "remitente": "55 2468 1357",
+                  "hora": "8:05",
+                  "texto": "BANCO OAXACA: Detectamos una compra de $7,450. Si no fuiste tú, entra YA a bancoaxaca-ayuda.xyz"
+                },
+                {
+                  "id": "banco",
+                  "remitente": "Banco Oaxaca",
+                  "hora": "Ayer",
+                  "texto": "Recibiste un depósito de $1,200.00. Nunca compartas tus claves.",
+                  "esBanco": true
+                }
+              ],
+              "revisar": "compra",
+              "respuesta": "engano",
+              "senales": [
+                "Viene de un número que no conoces.",
+                "Te asusta con una compra grande.",
+                "Te pide entrar a un enlace."
+              ],
+              "consejo": "No toques el enlace. Abre tú la aplicación de tu banco y revisa tus movimientos.",
+              "pista": "Fíjate quién lo manda y qué te pide hacer.",
+              "mensajeAcierto": "¡Bien hecho! Es un engaño."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "No todos los mensajes son falsos. Lee este otro y decide.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "mensajes",
+              "mensajes": [
+                {
+                  "id": "pago",
+                  "remitente": "Banco Oaxaca",
+                  "hora": "10:30",
+                  "texto": "Banco Oaxaca: Hiciste un pago de $486.00 a Luz del Valle. Si no lo reconoces, llama al número de atrás de tu tarjeta.",
+                  "esBanco": true
+                },
+                {
+                  "id": "premio",
+                  "remitente": "55 1111 2222",
+                  "hora": "Ayer",
+                  "texto": "¡Ganaste un celular! Responde con tu NIP para enviártelo."
+                }
+              ],
+              "revisar": "pago",
+              "respuesta": "confiable",
+              "senales": [
+                "Viene del banco, no de un número desconocido.",
+                "Solo te avisa de un pago que sí hiciste.",
+                "No te pide datos ni trae enlaces."
+              ],
+              "consejo": "Aun así, si tienes duda, llama tú al número que está atrás de tu tarjeta.",
+              "pista": "¿Te pide algo? ¿Trae un enlace?",
+              "mensajeAcierto": "¡Correcto! Este mensaje es confiable."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Suena el teléfono: «Le hablo de Banco Oaxaca. Vimos una compra extraña. Para cancelarla, díctame el código que le llegó por SMS».",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "call",
+                "alt": "Llamada"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Qué hace Doña Rosa?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Le dicta el código para cancelar la compra"
+                },
+                {
+                  "id": "b",
+                  "texto": "Cuelga y llama ella al número de atrás de su tarjeta"
+                },
+                {
+                  "id": "c",
+                  "texto": "Le da su contraseña para que revisen"
+                }
+              ],
+              "correcta": "b",
+              "pista": "El código de seguridad es como tu firma: no se le da a nadie.",
+              "mensajeAcierto": "¡Así se hace! Colgar a tiempo protege tu dinero."
+            }
+          },
+          {
+            "orden": 7,
+            "instruccion": "La regla de oro de Doña Rosa: si te meten prisa o te piden datos, detente. No toques nada y revisa tú por un camino seguro.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "verified_user",
+                "alt": "Escudo de seguridad"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "No toques enlaces de mensajes que no esperabas.",
+                  "No compartas tu contraseña, tu NIP ni tus códigos.",
+                  "Llama tú al número de atrás de tu tarjeta.",
+                  "Cuéntaselo a tu familia para que también se cuide."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 6,
+        "titulo": "Reto final con Doña Rosa",
+        "duracionEstimadaMinutos": 12,
+        "objetivo": "Usar todo lo aprendido en una situación completa: de un mensaje falso a avisar al banco.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Es domingo en la noche y a Doña Rosa le llega un mensaje que la asusta. Ahora tú tomas las decisiones. ¿Te animas?",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "emoji_events",
+                "alt": "Trofeo"
+              },
+              {
+                "tipo": "aviso",
+                "texto": "Todo es una práctica: nadie usa tu dinero ni tus datos."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "Para este reto vas a usar lo que ya sabes: revisar tu saldo, leer tus movimientos y nunca compartir tu código de seguridad.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Saldo",
+                "significado": "Es el dinero que tienes hoy en tu cuenta."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Movimientos",
+                "significado": "Es la lista de todo el dinero que entró y salió de tu cuenta. Lo más nuevo aparece hasta arriba."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Código de seguridad",
+                "significado": "Son números que el banco te manda por mensaje para confirmar que eres tú. Nunca se le dan a nadie."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Este es el mensaje que le llegó. ¿Puede confiar en él?",
+            "recursos": [],
+            "actividad": {
+              "tipo": "mensajes",
+              "mensajes": [
+                {
+                  "id": "bloqueo",
+                  "remitente": "55 9090 1212",
+                  "hora": "21:40",
+                  "texto": "BANCO OAXACA: Tu cuenta será BLOQUEADA hoy. Para evitarlo responde con tu NIP."
+                },
+                {
+                  "id": "hija",
+                  "remitente": "Lupita (hija)",
+                  "hora": "18:02",
+                  "texto": "Mamá, ¿cómo te fue hoy con los tamales?"
+                }
+              ],
+              "revisar": "bloqueo",
+              "respuesta": "engano",
+              "senales": [
+                "Te asusta con bloquear tu cuenta.",
+                "Te pide tu NIP.",
+                "Viene de un número que no conoces."
+              ],
+              "consejo": "No respondas. Revisa tu cuenta en la aplicación verdadera de tu banco.",
+              "pista": "¿Qué te pide el mensaje?",
+              "mensajeAcierto": "¡Bien! Es un engaño."
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Doña Rosa abrió la aplicación verdadera para revisar su cuenta. Ayúdala.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    },
+                    {
+                      "id": "promos",
+                      "texto": "Promociones",
+                      "icono": "sell"
+                    },
+                    {
+                      "id": "movimientos",
+                      "texto": "Ver movimientos",
+                      "icono": "list_alt"
+                    }
+                  ],
+                  "correcta": "movimientos",
+                  "pista": "Los cobros aparecen en la lista de movimientos."
+                },
+                {
+                  "titulo": "Movimientos",
+                  "subtitulo": "Últimos movimientos",
+                  "opciones": [
+                    {
+                      "id": "deposito",
+                      "texto": "+ $1,200.00 · Depósito · Viernes",
+                      "icono": "arrow_downward"
+                    },
+                    {
+                      "id": "nada",
+                      "texto": "No hay cobros nuevos desde el viernes",
+                      "icono": "check_circle"
+                    },
+                    {
+                      "id": "luz",
+                      "texto": "− $486.00 · Luz del Valle · 18 nov",
+                      "icono": "arrow_upward"
+                    }
+                  ],
+                  "correcta": "nada",
+                  "pista": "Busca la frase que dice que no hubo cobros nuevos."
+                }
+              ],
+              "mensajeAcierto": "¡Exacto! Revisar tú misma te dio la respuesta.",
+              "final": {
+                "titulo": "Todo en orden",
+                "texto": "La cuenta de Doña Rosa está bien. El mensaje era falso."
+              }
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Media hora después le llaman «del banco» para «ayudarla» y le piden el código que le llegó por SMS.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "call",
+                "alt": "Llamada"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Qué hace Doña Rosa?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Cuelga: es parte del mismo engaño"
+                },
+                {
+                  "id": "b",
+                  "texto": "Le da el código para que la ayuden"
+                },
+                {
+                  "id": "c",
+                  "texto": "Le da su contraseña para que revisen"
+                }
+              ],
+              "correcta": "a",
+              "pista": "Primero el mensaje y luego la llamada: así trabajan quienes engañan.",
+              "mensajeAcierto": "¡Así se hace! Colgar a tiempo protege tu dinero."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Por último, Doña Rosa avisa al banco del intento de engaño.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar servicios",
+                      "icono": "receipt_long"
+                    },
+                    {
+                      "id": "ayuda",
+                      "texto": "Ayuda",
+                      "icono": "help"
+                    },
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    }
+                  ],
+                  "correcta": "ayuda",
+                  "pista": "Busca la opción de ayuda."
+                },
+                {
+                  "titulo": "Ayuda",
+                  "subtitulo": "¿En qué te podemos ayudar?",
+                  "opciones": [
+                    {
+                      "id": "preguntas",
+                      "texto": "Preguntas frecuentes",
+                      "icono": "help"
+                    },
+                    {
+                      "id": "reportar",
+                      "texto": "Reportar un fraude o mensaje falso",
+                      "icono": "report"
+                    },
+                    {
+                      "id": "sucursal",
+                      "texto": "Buscar sucursal",
+                      "icono": "location_on"
+                    }
+                  ],
+                  "correcta": "reportar",
+                  "pista": "Busca la palabra fraude."
+                }
+              ],
+              "mensajeAcierto": "¡Reto superado! Doña Rosa le ganó al engaño gracias a ti.",
+              "final": {
+                "titulo": "Reporte enviado",
+                "texto": "Folio de tu reporte: 0001-PRACTICA. Guárdalo."
+              }
+            }
+          },
+          {
+            "orden": 7,
+            "instruccion": "¡Felicidades! Ya sabes usar la aplicación de tu banco con cuidado. Termina el curso para obtener tu certificado.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "celebration",
+                "alt": "Celebración"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Baja la aplicación solo de la tienda de aplicaciones.",
+                  "Tu contraseña, tu NIP y tus códigos no se comparten.",
+                  "Revisa tus movimientos cada semana.",
+                  "Si dudas: no toques, cuelga y revisa tú."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "claveCarga": "recibos-desde-el-celular",
+    "categoria": "Pagos digitales",
+    "orden": 30,
+    "titulo": "Paga tus recibos desde el celular",
+    "descripcion": "Doña Rosa ya no quiere hacer fila para pagar la luz y el agua. Practica con ella a leer el recibo, pagar desde la aplicación, guardar el comprobante y evitar cobros falsos.",
+    "lecciones": [
+      {
+        "orden": 1,
+        "titulo": "Lee tu recibo sin perderte",
+        "duracionEstimadaMinutos": 10,
+        "objetivo": "Encontrar en el recibo la cantidad a pagar, la fecha límite y el número de servicio.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "A Doña Rosa le llegó su recibo de luz. Antes de pagar necesita encontrar tres datos. Hoy aprendes a leerlos rápido.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "receipt_long",
+                "alt": "Recibo"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Cuánto hay que pagar.",
+                  "Hasta qué día se puede pagar.",
+                  "El número que identifica su casa."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "Todo es una práctica: los recibos y las empresas son inventados."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "En tu recibo busca el total a pagar, la fecha límite y el número de servicio. Algunas empresas le llaman referencia.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Fecha límite",
+                "significado": "Es el último día para pagar sin que te cobren de más."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Número de servicio",
+                "significado": "Es el número que identifica tu casa ante la empresa. Con él, tu pago llega a tu recibo."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Referencia",
+                "significado": "Es otro nombre del número de servicio. Lo vas a escribir en la aplicación para pagar."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Este es el recibo de luz de Doña Rosa. Toca hasta qué día lo puede pagar. Primero mira cómo se hace.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Recibo de luz",
+                "subtitulo": "Luz del Valle (empresa inventada)"
+              },
+              "opciones": [
+                {
+                  "id": "total",
+                  "texto": "Total a pagar: $486.00",
+                  "icono": "payments"
+                },
+                {
+                  "id": "fecha",
+                  "texto": "Pagar antes del: 20 de diciembre",
+                  "icono": "event"
+                },
+                {
+                  "id": "periodo",
+                  "texto": "Periodo: 15 oct al 15 dic",
+                  "icono": "date_range"
+                },
+                {
+                  "id": "numero",
+                  "texto": "Número de servicio: 0123 4567 8901",
+                  "icono": "pin"
+                }
+              ],
+              "correcta": "fecha",
+              "pista": "Busca la fecha que dice «Pagar antes del».",
+              "mensajeAcierto": "¡Muy bien! Esa es la fecha límite.",
+              "guiada": true
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Ahora tú. En el mismo recibo, toca el número de servicio.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Recibo de luz",
+                "subtitulo": "Luz del Valle (empresa inventada)"
+              },
+              "opciones": [
+                {
+                  "id": "total",
+                  "texto": "Total a pagar: $486.00",
+                  "icono": "payments"
+                },
+                {
+                  "id": "fecha",
+                  "texto": "Pagar antes del: 20 de diciembre",
+                  "icono": "event"
+                },
+                {
+                  "id": "periodo",
+                  "texto": "Periodo: 15 oct al 15 dic",
+                  "icono": "date_range"
+                },
+                {
+                  "id": "numero",
+                  "texto": "Número de servicio: 0123 4567 8901",
+                  "icono": "pin"
+                }
+              ],
+              "correcta": "numero",
+              "pista": "Es el número largo separado en grupos.",
+              "mensajeAcierto": "¡Excelente! Ese número lo vas a necesitar para pagar."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Hoy es 22 de diciembre y el recibo decía «Pagar antes del: 20 de diciembre».",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "event_busy",
+                "alt": "Fecha vencida"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Qué le puede pasar a Doña Rosa?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Nada, se paga cuando uno quiera"
+                },
+                {
+                  "id": "b",
+                  "texto": "Le pueden cobrar de más o cortarle la luz"
+                }
+              ],
+              "correcta": "b",
+              "pista": "Piensa para qué sirve la fecha límite.",
+              "mensajeAcierto": "¡Correcto! Por eso conviene pagar unos días antes."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Un consejo para la vida real: cuando te llegue un recibo, márcalo con un plumón.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "edit",
+                "alt": "Plumón"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Encierra la cantidad a pagar.",
+                  "Encierra la fecha límite.",
+                  "Pon el recibo donde lo veas, por ejemplo en el refri."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 2,
+        "titulo": "Encuentra dónde se paga",
+        "duracionEstimadaMinutos": 10,
+        "objetivo": "Encontrar en la aplicación del banco la opción para pagar servicios y elegir la empresa correcta.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "En la aplicación del banco hay una sección para pagar la luz, el agua y el teléfono. Así Doña Rosa ya no gasta en pasajes ni hace fila.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "chair",
+                "alt": "Sillón de casa"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Abres la aplicación de tu banco.",
+                  "Entras a «Pagar servicios».",
+                  "Eliges la empresa de tu recibo."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "La luz, el agua y el gas son servicios. En la aplicación, cada empresa aparece con su nombre, igual que en tu recibo.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Servicios",
+                "significado": "Son los recibos que llegan a tu casa: luz, agua, gas, teléfono e internet."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Ayuda a Doña Rosa a llegar al pago de su luz. Primero mira cómo se hace.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar servicios",
+                      "icono": "receipt_long"
+                    },
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    },
+                    {
+                      "id": "saldo",
+                      "texto": "Consultar saldo",
+                      "icono": "account_balance_wallet"
+                    }
+                  ],
+                  "correcta": "pagar",
+                  "pista": "La luz y el agua son servicios. Busca el dibujo del recibo."
+                },
+                {
+                  "titulo": "Pagar servicios",
+                  "subtitulo": "Elige la empresa de tu recibo",
+                  "opciones": [
+                    {
+                      "id": "luz",
+                      "texto": "Luz del Valle",
+                      "icono": "bolt"
+                    },
+                    {
+                      "id": "agua",
+                      "texto": "Agua Clara",
+                      "icono": "water_drop"
+                    },
+                    {
+                      "id": "gas",
+                      "texto": "Gas Seguro",
+                      "icono": "local_fire_department"
+                    },
+                    {
+                      "id": "telefono",
+                      "texto": "Telefonía Sol",
+                      "icono": "call"
+                    }
+                  ],
+                  "correcta": "luz",
+                  "pista": "Su recibo es de luz: busca el rayo."
+                }
+              ],
+              "mensajeAcierto": "¡Muy bien! Ya llegaste al pago de la luz.",
+              "final": {
+                "titulo": "Luz del Valle",
+                "texto": "Ya puedes escribir tu número de servicio."
+              },
+              "guiada": true
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Ahora llegó el recibo del agua. Llega tú al pago de Agua Clara.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    },
+                    {
+                      "id": "saldo",
+                      "texto": "Consultar saldo",
+                      "icono": "account_balance_wallet"
+                    },
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar servicios",
+                      "icono": "receipt_long"
+                    },
+                    {
+                      "id": "ayuda",
+                      "texto": "Ayuda",
+                      "icono": "help"
+                    }
+                  ],
+                  "correcta": "pagar",
+                  "pista": "La luz y el agua son servicios. Busca el dibujo del recibo."
+                },
+                {
+                  "titulo": "Pagar servicios",
+                  "subtitulo": "Elige la empresa de tu recibo",
+                  "opciones": [
+                    {
+                      "id": "luz",
+                      "texto": "Luz del Valle",
+                      "icono": "bolt"
+                    },
+                    {
+                      "id": "agua",
+                      "texto": "Agua Clara",
+                      "icono": "water_drop"
+                    },
+                    {
+                      "id": "gas",
+                      "texto": "Gas Seguro",
+                      "icono": "local_fire_department"
+                    },
+                    {
+                      "id": "telefono",
+                      "texto": "Telefonía Sol",
+                      "icono": "call"
+                    }
+                  ],
+                  "correcta": "agua",
+                  "pista": "Busca la gota de agua."
+                }
+              ],
+              "mensajeAcierto": "¡Excelente! Lo hiciste sin ayuda.",
+              "final": {
+                "titulo": "Agua Clara",
+                "texto": "Ya puedes escribir tu número de servicio."
+              }
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Repasemos.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "quiz",
+                "alt": "Pregunta de repaso"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿En qué parte de la aplicación se paga la luz?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "En Transferir"
+                },
+                {
+                  "id": "b",
+                  "texto": "En Pagar servicios"
+                },
+                {
+                  "id": "c",
+                  "texto": "En Consultar saldo"
+                }
+              ],
+              "correcta": "b",
+              "pista": "La luz es un servicio.",
+              "mensajeAcierto": "¡Correcto! Ahí se pagan la luz, el agua y el teléfono."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Un consejo para la vida real: paga solo desde la aplicación de tu banco, la página oficial de la empresa o una tienda autorizada.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "verified_user",
+                "alt": "Escudo de seguridad"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Nunca pagues a la cuenta de una persona.",
+                  "Si no encuentras tu empresa, pregunta en tu banco.",
+                  "Tu recibo dice dónde puedes pagar."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 3,
+        "titulo": "Escribe el número de servicio y la cantidad",
+        "duracionEstimadaMinutos": 12,
+        "objetivo": "Copiar sin errores el número de servicio y la cantidad del recibo en la aplicación.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Para que el pago llegue a tu recibo, el número de servicio debe quedar igual. Con un solo número mal, el pago se va a otra casa.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "pin",
+                "alt": "Números"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Copia número por número.",
+                  "Revisa que no falte ni sobre ninguno.",
+                  "Antes de pagar, compara todo con tu recibo."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "En la aplicación vas a escribir el número de servicio y el monto con un teclado de números. Al terminar, toca «Listo» para que se revise.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Monto",
+                "significado": "Es la cantidad de dinero que vas a pagar."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Teclado",
+                "significado": "Son los botones con números que salen en la pantalla para escribir."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Copia el número de servicio del recibo de luz. Ve de cuatro en cuatro números, como vienen separados.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "escribir",
+              "pantalla": {
+                "titulo": "Pagar luz",
+                "subtitulo": "Luz del Valle"
+              },
+              "etiqueta": "Número de servicio",
+              "ayuda": "Son 12 números. Ve de 4 en 4.",
+              "respuesta": "012345678901",
+              "recibo": {
+                "empresa": "Luz del Valle",
+                "datos": [
+                  {
+                    "etiqueta": "Nombre",
+                    "valor": "Rosa Martínez"
+                  },
+                  {
+                    "etiqueta": "Número de servicio",
+                    "valor": "0123 4567 8901",
+                    "resaltado": true
+                  },
+                  {
+                    "etiqueta": "Total a pagar",
+                    "valor": "$486.00"
+                  }
+                ]
+              },
+              "pista": "Compara grupo por grupo con tu recibo.",
+              "mensajeAcierto": "¡Perfecto! El número quedó igual que en el recibo."
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Ahora escribe cuánto vas a pagar. Pon también los centavos.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "escribir",
+              "pantalla": {
+                "titulo": "Pagar luz",
+                "subtitulo": "Luz del Valle"
+              },
+              "etiqueta": "Cantidad a pagar",
+              "ayuda": "Usa el punto para los centavos.",
+              "respuesta": "486.00",
+              "recibo": {
+                "empresa": "Luz del Valle",
+                "datos": [
+                  {
+                    "etiqueta": "Número de servicio",
+                    "valor": "0123 4567 8901"
+                  },
+                  {
+                    "etiqueta": "Total a pagar",
+                    "valor": "$486.00",
+                    "resaltado": true
+                  },
+                  {
+                    "etiqueta": "Pagar antes del",
+                    "valor": "20 de diciembre"
+                  }
+                ]
+              },
+              "pista": "La cantidad está en «Total a pagar». No escribas el signo de pesos.",
+              "mensajeAcierto": "¡Muy bien! La cantidad es la misma del recibo."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Ahora copia tú el número de servicio del recibo del agua.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "escribir",
+              "pantalla": {
+                "titulo": "Pagar agua",
+                "subtitulo": "Agua Clara"
+              },
+              "etiqueta": "Número de servicio",
+              "ayuda": "Son 12 números.",
+              "respuesta": "778810203344",
+              "recibo": {
+                "empresa": "Agua Clara",
+                "datos": [
+                  {
+                    "etiqueta": "Nombre",
+                    "valor": "Rosa Martínez"
+                  },
+                  {
+                    "etiqueta": "Número de servicio",
+                    "valor": "7788 1020 3344",
+                    "resaltado": true
+                  },
+                  {
+                    "etiqueta": "Total a pagar",
+                    "valor": "$312.00"
+                  }
+                ]
+              },
+              "pista": "Ve de 4 en 4 y compara cada grupo.",
+              "mensajeAcierto": "¡Lo copiaste sin errores!"
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Doña Rosa escribió 0123 4567 891, pero su recibo dice 0123 4567 8901.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "search",
+                "alt": "Lupa"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Qué pasó?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Está bien, se parece"
+                },
+                {
+                  "id": "b",
+                  "texto": "Le faltó un número y debe corregirlo antes de pagar"
+                },
+                {
+                  "id": "c",
+                  "texto": "Le sobró un número"
+                }
+              ],
+              "correcta": "b",
+              "pista": "Cuenta los números del último grupo.",
+              "mensajeAcierto": "¡Buen ojo! Con un número de menos, el pago no llega."
+            }
+          },
+          {
+            "orden": 7,
+            "instruccion": "Un consejo para la vida real: antes de pagar, la aplicación te muestra un resumen. Léelo con calma.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "fact_check",
+                "alt": "Revisar datos"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Revisa el nombre de la empresa.",
+                  "Revisa el número de servicio.",
+                  "Revisa la cantidad."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "Un pago ya hecho no se puede deshacer desde la aplicación."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 4,
+        "titulo": "Tu comprobante, tu prueba",
+        "duracionEstimadaMinutos": 10,
+        "objetivo": "Pagar, guardar el comprobante y saber usarlo si hay un problema.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Al terminar de pagar, la aplicación te da un comprobante. Es la prueba de que pagaste, como el ticket de la tienda.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "receipt_long",
+                "alt": "Comprobante"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Folio o número de operación.",
+                  "Fecha y hora del pago.",
+                  "Empresa, número de servicio y cantidad."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "En el comprobante busca el folio. Puedes guardarlo en tu celular o tomarle una captura de pantalla.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Comprobante",
+                "significado": "Es el papel o la imagen que prueba que pagaste."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Folio",
+                "significado": "Es el número que identifica tu pago. Con él, la empresa encuentra lo que pagaste."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Captura de pantalla",
+                "significado": "Es una foto de lo que se ve en tu celular. Se guarda junto con tus fotos."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Doña Rosa ya escribió todo. Ahora va a pagar y a guardar su comprobante. Primero mira cómo se hace.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Confirmar pago",
+                  "subtitulo": "Revisa que todo sea igual a tu recibo",
+                  "datos": [
+                    {
+                      "etiqueta": "Empresa",
+                      "valor": "Luz del Valle"
+                    },
+                    {
+                      "etiqueta": "Número de servicio",
+                      "valor": "0123 4567 8901"
+                    },
+                    {
+                      "etiqueta": "Cantidad",
+                      "valor": "$486.00"
+                    }
+                  ],
+                  "opciones": [
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar $486.00"
+                    },
+                    {
+                      "id": "cancelar",
+                      "texto": "Cancelar"
+                    }
+                  ],
+                  "correcta": "pagar",
+                  "pista": "Si todo coincide con el recibo, paga."
+                },
+                {
+                  "titulo": "Pago realizado",
+                  "subtitulo": "Folio: 458921",
+                  "opciones": [
+                    {
+                      "id": "guardar",
+                      "texto": "Guardar comprobante",
+                      "icono": "download"
+                    },
+                    {
+                      "id": "compartir",
+                      "texto": "Compartir",
+                      "icono": "share"
+                    },
+                    {
+                      "id": "inicio",
+                      "texto": "Volver al inicio",
+                      "icono": "home"
+                    }
+                  ],
+                  "correcta": "guardar",
+                  "pista": "Busca la palabra guardar."
+                }
+              ],
+              "mensajeAcierto": "¡Listo! Pagó y guardó su prueba.",
+              "final": {
+                "titulo": "Comprobante guardado",
+                "texto": "Lo encuentras en tus fotos y en la aplicación."
+              },
+              "guiada": true
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Una semana después, Luz del Valle dice que no le llegó el pago. Toca el dato del comprobante que lo demuestra.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Comprobante",
+                "subtitulo": "Pago a Luz del Valle"
+              },
+              "opciones": [
+                {
+                  "id": "banco",
+                  "texto": "Banco Oaxaca",
+                  "icono": "account_balance"
+                },
+                {
+                  "id": "folio",
+                  "texto": "Folio de operación: 458921",
+                  "icono": "tag"
+                },
+                {
+                  "id": "gracias",
+                  "texto": "¡Gracias por tu pago!",
+                  "icono": "favorite"
+                }
+              ],
+              "correcta": "folio",
+              "pista": "El dato que identifica tu pago es un número.",
+              "mensajeAcierto": "¡Exacto! Con el folio, la empresa encuentra su pago."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Repasemos.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "folder",
+                "alt": "Carpeta"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "¿Hasta cuándo conviene guardar el comprobante?",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "Lo puedo borrar en cuanto pago"
+                },
+                {
+                  "id": "b",
+                  "texto": "Hasta ver el pago en mi siguiente recibo"
+                },
+                {
+                  "id": "c",
+                  "texto": "No hace falta guardarlo"
+                }
+              ],
+              "correcta": "b",
+              "pista": "El comprobante te sirve si la empresa dice que no pagaste.",
+              "mensajeAcierto": "¡Correcto! Guárdalo hasta que veas tu pago en el siguiente recibo."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Un consejo para la vida real: haz una carpeta para tus comprobantes.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "folder",
+                "alt": "Carpeta"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Guárdalos en tu celular o mándatelos por correo.",
+                  "No los publiques en redes: tienen datos de tu cuenta.",
+                  "Revisa que el pago aparezca en tu siguiente recibo."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 5,
+        "titulo": "Cuidado con los cobros falsos",
+        "duracionEstimadaMinutos": 13,
+        "objetivo": "Reconocer mensajes que se hacen pasar por la empresa de luz o de agua y pagar solo en lugares seguros.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "Hay personas que se hacen pasar por la empresa de luz o de agua. Asustan con cortar el servicio o prometen descuentos para que pagues donde no es.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "gpp_maybe",
+                "alt": "Alerta"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "«Te cortamos la luz HOY si no pagas aquí».",
+                  "«50% de descuento si pagas por este enlace».",
+                  "Te piden depositar a la cuenta de una persona."
+                ]
+              },
+              {
+                "tipo": "aviso",
+                "texto": "Paga solo desde la aplicación de tu banco, la página oficial de la empresa o una tienda autorizada."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "A veces te dicen que tienes un adeudo para asustarte, o te ofrecen un descuento para que pagues rápido. Revisa siempre tu recibo antes de creer.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Adeudo",
+                "significado": "Es dinero que debes. Si fuera real, aparecería en tu recibo."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Descuento",
+                "significado": "Es una rebaja en lo que pagas. Las empresas de luz y agua no dan descuentos por mensaje."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Así se ve un mensaje falso. Lee con calma sus señales: «LUZ DEL VALLE: tienes un adeudo. Paga HOY con 50% de descuento en luzvalle-pagos.xyz o cortamos tu luz».",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "search",
+                "alt": "Lupa"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Te asusta con cortar la luz.",
+                  "Te ofrece un descuento que nadie da.",
+                  "Te pide pagar en un enlace."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Ahora tú. A Doña Rosa le llegó este mensaje. Léelo y decide si puede confiar.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "mensajes",
+              "mensajes": [
+                {
+                  "id": "adeudo",
+                  "remitente": "55 3030 4040",
+                  "hora": "11:20",
+                  "texto": "LUZ DEL VALLE: Tienes un adeudo de $1,250. Paga HOY con 50% de descuento en luzvalle-pagos.xyz o te cortamos el servicio."
+                },
+                {
+                  "id": "hija",
+                  "remitente": "Lupita (hija)",
+                  "hora": "Ayer",
+                  "texto": "Mamá, ¿ya pagaste el agua?"
+                },
+                {
+                  "id": "banco",
+                  "remitente": "Banco Oaxaca",
+                  "hora": "Lunes",
+                  "texto": "Tu pago de $486.00 a Luz del Valle se realizó. Folio 458921.",
+                  "esBanco": true
+                }
+              ],
+              "revisar": "adeudo",
+              "respuesta": "engano",
+              "senales": [
+                "Te asusta con cortar el servicio.",
+                "Te ofrece un descuento por pagar rápido.",
+                "Te pide pagar en un enlace."
+              ],
+              "consejo": "No pagues ahí. Revisa tu recibo o la aplicación de tu banco para ver si de verdad debes algo.",
+              "pista": "Fíjate en lo que te pide y en la prisa que te mete.",
+              "mensajeAcierto": "¡Bien hecho! Es un engaño."
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Doña Rosa quiere saber si de verdad debe algo. Revísalo en la aplicación del banco.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "saldo",
+                      "texto": "Consultar saldo",
+                      "icono": "account_balance_wallet"
+                    },
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar servicios",
+                      "icono": "receipt_long"
+                    },
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    }
+                  ],
+                  "correcta": "pagar",
+                  "pista": "La luz y el agua son servicios. Busca el dibujo del recibo."
+                },
+                {
+                  "titulo": "Pagar servicios",
+                  "subtitulo": "Elige la empresa de tu recibo",
+                  "opciones": [
+                    {
+                      "id": "luz",
+                      "texto": "Luz del Valle",
+                      "icono": "bolt"
+                    },
+                    {
+                      "id": "agua",
+                      "texto": "Agua Clara",
+                      "icono": "water_drop"
+                    },
+                    {
+                      "id": "gas",
+                      "texto": "Gas Seguro",
+                      "icono": "local_fire_department"
+                    },
+                    {
+                      "id": "telefono",
+                      "texto": "Telefonía Sol",
+                      "icono": "call"
+                    }
+                  ],
+                  "correcta": "luz",
+                  "pista": "El mensaje hablaba de la luz."
+                },
+                {
+                  "titulo": "Luz del Valle",
+                  "subtitulo": "¿Qué quieres hacer?",
+                  "opciones": [
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir a otra cuenta",
+                      "icono": "swap_horiz"
+                    },
+                    {
+                      "id": "consultar",
+                      "texto": "Consultar lo que debo",
+                      "icono": "search"
+                    },
+                    {
+                      "id": "promos",
+                      "texto": "Promociones",
+                      "icono": "sell"
+                    }
+                  ],
+                  "correcta": "consultar",
+                  "pista": "Ella quiere saber cuánto debe de verdad."
+                }
+              ],
+              "mensajeAcierto": "¡Exacto! No debía nada: el mensaje era falso.",
+              "final": {
+                "titulo": "Lo que debes",
+                "texto": "No tienes adeudo con Luz del Valle: debes $0.00."
+              }
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Juego: ¿cuál de estas formas de pagar NO es segura?",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "quiz",
+                "alt": "Pregunta de repaso"
+              }
+            ],
+            "actividad": {
+              "tipo": "opcion",
+              "pregunta": "Elige la forma insegura",
+              "opciones": [
+                {
+                  "id": "a",
+                  "texto": "En «Pagar servicios» de la aplicación del banco"
+                },
+                {
+                  "id": "b",
+                  "texto": "Depositar a la cuenta de «Juan, cobrador de la luz»"
+                },
+                {
+                  "id": "c",
+                  "texto": "En una tienda autorizada, con mi recibo"
+                }
+              ],
+              "correcta": "b",
+              "pista": "Las empresas no cobran en cuentas de personas.",
+              "mensajeAcierto": "¡Correcto! Nunca pagues un servicio en la cuenta de una persona."
+            }
+          },
+          {
+            "orden": 7,
+            "instruccion": "La regla de oro para tus recibos: si te meten prisa o te ofrecen un descuento por mensaje, no pagues. Revisa tú.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "verified_user",
+                "alt": "Escudo de seguridad"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Revisa tu recibo.",
+                  "Revisa en la aplicación de tu banco.",
+                  "Si dudas, llama al número que viene en tu recibo."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      },
+      {
+        "orden": 6,
+        "titulo": "Reto final: paga el agua sin ayuda",
+        "duracionEstimadaMinutos": 14,
+        "objetivo": "Hacer un pago completo sin ayuda: leer el recibo, llegar al pago, escribir los datos y guardar el comprobante.",
+        "pasos": [
+          {
+            "orden": 1,
+            "instruccion": "¡Último reto! Llegó el recibo de Agua Clara. Esta vez nadie te dice qué tocar: usa todo lo que aprendiste.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "emoji_events",
+                "alt": "Trofeo"
+              },
+              {
+                "tipo": "aviso",
+                "texto": "Todo es una práctica: nadie usa dinero real."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 2,
+            "instruccion": "Recuerda: en el recibo busca la fecha límite y el número de servicio. Al final, guarda tu comprobante.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "menu_book",
+                "alt": "Libro de palabras"
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Fecha límite",
+                "significado": "Es el último día para pagar sin que te cobren de más."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Número de servicio",
+                "significado": "Es el número que identifica tu casa ante la empresa. Con él, tu pago llega a tu recibo."
+              },
+              {
+                "tipo": "palabra",
+                "termino": "Comprobante",
+                "significado": "Es el papel o la imagen que prueba que pagaste."
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          },
+          {
+            "orden": 3,
+            "instruccion": "Este es el recibo del agua. Toca hasta qué día se puede pagar.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "toque",
+              "pantalla": {
+                "titulo": "Recibo de agua",
+                "subtitulo": "Agua Clara (empresa inventada)"
+              },
+              "opciones": [
+                {
+                  "id": "total",
+                  "texto": "Total a pagar: $312.00",
+                  "icono": "payments"
+                },
+                {
+                  "id": "fecha",
+                  "texto": "Pagar antes del: 5 de enero",
+                  "icono": "event"
+                },
+                {
+                  "id": "numero",
+                  "texto": "Número de servicio: 7788 1020 3344",
+                  "icono": "pin"
+                }
+              ],
+              "correcta": "fecha",
+              "pista": "Busca «Pagar antes del».",
+              "mensajeAcierto": "¡Bien! Todavía está a tiempo."
+            }
+          },
+          {
+            "orden": 4,
+            "instruccion": "Ahora llega al pago del agua en la aplicación.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Inicio",
+                  "subtitulo": "Hola, Rosa. ¿Qué quieres hacer hoy?",
+                  "opciones": [
+                    {
+                      "id": "saldo",
+                      "texto": "Consultar saldo",
+                      "icono": "account_balance_wallet"
+                    },
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar servicios",
+                      "icono": "receipt_long"
+                    },
+                    {
+                      "id": "transferir",
+                      "texto": "Transferir",
+                      "icono": "swap_horiz"
+                    }
+                  ],
+                  "correcta": "pagar",
+                  "pista": "La luz y el agua son servicios. Busca el dibujo del recibo."
+                },
+                {
+                  "titulo": "Pagar servicios",
+                  "subtitulo": "Elige la empresa de tu recibo",
+                  "opciones": [
+                    {
+                      "id": "luz",
+                      "texto": "Luz del Valle",
+                      "icono": "bolt"
+                    },
+                    {
+                      "id": "agua",
+                      "texto": "Agua Clara",
+                      "icono": "water_drop"
+                    },
+                    {
+                      "id": "gas",
+                      "texto": "Gas Seguro",
+                      "icono": "local_fire_department"
+                    },
+                    {
+                      "id": "telefono",
+                      "texto": "Telefonía Sol",
+                      "icono": "call"
+                    }
+                  ],
+                  "correcta": "agua",
+                  "pista": "Busca la gota de agua."
+                }
+              ],
+              "mensajeAcierto": "¡Muy bien!",
+              "final": {
+                "titulo": "Agua Clara",
+                "texto": "Ya puedes escribir tu número de servicio."
+              }
+            }
+          },
+          {
+            "orden": 5,
+            "instruccion": "Escribe el número de servicio del recibo del agua.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "escribir",
+              "pantalla": {
+                "titulo": "Pagar agua",
+                "subtitulo": "Agua Clara"
+              },
+              "etiqueta": "Número de servicio",
+              "ayuda": "Son 12 números.",
+              "respuesta": "778810203344",
+              "recibo": {
+                "empresa": "Agua Clara",
+                "datos": [
+                  {
+                    "etiqueta": "Nombre",
+                    "valor": "Rosa Martínez"
+                  },
+                  {
+                    "etiqueta": "Número de servicio",
+                    "valor": "7788 1020 3344",
+                    "resaltado": true
+                  },
+                  {
+                    "etiqueta": "Total a pagar",
+                    "valor": "$312.00"
+                  }
+                ]
+              },
+              "pista": "Ve de 4 en 4.",
+              "mensajeAcierto": "¡Perfecto! El número es igual al del recibo."
+            }
+          },
+          {
+            "orden": 6,
+            "instruccion": "Revisa el resumen, paga y guarda tu comprobante.",
+            "recursos": [],
+            "actividad": {
+              "tipo": "pantallas",
+              "pantallas": [
+                {
+                  "titulo": "Confirmar pago",
+                  "subtitulo": "Revisa que todo sea igual a tu recibo",
+                  "datos": [
+                    {
+                      "etiqueta": "Empresa",
+                      "valor": "Agua Clara"
+                    },
+                    {
+                      "etiqueta": "Número de servicio",
+                      "valor": "7788 1020 3344"
+                    },
+                    {
+                      "etiqueta": "Cantidad",
+                      "valor": "$312.00"
+                    }
+                  ],
+                  "opciones": [
+                    {
+                      "id": "pagar",
+                      "texto": "Pagar $312.00"
+                    },
+                    {
+                      "id": "cancelar",
+                      "texto": "Cancelar"
+                    }
+                  ],
+                  "correcta": "pagar",
+                  "pista": "Si todo coincide, paga."
+                },
+                {
+                  "titulo": "Pago realizado",
+                  "subtitulo": "Folio: 772305",
+                  "opciones": [
+                    {
+                      "id": "inicio",
+                      "texto": "Volver al inicio",
+                      "icono": "home"
+                    },
+                    {
+                      "id": "compartir",
+                      "texto": "Compartir",
+                      "icono": "share"
+                    },
+                    {
+                      "id": "guardar",
+                      "texto": "Guardar comprobante",
+                      "icono": "download"
+                    }
+                  ],
+                  "correcta": "guardar",
+                  "pista": "No olvides tu prueba de pago."
+                }
+              ],
+              "mensajeAcierto": "¡Reto superado! Pagaste tu recibo de principio a fin.",
+              "final": {
+                "titulo": "Comprobante guardado",
+                "texto": "¡Pagaste el agua sin ayuda!"
+              }
+            }
+          },
+          {
+            "orden": 7,
+            "instruccion": "¡Felicidades! Ya sabes leer tu recibo, pagar desde tu celular, guardar tu comprobante y evitar cobros falsos. Termina el curso para obtener tu certificado.",
+            "recursos": [
+              {
+                "tipo": "icono",
+                "nombre": "celebration",
+                "alt": "Celebración"
+              },
+              {
+                "tipo": "lista",
+                "elementos": [
+                  "Busca la cantidad, la fecha límite y el número de servicio.",
+                  "Copia el número de servicio número por número.",
+                  "Guarda tu comprobante con su folio.",
+                  "Paga solo en lugares seguros."
+                ]
+              }
+            ],
+            "actividad": {
+              "tipo": "lectura"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
