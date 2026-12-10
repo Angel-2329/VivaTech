@@ -79,7 +79,8 @@ function App() {
         </Route>
 
         {/* Solo estudiantes */}
-        <Route element={<RutaProtegida roles={['estudiante']} />}>
+        {/* El maestro también entra aquí desde su vista de estudiante (observación 7) */}
+        <Route element={<RutaProtegida roles={['estudiante', 'maestro']} />}>
           <Route path="/estudiante" element={<InicioEstudiante />} />
           <Route path="/estudiante/cursos-disponibles" element={<CursosDisponibles />} />
           <Route path="/estudiante/mis-cursos" element={<Navigate to="/estudiante/mis-cursos/en-curso" replace />} />
