@@ -5,6 +5,7 @@ const requiereRol = require('../middlewares/requiere-rol');
 const { ErrorReglaCurso } = require('../services/reglas-cursos');
 const { obtenerDetalleLeccion, guardarPasoLeccion } = require('../services/lecciones');
 const { editarLeccion, eliminarLeccion, crearPaso, reordenarPasos } = require('../services/editor-lecciones-pasos');
+const { ROLES_QUE_ESTUDIAN } = require('../services/roles');
 
 const router = express.Router();
 
@@ -13,7 +14,7 @@ router.use((req, res, next) => {
   next();
 });
 
-router.get('/:idLeccion', verificarTokenFirebase, cargarUsuario, requiereRol('estudiante'), async (req, res) => {
+router.get('/:idLeccion', verificarTokenFirebase, cargarUsuario, requiereRol(...ROLES_QUE_ESTUDIAN), async (req, res) => {
   try {
     const leccion = await obtenerDetalleLeccion(req.usuario, req.params.idLeccion);
     return res.json(leccion);
@@ -29,13 +30,13 @@ router.get('/:idLeccion', verificarTokenFirebase, cargarUsuario, requiereRol('es
     console.error('No fue posible consultar la lección');
     return res.status(503).json({
       ok: false,
-      mensaje: 'No fue posible consultar la lección. Intenta más tarde',
+      mensaje: 'No fue posible consultar el módulo. Intenta más tarde',
       codigo: 'leccion_no_disponible'
     });
   }
 });
 
-router.put('/:idLeccion/progreso', verificarTokenFirebase, cargarUsuario, requiereRol('estudiante'), async (req, res) => {
+router.put('/:idLeccion/progreso', verificarTokenFirebase, cargarUsuario, requiereRol(...ROLES_QUE_ESTUDIAN), async (req, res) => {
   if (req.body === null || typeof req.body !== 'object' || Array.isArray(req.body)) {
     return res.status(400).json({
       ok: false,
@@ -46,7 +47,7 @@ router.put('/:idLeccion/progreso', verificarTokenFirebase, cargarUsuario, requie
   if (Object.keys(req.body).some((campo) => campo !== 'idPaso')) {
     return res.status(400).json({
       ok: false,
-      mensaje: 'Envía únicamente el identificador del paso',
+      mensaje: 'Envía únicamente el identificador de la actividad',
       codigo: 'campos_invalidos'
     });
   }

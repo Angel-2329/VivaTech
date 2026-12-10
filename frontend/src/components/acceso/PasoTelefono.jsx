@@ -4,8 +4,25 @@ import {
   crearVerificadorRecaptcha,
   enviarCodigoFirebase,
 } from '../../services/firebaseAuthService.js'
+import { ACCESO_WHATSAPP_ACTIVO, pedirCodigoWhatsApp } from '../../services/accesoWhatsAppService.js'
 
 const DIGITOS_TELEFONO = 10
+
+// Cómo puede recibir el código: WhatsApp (si está activo) o mensaje de texto
+const MEDIOS = [
+  {
+    valor: 'whatsapp',
+    titulo: 'Por WhatsApp',
+    descripcion: 'Te llega un mensaje de WhatsApp con el código.',
+    icono: 'chat',
+  },
+  {
+    valor: 'sms',
+    titulo: 'Por mensaje de texto',
+    descripcion: 'Te llega a la aplicación de Mensajes de tu celular.',
+    icono: 'sms',
+  },
+]
 
 
 function limpiarTelefono(texto) {
@@ -15,6 +32,7 @@ function limpiarTelefono(texto) {
 
 function PasoTelefono({
   telefonoInicial,
+  medioInicial,
   aceptaAviso,
   onCambiarAceptacion,
   enfocarTitulo,
@@ -23,6 +41,8 @@ function PasoTelefono({
   const [telefono, setTelefono] = useState(telefonoInicial)
   const [errores, setErrores] = useState({})
   const [enviando, setEnviando] = useState(false)
+  const [medio, setMedio] = useState(ACCESO_WHATSAPP_ACTIVO ? medioInicial : 'sms')
+  const porWhatsApp = medio === 'whatsapp'
 
   const tituloRef = useRef(null)
   const telefonoRef = useRef(null)
@@ -93,6 +113,22 @@ function PasoTelefono({
     envioEnCursoRef.current = true
     setEnviando(true)
 
+    if (porWhatsApp) {
+      try {
+        await pedirCodigoWhatsApp(telefono)
+        if (componenteActivoRef.current) onContinuar(telefono, null, 'whatsapp')
+      } catch (error) {
+        // El backend ya manda mensajes claros (por ejemplo, si el número no puede recibir WhatsApp)
+        if (componenteActivoRef.current) {
+          setErrores({ envio: error.message || 'No pudimos mandarte el código. Inténtalo nuevamente.' })
+        }
+      } finally {
+        envioEnCursoRef.current = false
+        if (componenteActivoRef.current) setEnviando(false)
+      }
+      return
+    }
+
     try {
       verificadorRef.current?.clear()
       verificadorRef.current = null
@@ -109,7 +145,7 @@ function PasoTelefono({
       )
 
       if (componenteActivoRef.current) {
-        onContinuar(telefono, confirmacion)
+        onContinuar(telefono, confirmacion, 'sms')
       }
     } catch (error) {
       if (!componenteActivoRef.current) return
@@ -140,7 +176,7 @@ function PasoTelefono({
           <span className="vt-field-required">Obligatorio</span>
         </label>
         <p id={`${id}-ayuda`} className="vt-field-help">
-          Usa el número donde puedas recibir mensajes de texto (SMS) en este momento. Ejemplo:
+          A este número te vamos a mandar un código de 6 números para entrar. Ten tu celular a la mano. Ejemplo:
           951 123 4567.
         </p>
 
@@ -185,6 +221,34 @@ function PasoTelefono({
           </p>
         )}
       </div>
+
+      {ACCESO_WHATSAPP_ACTIVO && (
+        <fieldset className="vt-stack vt-stack-sm acceso__medios" disabled={enviando}>
+          <legend className="vt-field-label">¿Cómo quieres recibir tu código?</legend>
+          {MEDIOS.map((opcion) => (
+            <label key={opcion.valor} className="vt-check acceso__medio" htmlFor={`${id}-medio-${opcion.valor}`}>
+              <input
+                id={`${id}-medio-${opcion.valor}`}
+                type="radio"
+                name={`${id}-medio`}
+                value={opcion.valor}
+                checked={medio === opcion.valor}
+                onChange={() => {
+                  setMedio(opcion.valor)
+                  if (errores.envio) setErrores({ ...errores, envio: undefined })
+                }}
+              />
+              <span className="vt-icon acceso__medio-icono" aria-hidden="true">
+                {opcion.icono}
+              </span>
+              <span>
+                <strong>{opcion.titulo}</strong>
+                <span className="vt-body-sm vt-text-muted acceso__medio-texto">{opcion.descripcion}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
 
       <div className="vt-stack vt-stack-sm">
         <label className="vt-check acceso__aviso" htmlFor={`${id}-aviso`}>
@@ -233,16 +297,18 @@ function PasoTelefono({
           disabled={enviando}
           aria-describedby={`${id}-nota`}
         >
-          {enviando ? 'Enviando código…' : 'Enviar código por SMS'}
+          {enviando ? 'Enviando código…' : 'Mandarme el código'}
           <span className="vt-icon" aria-hidden="true">
             arrow_forward
           </span>
         </button>
         <p id={`${id}-nota`} className="vt-field-help acceso__nota">
           <span className="vt-icon" aria-hidden="true">
-            sms
+            {porWhatsApp ? 'chat' : 'sms'}
           </span>
-          Te llegará un mensaje con 6 números. Puede tardar hasta un minuto.
+          {porWhatsApp
+            ? 'Te llegará un WhatsApp con 6 números. Puede tardar hasta un minuto.'
+            : 'Te llegará un mensaje de texto con 6 números. Puede tardar hasta un minuto.'}
         </p>
       </div>
     </form>

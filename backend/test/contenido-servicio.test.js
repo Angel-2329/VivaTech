@@ -60,7 +60,7 @@ test('Editor servicio: listado proyecta contrato sin lecciones, UID ni campos ad
     idCategoria: '1', nombre: 'Categoría ficticia', orden: 1,
     cursos: [{
       idCurso: '10', titulo: 'Curso ficticio', descripcion: 'Prácticas sin datos reales.',
-      orden: 1, estadoPublicacion: 'borrador', fechaCierre: null,
+      orden: 1, estadoPublicacion: 'borrador', fechaCierre: null, horasCapacitacion: null,
       tieneAvance: false, creadoPor: 'Maestro de Ejemplo', puedeEditar: true, permisoCurso: 'autor', totalLecciones: 1
     }]
   }]);
@@ -108,7 +108,7 @@ test('Editor servicio: detalle devuelve lecciones y pasos del borrador sin exigi
   simular(t, [datos], ['10']);
   assert.deepEqual(await obtenerContenidoCurso(MAESTRO, '10'), {
     idCurso: '10', titulo: datos.titulo, descripcion: datos.descripcion,
-    orden: 1, estadoPublicacion: 'borrador', fechaCierre: null,
+    orden: 1, estadoPublicacion: 'borrador', fechaCierre: null, horasCapacitacion: null,
     tieneAvance: false, creadoPor: 'Maestro de Ejemplo', puedeEditar: true, permisoCurso: 'autor',
     idCategoria: '1', lecciones: datos.lecciones
   });

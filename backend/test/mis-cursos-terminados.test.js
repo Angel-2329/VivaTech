@@ -143,7 +143,7 @@ for (const code of ['auth/invalid-id-token', 'auth/id-token-expired']) {
   });
 }
 
-for (const rol of ['maestro', 'administrador']) {
+for (const rol of ['administrador']) {
   test(`GET mis-cursos/terminados: ${rol} recibe 403 rol_no_autorizado sin consultar cursos`, async (t) => {
     const simulacion = simular(t, { rol });
     const respuesta = await solicitar();
@@ -420,4 +420,13 @@ test('GET mis-cursos/terminados: terminado sin fecha de finalización es inconsi
   const respuesta = await solicitar();
   assert.equal(respuesta.status, 503);
   assert.equal((await respuesta.json()).codigo, 'mis_cursos_no_disponible');
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('GET mis-cursos/terminados: un maestro entra desde su vista de estudiante', async (t) => {
+  simular(t, { rol: 'maestro' });
+  const respuesta = await solicitar();
+  assert.equal(respuesta.status, 200);
+  assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await respuesta.json(), []);
 });

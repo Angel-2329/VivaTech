@@ -152,6 +152,13 @@
   color: var(--vt-on-tertiary-fixed-variant);
 }
 
+.certificado__horas {
+  margin: 0;
+  font-size: var(--vt-body-lg);
+  font-weight: 600;
+  color: var(--vt-primary);
+}
+
 .certificado__duracion {
   margin: 0;
   font-size: var(--vt-body-md);

@@ -30,7 +30,7 @@ function BotonCertificado({ idCurso, tituloCurso, certificado }) {
     } catch (errorAlObtener) {
       setError(
         errorAlObtener.codigo === 'curso_incompleto'
-          ? 'Primero termina todas las lecciones del curso.'
+          ? 'Primero termina todos los módulos del curso.'
           : errorAlObtener.message || 'No pudimos obtener tu certificado. Inténtalo otra vez.',
       )
       setObteniendo(false)

@@ -12,7 +12,8 @@ const PUBLICO = {
   folio: 'VT-2026-000007',
   fechaFinalizacionCurso: '2026-11-15T12:00:00.123789-06:00',
   fechaEmision: '2026-11-15T13:00:00.987654-06:00',
-  duracionMinutos: 37
+  duracionMinutos: 37,
+  horasCapacitacion: 4
 };
 
 after(async () => { await pool.end(); });
@@ -30,13 +31,20 @@ function simular(t, opciones = {}) {
 
 const noEncontrado = (e) => e instanceof ErrorReglaCurso && e.estado === 404 && e.codigo === 'certificado_no_encontrado';
 
-test('Verificar servicio: devuelve solo los siete campos públicos en orden de lecciones', async (t) => {
+test('Verificar servicio: devuelve solo los ocho campos públicos en orden de lecciones', async (t) => {
   const s = simular(t);
   const resultado = await verificarCertificado(CODIGO);
   assert.deepEqual(resultado, PUBLICO);
   assert.deepEqual(Object.keys(resultado).sort(),
-    ['duracionMinutos', 'fechaEmision', 'fechaFinalizacionCurso', 'folio', 'lecciones', 'nombreCompleto', 'tituloCurso']);
+    ['duracionMinutos', 'fechaEmision', 'fechaFinalizacionCurso', 'folio', 'horasCapacitacion', 'lecciones', 'nombreCompleto', 'tituloCurso']);
   assert.equal(s.llamadas.length, 1);
+});
+
+test('Verificar servicio: certificado sin horas devuelve horasCapacitacion null', async (t) => {
+  simular(t, { filas: [{ ...PUBLICO, horasCapacitacion: null }] });
+  const resultado = await verificarCertificado(CODIGO);
+  assert.equal(resultado.horasCapacitacion, null);
+  assert.ok(Object.hasOwn(resultado, 'horasCapacitacion'));
 });
 
 test('Verificar servicio: certificado anterior devuelve duracionMinutos null', async (t) => {

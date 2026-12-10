@@ -31,3 +31,15 @@ export function revisarFechaCierre(valor) {
 function mayuscula(texto) {
   return texto.charAt(0).toUpperCase() + texto.slice(1)
 }
+
+// Horas de capacitación del certificado: las fija el administrador, de 1 a 40.
+export const HORAS_CAPACITACION = { minimo: 1, maximo: 40 }
+
+export function revisarHoras(texto) {
+  if (texto === '') return 'Escribe cuántas horas acredita el curso.'
+  if (!/^\d+$/.test(texto)) return 'Escribe solo un número entero, sin letras ni puntos.'
+  const horas = Number(texto)
+  const { minimo, maximo } = HORAS_CAPACITACION
+  if (horas < minimo || horas > maximo) return `Escribe un número de ${minimo} a ${maximo}.`
+  return ''
+}

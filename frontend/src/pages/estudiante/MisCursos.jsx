@@ -56,7 +56,7 @@ function MisCursos({ seccion }) {
 
       {cursos?.length === 0 && seccion === 'terminados' && (
         <EstadoVacio icono="workspace_premium" titulo="Todavía no terminas ningún curso">
-          <p>Cuando completes todas sus lecciones, aparecerá aquí.</p>
+          <p>Cuando completes todos sus módulos, aparecerá aquí.</p>
         </EstadoVacio>
       )}
 
