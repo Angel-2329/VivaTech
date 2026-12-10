@@ -11,7 +11,8 @@ const FECHA = '2026-11-15T12:00:00.123789-06:00';
 const CERTIFICADO = { idCertificado: '7', idCurso: '10', folio: 'VT-2026-000007',
   codigoVerificacion: '7b604b92-7f81-4d56-b117-d2bc14dd1ab2', nombreCompleto: 'Persona ficticia',
   tituloCurso: 'Curso ficticio', lecciones: [{ titulo: 'Lección ficticia' }],
-  fechaFinalizacionCurso: FECHA, fechaEmision: '2026-11-15T13:00:00.987654-06:00', duracionMinutos: 8 };
+  fechaFinalizacionCurso: FECHA, fechaEmision: '2026-11-15T13:00:00.987654-06:00', duracionMinutos: 8,
+  horasCapacitacion: null };
 let servidor;
 let origen;
 
@@ -74,7 +75,7 @@ function simular(t, opciones = {}) {
       }
       if (/max\(p.fecha_finalizacion\)/.test(q)) return { rows: [{ fechaFinalizacionCurso: FECHA }] };
       if (/^INSERT INTO certificados/.test(q)) {
-        assert.deepEqual(parametros, [UID, '10', 'Persona ficticia', 'Curso ficticio', JSON.stringify(CERTIFICADO.lecciones), FECHA, 8]);
+        assert.deepEqual(parametros, [UID, '10', 'Persona ficticia', 'Curso ficticio', JSON.stringify(CERTIFICADO.lecciones), FECHA, 8, null]);
         certificado = structuredClone(CERTIFICADO);
         return { rows: [certificado], rowCount: 1 };
       }

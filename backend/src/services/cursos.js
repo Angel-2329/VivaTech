@@ -7,7 +7,13 @@ const { obtenerContenidoCurso } = require('./contenido');
 const { validarCurso } = require('./validar-contenido');
 
 const MAXIMO_ID = '9223372036854775807';
-const CAMPOS = ['idCategoria', 'titulo', 'descripcion', 'fechaCierre'];
+const CAMPOS = ['idCategoria', 'titulo', 'descripcion', 'fechaCierre', 'horasCapacitacion'];
+
+
+const HORAS_MINIMAS = 1;
+const HORAS_MAXIMAS = 40;
+const esHorasCapacitacion = (valor) => valor === null
+  || (Number.isInteger(valor) && valor >= HORAS_MINIMAS && valor <= HORAS_MAXIMAS);
 
 function comprobarEditor(usuario) {
   if (!usuario) throw new ErrorReglaCurso(404, 'El perfil todavía no está registrado', 'perfil_no_registrado');
@@ -15,6 +21,12 @@ function comprobarEditor(usuario) {
   if (!['maestro', 'administrador'].includes(usuario.rol) || typeof usuario.uid !== 'string'
     || !usuario.uid.trim() || usuario.uid.length > 128) {
     throw new ErrorReglaCurso(403, 'No tienes permisos para realizar esta acción', 'rol_no_autorizado');
+  }
+}
+
+function soloAdministradorFijaHoras(editor) {
+  if (editor.rol !== 'administrador') {
+    throw new ErrorReglaCurso(403, 'Solo el administrador puede fijar las horas de capacitación', 'rol_no_autorizado');
   }
 }
 
@@ -50,6 +62,14 @@ function validarDatos(datos, crear) {
     } else if (Array.from(valor.trim()).length < 1 || Array.from(valor.trim()).length > maximo) {
       errores.push({ ruta: `curso.${campo}`, codigo: 'longitud_invalida', mensaje: `El texto debe tener entre 1 y ${maximo} caracteres` });
     } else resultado[campo] = valor.trim();
+  }
+  if (Object.hasOwn(datos, 'horasCapacitacion')) {
+    if (!esHorasCapacitacion(datos.horasCapacitacion)) {
+      errores.push({
+        ruta: 'curso.horasCapacitacion', codigo: 'horas_invalidas',
+        mensaje: `Las horas de capacitación deben ser un número entero entre ${HORAS_MINIMAS} y ${HORAS_MAXIMAS}, o vacío`
+      });
+    } else resultado.horasCapacitacion = datos.horasCapacitacion;
   }
   if (!crear && Object.hasOwn(datos, 'estadoPublicacion')) {
     if (!['borrador', 'publicado'].includes(datos.estadoPublicacion)) {
@@ -140,15 +160,17 @@ async function crearCurso(usuario, datos, { reloj = () => new Date() } = {}) {
   const entrada = validarDatos(datos, true);
   if (typeof reloj !== 'function') throw new TypeError('El reloj debe ser una función');
   return ejecutarOperacion(usuario, async (cliente, editor) => {
+    const horas = entrada.horasCapacitacion ?? null;
+    if (horas !== null) soloAdministradorFijaHoras(editor);
     await bloquearCategoria(cliente, entrada.idCategoria);
     const fecha = validarFechaCierre(Object.hasOwn(entrada, 'fechaCierre') ? entrada.fechaCierre : null, { ahora: reloj() });
     const orden = await siguienteOrden(cliente, entrada.idCategoria);
     const resultado = await escribirCurso(cliente, `
       INSERT INTO cursos (id_categoria, titulo, descripcion, estado_publicacion,
-        creado_por, orden, fecha_cierre)
-      VALUES ($1::bigint, $2, $3, 'borrador', $4, $5, $6::date)
+        creado_por, orden, fecha_cierre, horas_capacitacion)
+      VALUES ($1::bigint, $2, $3, 'borrador', $4, $5, $6::date, $7::smallint)
       RETURNING id_curso::text AS "idCurso"
-    `, [entrada.idCategoria, entrada.titulo, entrada.descripcion, editor.uid, orden, fecha]);
+    `, [entrada.idCategoria, entrada.titulo, entrada.descripcion, editor.uid, orden, fecha, horas]);
     if (resultado.rows.length !== 1) throw new TypeError('La creación debe devolver un curso único');
     comprobarId(resultado.rows[0].idCurso, 'curso');
     return obtenerContenidoCurso(editor, resultado.rows[0].idCurso, { conexion: cliente });
@@ -198,7 +220,7 @@ async function editarCurso(usuario, idCurso, datos, { reloj = () => new Date() }
     const resultado = await cliente.query(`
       SELECT id_curso::text AS "idCurso", id_categoria::text AS "idCategoria",
         titulo, descripcion, estado_publicacion, creado_por, orden,
-        fecha_cierre::text AS fecha_cierre
+        fecha_cierre::text AS fecha_cierre, horas_capacitacion AS "horasCapacitacion"
       FROM cursos WHERE id_curso = $1::bigint FOR UPDATE
     `, [idCurso]);
     const curso = resultado.rows[0];
@@ -212,6 +234,9 @@ async function editarCurso(usuario, idCurso, datos, { reloj = () => new Date() }
       || (Object.hasOwn(entrada, 'estadoPublicacion') && entrada.estadoPublicacion !== curso.estado_publicacion))) {
       throw errorSoloEdicion();
     }
+    const horasActuales = curso.horasCapacitacion ?? null;
+    const horas = Object.hasOwn(entrada, 'horasCapacitacion') ? entrada.horasCapacitacion : horasActuales;
+    if (horas !== horasActuales) soloAdministradorFijaHoras(editor);
     let orden = curso.orden;
     if (destino !== curso.idCategoria) {
       if (editor.rol !== 'administrador') {
@@ -240,12 +265,13 @@ async function editarCurso(usuario, idCurso, datos, { reloj = () => new Date() }
       `, [idCurso]);
       validarDespublicacionCurso(editor, curso, { tieneAvance: avance?.tieneAvance });
     }
-    if (destino !== curso.idCategoria || titulo !== curso.titulo || descripcion !== curso.descripcion || fecha !== fechaActual || cambiaEstado) {
+    if (destino !== curso.idCategoria || titulo !== curso.titulo || descripcion !== curso.descripcion
+      || fecha !== fechaActual || cambiaEstado || horas !== horasActuales) {
       const actualizado = await escribirCurso(cliente, `
         UPDATE cursos SET id_categoria = $1::bigint, titulo = $2, descripcion = $3,
-          orden = $4, fecha_cierre = $5::date, estado_publicacion = $7
+          orden = $4, fecha_cierre = $5::date, estado_publicacion = $7, horas_capacitacion = $8::smallint
         WHERE id_curso = $6::bigint RETURNING id_curso::text AS "idCurso"
-      `, [destino, titulo, descripcion, orden, fecha, idCurso, estado]);
+      `, [destino, titulo, descripcion, orden, fecha, idCurso, estado, horas]);
       if (actualizado.rows.length !== 1) throw new TypeError('La actualización debe devolver un curso único');
     }
     if (cambiaEstado) {

@@ -8,6 +8,8 @@ const esTexto = (valor) => typeof valor === 'string' && valor.trim().length > 0;
 const esInstante = (valor) => typeof valor === 'string' && Number.isFinite(Date.parse(valor));
 const esDuracion = (valor) => valor === null || (Number.isInteger(valor) && valor > 0);
 const esDuracionLeccion = (valor) => Number.isInteger(valor) && valor >= 1 && valor <= 15;
+// Horas de capacitación del curso al emitir; null en certificados anteriores o sin horas fijadas
+const esHoras = (valor) => valor === null || (Number.isInteger(valor) && valor >= 1 && valor <= 40);
 
 function sumarDuracion(lecciones) {
   if (!lecciones.every((leccion) => esDuracionLeccion(leccion.duracionEstimadaMinutos))) return null;
@@ -22,7 +24,8 @@ const COLUMNAS = `
   lecciones_en_certificado AS lecciones,
   to_jsonb(fecha_finalizacion_curso) AS "fechaFinalizacionCurso",
   to_jsonb(fecha_emision) AS "fechaEmision",
-  duracion_minutos AS "duracionMinutos"
+  duracion_minutos AS "duracionMinutos",
+  horas_capacitacion AS "horasCapacitacion"
 `;
 
 function comprobarEstudiante(usuario) {
@@ -50,7 +53,7 @@ function recursoCertificado(fila) {
     || !Array.isArray(fila.lecciones) || fila.lecciones.length === 0
     || fila.lecciones.some((leccion) => !leccion || !esTexto(leccion.titulo))
     || !esInstante(fila.fechaFinalizacionCurso) || !esInstante(fila.fechaEmision)
-    || !esDuracion(fila.duracionMinutos)) {
+    || !esDuracion(fila.duracionMinutos) || !esHoras(fila.horasCapacitacion ?? null)) {
     throw new TypeError('El certificado almacenado es inconsistente');
   }
   return {
@@ -59,7 +62,8 @@ function recursoCertificado(fila) {
     nombreCompleto: fila.nombreCompleto, tituloCurso: fila.tituloCurso,
     lecciones: fila.lecciones.map(({ titulo }) => ({ titulo })),
     fechaFinalizacionCurso: fila.fechaFinalizacionCurso, fechaEmision: fila.fechaEmision,
-    duracionMinutos: fila.duracionMinutos
+    duracionMinutos: fila.duracionMinutos,
+    horasCapacitacion: fila.horasCapacitacion ?? null
   };
 }
 
@@ -171,7 +175,8 @@ async function emitirCertificado(usuario, idCurso) {
   if (!esId(idCurso)) throw new ErrorReglaCurso(400, 'El identificador del curso no es válido', 'id_curso_invalido');
   return conEstudiante(usuario, async (cliente, estudiante) => {
     const { rows: cursos } = await cliente.query(`
-      SELECT id_curso::text AS "idCurso", titulo, estado_publicacion
+      SELECT id_curso::text AS "idCurso", titulo, estado_publicacion,
+        horas_capacitacion AS "horasCapacitacion"
       FROM cursos WHERE id_curso = $1::bigint FOR UPDATE
     `, [idCurso]);
     if (!cursos.length) throw new ErrorReglaCurso(404, 'El curso no está disponible', 'curso_no_encontrado');
@@ -194,11 +199,11 @@ async function emitirCertificado(usuario, idCurso) {
     const { rows: emitidos, rowCount } = await cliente.query(`
       INSERT INTO certificados (uid_estudiante, id_curso, nombre_en_certificado,
         titulo_curso_en_certificado, lecciones_en_certificado, fecha_finalizacion_curso,
-        duracion_minutos, fecha_emision)
-      VALUES ($1, $2::bigint, $3, $4, $5::jsonb, $6::timestamptz, $7::integer, clock_timestamp())
+        duracion_minutos, horas_capacitacion, fecha_emision)
+      VALUES ($1, $2::bigint, $3, $4, $5::jsonb, $6::timestamptz, $7::integer, $8::smallint, clock_timestamp())
       RETURNING ${COLUMNAS}
     `, [estudiante.uid, idCurso, estudiante.nombre_completo, evidencia.tituloCurso,
-      JSON.stringify(evidencia.lecciones), evidencia.fecha, evidencia.duracionMinutos]);
+      JSON.stringify(evidencia.lecciones), evidencia.fecha, evidencia.duracionMinutos, curso.horasCapacitacion ?? null]);
     if (rowCount !== 1 || emitidos.length !== 1) throw new TypeError('La emisión no devolvió un certificado único');
     return { creado: true, certificado: recursoCertificado(emitidos[0]) };
   });
@@ -225,7 +230,7 @@ function recursoPublico(fila) {
     || !Array.isArray(fila.lecciones) || fila.lecciones.length === 0
     || fila.lecciones.some((leccion) => !leccion || !esTexto(leccion.titulo))
     || !esInstante(fila.fechaFinalizacionCurso) || !esInstante(fila.fechaEmision)
-    || !esDuracion(fila.duracionMinutos)) {
+    || !esDuracion(fila.duracionMinutos) || !esHoras(fila.horasCapacitacion ?? null)) {
     throw new TypeError('El certificado almacenado es inconsistente');
   }
   return {
@@ -233,7 +238,8 @@ function recursoPublico(fila) {
     lecciones: fila.lecciones.map(({ titulo }) => ({ titulo })),
     folio: fila.folio,
     fechaFinalizacionCurso: fila.fechaFinalizacionCurso, fechaEmision: fila.fechaEmision,
-    duracionMinutos: fila.duracionMinutos
+    duracionMinutos: fila.duracionMinutos,
+    horasCapacitacion: fila.horasCapacitacion ?? null
   };
 }
 
@@ -245,7 +251,8 @@ async function verificarCertificado(codigo) {
       lecciones_en_certificado AS lecciones,
       to_jsonb(fecha_finalizacion_curso) AS "fechaFinalizacionCurso",
       to_jsonb(fecha_emision) AS "fechaEmision",
-      duracion_minutos AS "duracionMinutos"
+      duracion_minutos AS "duracionMinutos",
+      horas_capacitacion AS "horasCapacitacion"
     FROM certificados WHERE codigo_verificacion = $1::uuid
   `, [codigo.toLowerCase()]);
   if (!rows.length) throw noEncontrado();
