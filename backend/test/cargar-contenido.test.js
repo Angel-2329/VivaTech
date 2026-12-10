@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { ErrorCargaContenido, cargarContenido, ejecutar } = require('../scripts/cargar-contenido');
 const contenidoReal = require('../data/contenido-inicial.json');
+const contenidoExpo = require('../data/contenido-expo.json');
 
 const UID = 'uid-administrador-prueba';
 
@@ -339,7 +340,7 @@ test('Carga contenido: propaga fallo al conectar sin intentar consultas', async 
 });
 
 test('Comando cargar contenido: argumentos y UID inválidos no leen archivo ni crean pool', async (t) => {
-  for (const argumentos of [[], [UID, 'extra'], [' '], [123]]) {
+  for (const argumentos of [[], [UID, 'extra'], [UID, 'expo', 'otro'], [' '], [123]]) {
     const errores = [];
     const leerArchivo = t.mock.fn(async () => assert.fail('No debe leer'));
     const crearPool = t.mock.fn(() => assert.fail('No debe crear pool'));
@@ -417,5 +418,62 @@ test('Comando cargar contenido: fallo de cierre devuelve error sin ocultar el re
   assert.match(mensajes[0], /Ya registrados: 1/);
   assert.match(mensajes[0], /Eliminados previamente, no recreados: 1/);
   assert.match(errores[0], /cerrar correctamente/);
+  comprobarFinal(simulacion, pasos);
+});
+
+
+test('Carga contenido expo: el archivo produce dos cursos, doce módulos y setenta y ocho actividades', async (t) => {
+  const pasos = prepararPlan(contenidoExpo);
+  const simulacion = simularPool(t, pasos);
+  assert.deepEqual(await cargarContenido(simulacion.pool, UID, contenidoExpo, 2), {
+    cursosCreados: 2, cursosYaRegistrados: 0, cursosEliminadosPreviamente: 0, leccionesCreadas: 12, pasosCreados: 78
+  });
+  comprobarFinal(simulacion, pasos);
+});
+
+test('Carga contenido expo: no repite claves, títulos ni órdenes de los cursos iniciales', () => {
+  const claves = new Set(contenidoReal.map((curso) => curso.claveCarga));
+  const titulos = new Set(contenidoReal.map((curso) => `${curso.categoria}|${curso.titulo}`));
+  const ordenes = new Set(contenidoReal.map((curso) => `${curso.categoria}|${curso.orden}`));
+  for (const curso of contenidoExpo) {
+    assert.equal(claves.has(curso.claveCarga), false, curso.claveCarga);
+    assert.equal(titulos.has(`${curso.categoria}|${curso.titulo}`), false, curso.titulo);
+    assert.equal(ordenes.has(`${curso.categoria}|${curso.orden}`), false, curso.titulo);
+  }
+});
+
+test('Carga contenido expo: cada palabra nueva aparece en el texto de su actividad', () => {
+  for (const curso of contenidoExpo) {
+    for (const leccion of curso.lecciones) {
+      for (const paso of leccion.pasos) {
+        for (const recurso of paso.recursos.filter((elemento) => elemento.tipo === 'palabra')) {
+          assert.ok(paso.instruccion.toLowerCase().includes(recurso.termino.toLowerCase()), `${leccion.titulo}: ${recurso.termino}`);
+        }
+      }
+    }
+  }
+});
+
+test('Carga contenido expo: el archivo inicial exige cuatro cursos y el de expo dos', async (t) => {
+  const pool = { connect: t.mock.fn(async () => assert.fail('No debe conectar')) };
+  await assert.rejects(cargarContenido(pool, UID, contenidoExpo), codigoEsperado('contenido_invalido'));
+  await assert.rejects(cargarContenido(pool, UID, crearContenido(), 2), codigoEsperado('contenido_invalido'));
+  assert.equal(pool.connect.mock.callCount(), 0);
+});
+
+test('Comando cargar contenido expo: lee contenido-expo.json cuando se pide «expo»', async (t) => {
+  const pasos = prepararPlan(contenidoExpo);
+  const simulacion = simularPool(t, pasos);
+  const mensajes = [];
+  const codigo = await ejecutar([UID, 'expo'], {
+    leerArchivo: async (ruta) => {
+      assert.equal(ruta, path.join(__dirname, '..', 'data', 'contenido-expo.json'));
+      return JSON.stringify(contenidoExpo);
+    },
+    crearPool: () => simulacion.pool,
+    informar: (m) => mensajes.push(m), informarError: (m) => assert.fail(m)
+  });
+  assert.equal(codigo, 0);
+  assert.match(mensajes[0], /Cursos creados: 2/);
   comprobarFinal(simulacion, pasos);
 });
