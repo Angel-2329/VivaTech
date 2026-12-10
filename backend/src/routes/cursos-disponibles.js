@@ -4,6 +4,7 @@ const cargarUsuario = require('../middlewares/cargar-usuario');
 const requiereRol = require('../middlewares/requiere-rol');
 const { ErrorReglaCurso } = require('../services/reglas-cursos');
 const { obtenerCursosDisponibles } = require('../services/cursos-disponibles');
+const { ROLES_QUE_ESTUDIAN } = require('../services/roles');
 
 const router = express.Router();
 
@@ -12,7 +13,7 @@ router.use((req, res, next) => {
   next();
 });
 
-router.get('/', verificarTokenFirebase, cargarUsuario, requiereRol('estudiante'), async (req, res) => {
+router.get('/', verificarTokenFirebase, cargarUsuario, requiereRol(...ROLES_QUE_ESTUDIAN), async (req, res) => {
   try {
     return res.json(await obtenerCursosDisponibles(req.usuario));
   } catch (error) {

@@ -149,7 +149,6 @@ for (const operacion of [{}, { ruta: '/api/mis-certificados', metodo: 'GET' }]) 
   }
   for (const [opciones, estado, codigo] of [
     [{ errorToken: { code: 'auth/id-token-expired' } }, 401, undefined],
-    [{ rol: 'maestro' }, 403, 'rol_no_autorizado'],
     [{ rol: 'administrador' }, 403, 'rol_no_autorizado'],
     [{ activo: false }, 403, 'cuenta_desactivada'],
     [{ sinPerfil: true }, 404, 'perfil_no_registrado']
@@ -209,4 +208,19 @@ test('Certificados HTTP: error SQL no expone detalles privados', async (t) => {
 test('Certificados HTTP: fallo de listado devuelve 503 sin datos privados', async (t) => {
   simular(t, { fallar: /FROM certificados/ });
   await comprobarError(await solicitar({ ruta: '/api/mis-certificados', metodo: 'GET' }), 503, 'certificados_no_disponibles');
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('Certificados HTTP: un maestro obtiene y lista su certificado desde su vista de estudiante', async (t) => {
+  simular(t, { rol: 'maestro' });
+  const respuesta = await solicitar();
+  assert.equal(respuesta.status, 201);
+  assert.deepEqual(await respuesta.json(), CERTIFICADO);
+});
+
+test('Certificados HTTP: un maestro ve su lista de certificados', async (t) => {
+  simular(t, { rol: 'maestro', lista: [CERTIFICADO] });
+  const respuesta = await solicitar({ ruta: '/api/mis-certificados', metodo: 'GET' });
+  assert.equal(respuesta.status, 200);
+  assert.deepEqual(await respuesta.json(), [CERTIFICADO]);
 });

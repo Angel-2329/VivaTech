@@ -211,7 +211,6 @@ test('Guardar servicio: BIGINT máximo nunca se convierte a Number', async (t) =
 for (const [usuario, estado, esperado] of [
   [null, 404, 'perfil_no_registrado'],
   [{ ...ALUMNO, activo: false }, 403, 'cuenta_desactivada'],
-  [{ ...ALUMNO, rol: 'maestro' }, 403, 'rol_no_autorizado'],
   [{ ...ALUMNO, rol: 'administrador' }, 403, 'rol_no_autorizado'],
   [{ ...ALUMNO, uid: '' }, 403, 'rol_no_autorizado']
 ]) {
@@ -313,5 +312,14 @@ test('Guardar servicio: orden de bloqueos y parámetros propios', async (t) => {
   const escritura = s.llamadas.find(({ sql }) => /^INSERT INTO progresos/.test(sql));
   assert.equal(escritura.parametros[0], 'otro-alumno');
   assert.match(escritura.sql, /clock_timestamp\(\)/);
+  comprobarCierre(s);
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('Guardar servicio: un maestro guarda su avance como estudiante', async (t) => {
+  const s = simular(t);
+  const resultado = await guardarPasoLeccion({ ...ALUMNO, rol: 'maestro' }, '21', '101', { reloj: () => AHORA });
+  assert.equal(resultado.idUltimoPasoCompletado, '101');
+  assert.equal(s.llamadas.filter(({ sql }) => /^INSERT INTO progresos/.test(sql)).length, 1);
   comprobarCierre(s);
 });

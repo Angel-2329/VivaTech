@@ -7,6 +7,7 @@ const { crearCurso, editarCurso } = require('../services/cursos');
 const { eliminarCurso } = require('../services/retiro-cursos');
 const { crearLeccion, reordenarLecciones } = require('../services/editor-lecciones-pasos');
 const { emitirCertificado } = require('../services/certificados');
+const { ROLES_QUE_ESTUDIAN } = require('../services/roles');
 
 const router = express.Router();
 const permisosEditor = [verificarTokenFirebase, cargarUsuario, requiereRol('maestro', 'administrador')];
@@ -59,7 +60,7 @@ router.put('/:idCurso/orden-lecciones', ...permisosEditor, (req, res) => respond
   res, () => reordenarLecciones(req.usuario, req.params.idCurso, req.body), 200
 ));
 
-router.post('/:idCurso/certificado', verificarTokenFirebase, cargarUsuario, requiereRol('estudiante'), async (req, res) => {
+router.post('/:idCurso/certificado', verificarTokenFirebase, cargarUsuario, requiereRol(...ROLES_QUE_ESTUDIAN), async (req, res) => {
   if (req.body !== undefined && (req.body === null || typeof req.body !== 'object' || Array.isArray(req.body))) {
     return res.status(400).json({ ok: false, mensaje: 'No se requiere un cuerpo para solicitar el certificado', codigo: 'cuerpo_invalido' });
   }

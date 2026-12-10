@@ -147,7 +147,6 @@ for (const id of ['1', '9007199254740993', '9223372036854775807']) {
 for (const [usuario, estado, codigo] of [
   [null, 404, 'perfil_no_registrado'],
   [{ ...ALUMNO, activo: false }, 403, 'cuenta_desactivada'],
-  [{ ...ALUMNO, rol: 'maestro' }, 403, 'rol_no_autorizado'],
   [{ ...ALUMNO, rol: 'administrador' }, 403, 'rol_no_autorizado'],
   [{ ...ALUMNO, uid: '' }, 403, 'rol_no_autorizado'],
   [{ ...ALUMNO, uid: 'x'.repeat(129) }, 403, 'rol_no_autorizado']
@@ -267,4 +266,12 @@ test('Detalle servicio: propaga error SQL sin devolver una lección vacía', asy
 test('Detalle servicio: respuesta SQL ausente es fallo, no un 404 inventado', async (t) => {
   t.mock.method(pool, 'query', async () => ({ rows: [] }));
   await assert.rejects(obtenerDetalleLeccion(ALUMNO, '21'), TypeError);
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('Detalle servicio: un maestro puede abrir el módulo como estudiante', async (t) => {
+  const consulta = simular(t);
+  const resultado = await obtenerDetalleLeccion({ ...ALUMNO, rol: 'maestro' }, '21', { ahora: AHORA });
+  assert.equal(resultado.idLeccion, '21');
+  assert.equal(consulta.mock.callCount(), 1);
 });

@@ -4,6 +4,7 @@ const cargarUsuario = require('../middlewares/cargar-usuario');
 const requiereRol = require('../middlewares/requiere-rol');
 const { ErrorReglaCurso } = require('../services/reglas-cursos');
 const { obtenerCursosEnCurso, obtenerCursosTerminados } = require('../services/mis-cursos-subpestanas');
+const { ROLES_QUE_ESTUDIAN } = require('../services/roles');
 
 const router = express.Router();
 
@@ -30,9 +31,9 @@ function responderSubpestana(obtener) {
   };
 }
 
-router.get('/en-curso', verificarTokenFirebase, cargarUsuario, requiereRol('estudiante'),
+router.get('/en-curso', verificarTokenFirebase, cargarUsuario, requiereRol(...ROLES_QUE_ESTUDIAN),
   responderSubpestana(obtenerCursosEnCurso));
-router.get('/terminados', verificarTokenFirebase, cargarUsuario, requiereRol('estudiante'),
+router.get('/terminados', verificarTokenFirebase, cargarUsuario, requiereRol(...ROLES_QUE_ESTUDIAN),
   responderSubpestana(obtenerCursosTerminados));
 
 module.exports = router;

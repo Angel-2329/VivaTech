@@ -171,7 +171,7 @@ test('fechaFinalizacion usa la misma regla que la emisión de certificados', () 
 for (const [nombre, usuario, estado, codigo] of [
   ['sin perfil', null, 404, 'perfil_no_registrado'],
   ['desactivado', { ...ESTUDIANTE, activo: false }, 403, 'cuenta_desactivada'],
-  ['maestro', { ...ESTUDIANTE, rol: 'maestro' }, 403, 'rol_no_autorizado'],
+  ['administrador', { ...ESTUDIANTE, rol: 'administrador' }, 403, 'rol_no_autorizado'],
   ['uid vacío', { ...ESTUDIANTE, uid: ' ' }, 403, 'rol_no_autorizado']
 ]) {
   test(`comprobarEstudiante: ${nombre}`, () => {
@@ -200,4 +200,9 @@ test('obtenerCursosDisponibles: usa el reloj recibido para decidir el cierre', a
   assert.deepEqual(await obtenerCursosDisponibles(ESTUDIANTE, { ahora: AHORA }), []);
   const visibles = await obtenerCursosDisponibles(ESTUDIANTE, { ahora: new Date('2026-11-16T12:00:00.000Z') });
   assert.equal(visibles[0].cursos[0].cerrado, false);
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('comprobarEstudiante: un maestro activo puede consultar sus cursos', () => {
+  assert.doesNotThrow(() => comprobarEstudiante({ ...ESTUDIANTE, rol: 'maestro' }));
 });

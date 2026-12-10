@@ -1,3 +1,5 @@
+const { ROLES_QUE_ESTUDIAN } = require('./roles');
+
 const formateadorMexico = new Intl.DateTimeFormat('en-CA-u-ca-gregory-nu-latn', {
   timeZone: 'America/Mexico_City',
   year: 'numeric',
@@ -155,7 +157,7 @@ function puedeVerCursoEstudiante(usuario, curso, {
   tieneHistorial = false,
   ahora = new Date()
 } = {}) {
-  if (!esUsuarioActivo(usuario, ['estudiante']) || !curso) return false;
+  if (!esUsuarioActivo(usuario, ROLES_QUE_ESTUDIAN) || !curso) return false;
   comprobarIndicador(tieneAvance, 'tieneAvance');
   comprobarIndicador(tieneHistorial, 'tieneHistorial');
   const estado = obtenerEstadoCurso(curso, { ahora });
@@ -165,7 +167,7 @@ function puedeVerCursoEstudiante(usuario, curso, {
 }
 
 function validarAccesoLeccion(usuario, curso, { tieneAvance, ahora = new Date() } = {}) {
-  comprobarUsuario(usuario, ['estudiante']);
+  comprobarUsuario(usuario, ROLES_QUE_ESTUDIAN);
   comprobarCurso(curso);
   comprobarIndicador(tieneAvance, 'tieneAvance');
   const estado = obtenerEstadoCurso(curso, { ahora });
