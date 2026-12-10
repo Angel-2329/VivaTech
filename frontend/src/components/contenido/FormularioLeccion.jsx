@@ -58,7 +58,7 @@ function FormularioLeccion({ leccionInicial, soloTextos = false, textoBoton, onG
     } catch (errorAlGuardar) {
       const delServidor = erroresDelServidor(errorAlGuardar)
       setErrores(delServidor)
-      setErrorGeneral(errorAlGuardar.message || 'No pudimos guardar la lección. Inténtalo otra vez.')
+      setErrorGeneral(errorAlGuardar.message || 'No pudimos guardar el módulo. Inténtalo otra vez.')
       setGuardando(false)
       const primeroServidor = Object.keys(delServidor)[0]
       if (primeroServidor) document.getElementById(`${idBase}-${primeroServidor}`)?.focus()
@@ -69,7 +69,7 @@ function FormularioLeccion({ leccionInicial, soloTextos = false, textoBoton, onG
     <form className="vt-card vt-card-subtle vt-stack" onSubmit={alEnviar} noValidate>
       <CampoTexto
         id={`${idBase}-titulo`}
-        etiqueta="Título de la lección"
+        etiqueta="Título del módulo"
         valor={datos.titulo}
         onCambiar={(valor) => cambiar('titulo', valor)}
         maximo={LIMITES_PASO.titulo}

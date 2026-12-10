@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { anioEmision, fechaLarga, textoDuracion, urlVerificacion } from '../../utils/certificados.js'
+import { anioEmision, fechaLarga, textoDuracion, textoHoras, urlVerificacion } from '../../utils/certificados.js'
 import './Certificado.css'
 
 
@@ -41,15 +41,21 @@ function Certificado({ certificado }) {
           <p className="certificado__nombre">{certificado.nombreCompleto}</p>
           <p className="certificado__frase">por completar el curso</p>
           <p className="certificado__curso">{certificado.tituloCurso}</p>
+          {textoHoras(certificado.horasCapacitacion) && (
+            <p className="certificado__horas">Horas de capacitación: {textoHoras(certificado.horasCapacitacion)}</p>
+          )}
           {textoDuracion(certificado.duracionMinutos) && (
-            <p className="certificado__duracion">Duración aproximada: {textoDuracion(certificado.duracionMinutos)}</p>
+            <p className="certificado__duracion">
+              {certificado.horasCapacitacion ? 'Tiempo en línea aproximado' : 'Duración aproximada'}:{' '}
+              {textoDuracion(certificado.duracionMinutos)}
+            </p>
           )}
         </div>
 
         {certificado.lecciones?.length > 0 && (
           <section className="certificado__lecciones" aria-labelledby="certificado-lecciones">
             <h3 id="certificado-lecciones" className="certificado__etiqueta">
-              Lecciones completadas
+              Módulos completados
             </h3>
             <ul>
               {certificado.lecciones.map((leccion, posicion) => (

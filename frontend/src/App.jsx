@@ -30,7 +30,7 @@ const TITULOS_POR_RUTA = [
   ['/estudiante/cursos-disponibles', 'Cursos disponibles'],
   ['/estudiante/mis-cursos/en-curso', 'Mis cursos: en curso'],
   ['/estudiante/mis-cursos/terminados', 'Mis cursos: terminados'],
-  ['/estudiante/lecciones/:idLeccion', 'Lección'],
+  ['/estudiante/lecciones/:idLeccion', 'Módulo'],
   ['/estudiante/certificados', 'Mis certificados'],
   ['/estudiante/certificados/:idCertificado', 'Certificado'],
   ['/maestro', 'Mis grupos'],
@@ -79,7 +79,8 @@ function App() {
         </Route>
 
         {/* Solo estudiantes */}
-        <Route element={<RutaProtegida roles={['estudiante']} />}>
+        {/* El maestro también entra aquí desde su vista de estudiante (observación 7) */}
+        <Route element={<RutaProtegida roles={['estudiante', 'maestro']} />}>
           <Route path="/estudiante" element={<InicioEstudiante />} />
           <Route path="/estudiante/cursos-disponibles" element={<CursosDisponibles />} />
           <Route path="/estudiante/mis-cursos" element={<Navigate to="/estudiante/mis-cursos/en-curso" replace />} />

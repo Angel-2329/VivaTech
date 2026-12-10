@@ -71,3 +71,251 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Ayuda progresiva: después de 2 errores se marca la respuesta correcta */
+.marca-ayuda {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.4rem;
+  border-radius: var(--vt-radius-full);
+  background-color: var(--vt-action);
+  color: var(--vt-on-primary);
+  font-family: var(--vt-font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  animation: marca-ayuda-latido 1.2s ease-in-out infinite;
+}
+
+.marca-ayuda .vt-icon {
+  font-size: 1.25rem;
+}
+
+.opciones__boton.is-sugerida {
+  border-color: var(--vt-action);
+  box-shadow: 0 0 0 2px var(--vt-action);
+}
+
+@keyframes marca-ayuda-latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marca-ayuda {
+    animation: none;
+  }
+}
+
+/* Texto que acompaña la demostración «Mira cómo se hace» */
+.demostracion__texto {
+  min-height: calc(2 * var(--vt-lh-body-lg, 1.875rem));
+  margin: 0;
+  color: var(--vt-primary);
+  font-weight: 600;
+}
+
+.demostracion__texto:empty {
+  min-height: 0;
+}
+
+/* ---- Prácticas con celular: todo va al centro y se adapta a cualquier pantalla ---- */
+.actividad-simulador {
+  align-items: center;
+}
+
+.actividad-simulador > * {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.actividad-simulador > .telefono {
+  max-width: 23rem;
+}
+
+.actividad-simulador__centro {
+  text-align: center;
+}
+
+.demostracion {
+  align-items: center;
+  text-align: center;
+}
+
+.demostracion__boton {
+  display: flex;
+  justify-content: center;
+}
+
+/* Avance de la práctica de varias pantallas */
+.progreso-pantallas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vt-space-sm);
+  margin: 0;
+  font-family: var(--vt-font-heading);
+  font-weight: 700;
+}
+
+.progreso-pantallas__barras {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.progreso-pantallas__barras span {
+  width: 1.75rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: var(--vt-outline-variant);
+}
+
+.progreso-pantallas__barras .is-hecha {
+  background-color: var(--vt-secondary);
+}
+
+.progreso-pantallas__barras .is-actual {
+  background-color: var(--vt-action);
+}
+
+/* Recibo de práctica (práctica de escribir) */
+.recibo-practica {
+  display: grid;
+  gap: var(--vt-space-xs);
+  max-width: 23rem;
+  padding: var(--vt-space-md);
+  border: 1px solid var(--vt-outline-variant);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0 6px 18px rgb(19 27 46 / 10%);
+}
+
+.recibo-practica__encabezado {
+  display: flex;
+  align-items: center;
+  gap: var(--vt-space-sm);
+  padding-bottom: var(--vt-space-xs);
+  border-bottom: 2px solid #e8a400;
+}
+
+.recibo-practica__encabezado .vt-icon {
+  font-size: 1.8rem;
+  color: #a66a00;
+}
+
+.recibo-practica__empresa {
+  margin: 0;
+  font-family: var(--vt-font-heading);
+  font-weight: 800;
+}
+
+.recibo-practica__nota {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--vt-on-surface-variant);
+}
+
+.recibo-practica__datos {
+  display: grid;
+  gap: var(--vt-space-xs);
+  margin: 0;
+}
+
+.recibo-practica__datos div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem var(--vt-space-sm);
+}
+
+.recibo-practica__datos dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.recibo-practica__datos .is-resaltado {
+  margin-inline: -0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: #fff6d6;
+  outline: 3px solid #e8a400;
+}
+
+.recibo-practica__datos .is-resaltado dd {
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+/* Decisión de la práctica de mensajes */
+.decision-mensaje {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--vt-space-sm);
+}
+
+.decision-mensaje__boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vt-space-xs);
+  min-height: 3.5rem;
+  padding: var(--vt-space-sm);
+  border: 2px solid currentColor;
+  border-radius: 0.9rem;
+  background-color: var(--vt-surface-lowest);
+  font: inherit;
+  font-family: var(--vt-font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.decision-mensaje__boton .vt-icon {
+  font-size: 1.4rem;
+}
+
+.decision-mensaje__boton.is-confiable {
+  color: var(--vt-secondary);
+}
+
+.decision-mensaje__boton.is-engano {
+  color: var(--vt-error);
+}
+
+.decision-mensaje__boton.is-correcta {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.decision-mensaje__boton.is-confiable.is-correcta {
+  background-color: var(--vt-secondary-container);
+}
+
+.decision-mensaje__boton.is-engano.is-correcta {
+  background-color: var(--vt-error-container);
+}
+
+.decision-mensaje__boton.is-incorrecta {
+  background-color: var(--vt-surface-low);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.decision-mensaje__boton[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.decision-mensaje__boton:focus-visible {
+  outline: 3px solid var(--vt-action);
+  outline-offset: 2px;
+}
+
+.senales-mensaje {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.25rem;
+}

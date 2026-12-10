@@ -20,11 +20,11 @@ function ListaLecciones({ curso }) {
         <span className="vt-icon" aria-hidden="true">
           list
         </span>
-        Ver lecciones
+        Ver módulos
         <span className="vt-visually-hidden"> de {curso.titulo}</span>
       </summary>
 
-      <ol className="vt-lesson-list" aria-label={`Lecciones de ${curso.titulo}`}>
+      <ol className="vt-lesson-list" aria-label={`Módulos de ${curso.titulo}`}>
         {curso.lecciones.map((leccion, posicion) => (
           <li key={leccion.idLeccion} className={leccion.estado === 'en_progreso' ? 'vt-lesson is-current' : 'vt-lesson'}>
             <span
@@ -36,7 +36,7 @@ function ListaLecciones({ curso }) {
 
             <div className="vt-lesson__body">
               <p className="vt-lesson__title">
-                <span className="vt-visually-hidden">Lección {posicion + 1}: </span>
+                <span className="vt-visually-hidden">Módulo {posicion + 1}: </span>
                 {leccion.titulo}
               </p>
               <p className="vt-lesson__meta">

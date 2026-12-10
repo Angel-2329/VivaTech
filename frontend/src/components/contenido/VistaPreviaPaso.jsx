@@ -12,7 +12,7 @@ function VistaPreviaPaso({ paso, numero }) {
     <section className="vt-stack vt-stack-sm editor__vista-previa" aria-labelledby={idTitulo}>
       <div className="vt-cluster vt-cluster-between">
         <h3 id={idTitulo} className="vt-label-lg">
-          Vista previa del paso {numero}: así lo ve el alumno
+          Vista previa de la actividad {numero}: así lo ve el alumno
         </h3>
         <button
           type="button"

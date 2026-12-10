@@ -233,7 +233,7 @@ function DetalleGrupo() {
                 info
               </span>
               <p className="vt-alert__content">
-                Todavía no hay lecciones publicadas; el avance aparecerá cuando las haya.
+                Todavía no hay módulos publicados; el avance aparecerá cuando las haya.
               </p>
             </div>
           )}

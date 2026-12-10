@@ -1,6 +1,7 @@
 import {
   PhoneAuthProvider,
   RecaptchaVerifier,
+  signInWithCustomToken,
   signInWithPhoneNumber,
   updatePhoneNumber,
 } from 'firebase/auth'
@@ -43,6 +44,16 @@ export async function confirmarCodigoFirebase(confirmacion, codigo) {
   }
 
   return confirmacion.confirm(codigo)
+}
+
+// Acceso por WhatsApp: el backend revisa el código y entrega un pase (token personalizado).
+// Con ese pase Firebase abre la sesión y el resto de la plataforma funciona igual que con el SMS.
+export async function entrarConPaseDelBackend(token) {
+  if (typeof token !== 'string' || token.length === 0) {
+    throw new Error('No recibimos el pase para entrar. Pide un código nuevo.')
+  }
+
+  return signInWithCustomToken(auth, token)
 }
 
 export async function enviarCodigoCambioTelefono(telefono, verificador) {

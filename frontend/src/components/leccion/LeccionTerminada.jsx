@@ -19,7 +19,7 @@ function LeccionTerminada({ leccion, cursoCompletado, certificado, onRepasar }) 
         </span>
         <div className="vt-stack vt-stack-sm">
           <h2 id="leccion-terminada" ref={tituloRef} tabIndex={-1} className="vt-headline-lg">
-            ¡Terminaste la lección!
+            ¡Terminaste el módulo!
           </h2>
           <p className="vt-body-lg">
             Completaste «{leccion.titulo}». Tu avance quedó guardado.
@@ -43,7 +43,7 @@ function LeccionTerminada({ leccion, cursoCompletado, certificado, onRepasar }) 
             className={cursoCompletado ? 'vt-btn vt-btn-secondary' : 'vt-btn vt-btn-primary'}
             to={`/estudiante/lecciones/${leccion.siguienteLeccion.idLeccion}`}
           >
-            Siguiente lección: {leccion.siguienteLeccion.titulo}
+            Siguiente módulo: {leccion.siguienteLeccion.titulo}
             <span className="vt-icon" aria-hidden="true">
               arrow_forward
             </span>
@@ -61,7 +61,7 @@ function LeccionTerminada({ leccion, cursoCompletado, certificado, onRepasar }) 
           <span className="vt-icon" aria-hidden="true">
             replay
           </span>
-          Repasar la lección
+          Repasar el módulo
         </button>
       </div>
     </section>
