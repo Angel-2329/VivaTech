@@ -392,3 +392,101 @@ for (const tipo of ['opcion', 'toque']) {
     contieneError(validarPaso(paso), 'paso.recursos', 'video_solo_lectura');
   });
 }
+
+
+function pantallas() {
+  return {
+    tipo: 'pantallas', guiada: true, mensajeAcierto: '¡Pagaste la luz!',
+    pantallas: [
+      { titulo: 'Inicio', subtitulo: '¿Qué quieres hacer hoy?', opciones: [{ id: 'pagar', texto: 'Pagar servicios', icono: 'receipt_long' }, { id: 'otra', texto: 'Ayuda' }], correcta: 'pagar', pista: 'Busca la palabra pagar.' },
+      { titulo: 'Confirmar pago', datos: [{ etiqueta: 'Servicio', valor: 'Luz' }, { etiqueta: 'Cantidad', valor: '$452.00' }], opciones: [{ id: 'si', texto: 'Pagar $452.00' }, { id: 'no', texto: 'Cancelar' }], correcta: 'si', pista: 'Revisa la cantidad y paga.' }
+    ],
+    final: { titulo: 'Pago realizado', texto: 'Guarda tu comprobante.' }
+  };
+}
+
+function escribir() {
+  return {
+    tipo: 'escribir', pantalla: { titulo: 'Pagar luz' }, etiqueta: 'Número de servicio', ayuda: 'Son 12 números.',
+    respuesta: '123456789012', pista: 'Compara número por número.', mensajeAcierto: '¡Lo copiaste bien!',
+    recibo: { empresa: 'Luz del Valle', datos: [{ etiqueta: 'Nombre', valor: 'Rosa Martínez' }, { etiqueta: 'Número de servicio', valor: '1234 5678 9012', resaltado: true }] }
+  };
+}
+
+function mensajes() {
+  return {
+    tipo: 'mensajes', revisar: 'premio', respuesta: 'engano', pista: 'Fíjate quién lo manda.', mensajeAcierto: '¡Bien hecho! Es un engaño.',
+    senales: ['Viene de un número que no conoces.', 'Te pide entrar a un enlace.'], consejo: 'No entres al enlace y bórralo.',
+    mensajes: [
+      { id: 'premio', remitente: '55 1234 5678', hora: '10:15', texto: '¡Ganaste $10,000! Entra aquí.' },
+      { id: 'banco', remitente: 'Banco Oaxaca', hora: 'Ayer', texto: 'Hiciste un pago de $452.00.', esBanco: true }
+    ]
+  };
+}
+
+function pasoCon(actividad, recursos = []) {
+  return { orden: 1, instruccion: 'Haz la práctica.', recursos, actividad };
+}
+
+test('Contenido nuevo: acepta palabra nueva y las prácticas de varias pantallas, escribir y mensajes', () => {
+  assert.deepEqual(validarPaso(pasoCon({ tipo: 'lectura' }, [{ tipo: 'palabra', termino: 'Tienda de aplicaciones', significado: 'Donde bajas aplicaciones.' }])), { valido: true, errores: [] });
+  for (const actividad of [pantallas(), escribir(), mensajes()]) {
+    assert.deepEqual(validarPaso(pasoCon(actividad)), { valido: true, errores: [] }, actividad.tipo);
+  }
+  assert.equal(validarPaso(pasoCon({ ...escribir(), respuesta: '452.00', recibo: { empresa: 'Agua del Valle', datos: [{ etiqueta: 'Total', valor: '$452.00', resaltado: true }, { etiqueta: 'Folio', valor: 'A1' }] } })).valido, true);
+});
+
+test('Contenido nuevo: un módulo cuya única práctica es nueva sí se puede publicar', () => {
+  for (const actividad of [pantallas(), escribir(), mensajes()]) {
+    const leccion = crearLeccion();
+    leccion.pasos = [crearPaso(1), crearPaso(2), { ...pasoCon(actividad), orden: 3 }];
+    assert.equal(validarLeccion(leccion).valido, true, actividad.tipo);
+  }
+});
+
+test('Contenido nuevo: palabra nueva con campos extra, textos largos o más de tres por actividad', () => {
+  contieneError(validarPaso(pasoCon({ tipo: 'lectura' }, [{ tipo: 'palabra', termino: 'App', significado: 'Programa.', extra: 1 }])), 'paso.recursos[0]', 'campos_invalidos');
+  contieneError(validarPaso(pasoCon({ tipo: 'lectura' }, [{ tipo: 'palabra', termino: 'x'.repeat(41), significado: 'Programa.' }])), 'paso.recursos[0].termino', 'longitud_invalida');
+  const cuatro = Array.from({ length: 4 }, (_, i) => ({ tipo: 'palabra', termino: `Palabra ${i}`, significado: 'Algo.' }));
+  contieneError(validarPaso(pasoCon({ tipo: 'lectura' }, cuatro)), 'paso.recursos', 'palabras_excedidas');
+});
+
+test('Contenido nuevo: varias pantallas exige de 2 a 4 pantallas con respuesta válida', () => {
+  const una = pantallas(); una.pantallas.pop();
+  contieneError(validarPaso(pasoCon(una)), 'paso.actividad.pantallas', 'cantidad_invalida');
+  const mala = pantallas(); mala.pantallas[1].correcta = 'otra';
+  contieneError(validarPaso(pasoCon(mala)), 'paso.actividad.pantallas[1].correcta', 'respuesta_invalida');
+  const sinPista = pantallas(); delete sinPista.pantallas[0].pista;
+  contieneError(validarPaso(pasoCon(sinPista)), 'paso.actividad.pantallas[0].pista', 'texto_requerido');
+  contieneError(validarPaso(pasoCon({ ...pantallas(), guiada: 'sí' })), 'paso.actividad.guiada', 'booleano_invalido');
+  contieneError(validarPaso(pasoCon({ ...pantallas(), extra: true })), 'paso.actividad', 'campos_invalidos');
+});
+
+test('Contenido nuevo: escribir revisa que la respuesta sea el dato marcado del recibo', () => {
+  contieneError(validarPaso(pasoCon({ ...escribir(), respuesta: '123456789099' })), 'paso.actividad.respuesta', 'respuesta_no_coincide');
+  for (const respuesta of ['1234 5678', '12a4', '', '45.5']) {
+    contieneError(validarPaso(pasoCon({ ...escribir(), respuesta })), 'paso.actividad.respuesta', 'respuesta_escribir_invalida');
+  }
+  const sinMarca = escribir(); delete sinMarca.recibo.datos[1].resaltado;
+  contieneError(validarPaso(pasoCon(sinMarca)), 'paso.actividad.recibo.datos', 'resaltado_invalido');
+  const dosMarcas = escribir(); dosMarcas.recibo.datos[0].resaltado = true;
+  contieneError(validarPaso(pasoCon(dosMarcas)), 'paso.actividad.recibo.datos', 'resaltado_invalido');
+});
+
+test('Contenido nuevo: mensajes exige un mensaje a revisar y una respuesta engano o confiable', () => {
+  contieneError(validarPaso(pasoCon({ ...mensajes(), revisar: 'otro' })), 'paso.actividad.revisar', 'mensaje_invalido');
+  contieneError(validarPaso(pasoCon({ ...mensajes(), respuesta: 'fraude' })), 'paso.actividad.respuesta', 'respuesta_invalida');
+  contieneError(validarPaso(pasoCon({ ...mensajes(), senales: [] })), 'paso.actividad.senales', 'cantidad_invalida');
+  const repetido = mensajes(); repetido.mensajes[1].id = 'premio';
+  contieneError(validarPaso(pasoCon(repetido)), 'paso.actividad.mensajes[1].id', 'id_opcion_duplicado');
+  const banco = mensajes(); banco.mensajes[1].esBanco = 'sí';
+  contieneError(validarPaso(pasoCon(banco)), 'paso.actividad.mensajes[1].esBanco', 'booleano_invalido');
+});
+
+test('Contenido nuevo: toque acepta guiada solo como booleano', () => {
+  const paso = crearPaso(1, 'toque');
+  paso.actividad.guiada = true;
+  assert.equal(validarPaso(paso).valido, true);
+  paso.actividad.guiada = 1;
+  contieneError(validarPaso(paso), 'paso.actividad.guiada', 'booleano_invalido');
+});
