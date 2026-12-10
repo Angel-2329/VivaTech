@@ -152,7 +152,7 @@ for (const usuario of [MAESTRO, ADMIN]) {
     const resultado = await crearCurso(usuario, DATOS, { reloj: () => AHORA });
     assert.deepEqual(resultado, {
       idCurso: '11', titulo: 'Curso nuevo', descripcion: 'Contenido ficticio.', orden: 3,
-      estadoPublicacion: 'borrador', fechaCierre: null, tieneAvance: false,
+      estadoPublicacion: 'borrador', fechaCierre: null, horasCapacitacion: null, tieneAvance: false,
       creadoPor: 'Autor de Ejemplo', puedeEditar: true,
       permisoCurso: usuario.rol === 'administrador' ? 'administrador' : 'autor', idCategoria: '1', lecciones: []
     });
@@ -681,3 +681,75 @@ for (const [nombre, opciones, ejecutar] of [
     cerrar(s);
   });
 }
+
+// Horas de capacitación (observación 6 de la docente)
+test('Cursos horas: el administrador fija las horas y se guardan en el UPDATE', async (t) => {
+  const s = simular(t, { usuario: ADMIN });
+  await editarCurso(ADMIN, '10', { horasCapacitacion: 4 }, { reloj: () => AHORA });
+  const actualizacion = s.llamadas.find(({ sql }) => /^UPDATE cursos SET/.test(sql));
+  assert.match(actualizacion.sql, /horas_capacitacion = \$8::smallint/);
+  assert.equal(actualizacion.parametros[7], 4);
+  cerrar(s);
+});
+
+test('Cursos horas: el administrador puede quitar las horas con null', async (t) => {
+  const s = simular(t, { usuario: ADMIN, curso: { horasCapacitacion: 4 } });
+  await editarCurso(ADMIN, '10', { horasCapacitacion: null }, { reloj: () => AHORA });
+  const actualizacion = s.llamadas.find(({ sql }) => /^UPDATE cursos SET/.test(sql));
+  assert.equal(actualizacion.parametros[7], null);
+  cerrar(s);
+});
+
+test('Cursos horas: mismas horas no generan UPDATE', async (t) => {
+  const s = simular(t, { usuario: ADMIN, curso: { horasCapacitacion: 4 } });
+  await editarCurso(ADMIN, '10', { horasCapacitacion: 4 }, { reloj: () => AHORA });
+  assert.equal(s.llamadas.some(({ sql }) => /^UPDATE cursos SET/.test(sql)), false);
+  cerrar(s);
+});
+
+test('Cursos horas: cambiar otro campo conserva las horas guardadas', async (t) => {
+  const s = simular(t, { usuario: ADMIN, curso: { horasCapacitacion: 3 } });
+  await editarCurso(ADMIN, '10', { titulo: 'Título nuevo' }, { reloj: () => AHORA });
+  const actualizacion = s.llamadas.find(({ sql }) => /^UPDATE cursos SET/.test(sql));
+  assert.equal(actualizacion.parametros[7], 3);
+});
+
+test('Cursos horas: un maestro no puede fijar horas y no se escribe nada', async (t) => {
+  const s = simular(t);
+  await assert.rejects(editar({ horasCapacitacion: 4, titulo: 'No guardar' }), codigo(403, 'rol_no_autorizado'));
+  assert.equal(s.llamadas.some(({ sql }) => /^(UPDATE|INSERT|DELETE)/.test(sql)), false);
+  cerrar(s, 'ROLLBACK');
+});
+
+for (const horas of [0, 41, 2.5, '4', -1, true, {}]) {
+  test(`Cursos horas: valor inválido ${JSON.stringify(horas)} se rechaza antes de conectar`, async (t) => {
+    const s = simular(t, { usuario: ADMIN });
+    await assert.rejects(editarCurso(ADMIN, '10', { horasCapacitacion: horas }, { reloj: () => AHORA }), (error) => {
+      assert.ok(codigo(400, 'contenido_invalido')(error));
+      assert.deepEqual(error.errores.map((e) => [e.ruta, e.codigo]), [['curso.horasCapacitacion', 'horas_invalidas']]);
+      return true;
+    });
+    assert.equal(s.conectar.mock.callCount(), 0);
+  });
+}
+
+test('Cursos horas: el administrador crea un curso con horas', async (t) => {
+  const s = simular(t, { usuario: ADMIN });
+  await crearCurso(ADMIN, { ...DATOS, horasCapacitacion: 3 }, { reloj: () => AHORA });
+  const insercion = s.llamadas.find(({ sql }) => /^INSERT INTO cursos/.test(sql));
+  assert.equal(insercion.parametros[6], 3);
+  cerrar(s);
+});
+
+test('Cursos horas: un maestro crea sin horas y se guarda null', async (t) => {
+  const s = simular(t);
+  await crear();
+  const insercion = s.llamadas.find(({ sql }) => /^INSERT INTO cursos/.test(sql));
+  assert.equal(insercion.parametros[6], null);
+});
+
+test('Cursos horas: un maestro no puede crear un curso con horas', async (t) => {
+  const s = simular(t);
+  await assert.rejects(crear({ ...DATOS, horasCapacitacion: 3 }), codigo(403, 'rol_no_autorizado'));
+  assert.equal(s.llamadas.some(({ sql }) => /^INSERT/.test(sql)), false);
+});

@@ -219,7 +219,7 @@ test('GET editor detalle: contrato con lecciones/pasos y borrador incompleto', a
   assert.equal(respuesta.status, 200);
   assert.deepEqual(await respuesta.json(), {
     idCurso: '10', titulo: 'Curso ficticio', descripcion: 'Ejemplos sin datos reales.',
-    orden: 1, estadoPublicacion: 'borrador', fechaCierre: null,
+    orden: 1, estadoPublicacion: 'borrador', fechaCierre: null, horasCapacitacion: null,
     tieneAvance: false, creadoPor: 'Maestro de Ejemplo', puedeEditar: true, permisoCurso: 'autor',
     idCategoria: '1', lecciones: fila().lecciones
   });

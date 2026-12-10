@@ -4,7 +4,7 @@ const { ErrorReglaCurso, obtenerPermisoCurso } = require('./reglas-cursos');
 const camposCurso = (parametroUid) => `
   c.id_curso::text AS "idCurso", c.titulo, c.descripcion, c.orden,
   c.estado_publicacion AS "estadoPublicacion",
-  c.fecha_cierre::text AS "fechaCierre", c.creado_por,
+  c.fecha_cierre::text AS "fechaCierre", c.horas_capacitacion AS "horasCapacitacion", c.creado_por,
   autor.nombre_completo AS "creadoPor",
   (SELECT count(*)::integer FROM lecciones l WHERE l.id_curso = c.id_curso) AS "totalLecciones",
   (
@@ -101,6 +101,7 @@ function datosCurso(usuario, fila) {
     orden: fila.orden,
     estadoPublicacion: fila.estadoPublicacion,
     fechaCierre: fila.fechaCierre ?? null,
+    horasCapacitacion: fila.horasCapacitacion ?? null,
     tieneAvance: fila.tieneAvance,
     creadoPor: fila.creadoPor,
     puedeEditar: permisoCurso !== null,

@@ -12,7 +12,8 @@ const CERTIFICADO = {
   codigoVerificacion: '7b604b92-7f81-4d56-b117-d2bc14dd1ab2',
   nombreCompleto: 'Persona ficticia', tituloCurso: 'Curso ficticio',
   lecciones: [{ titulo: 'Primera' }, { titulo: 'Segunda' }],
-  fechaFinalizacionCurso: FECHA, fechaEmision: '2026-11-15T13:00:00.987654-06:00', duracionMinutos: 22
+  fechaFinalizacionCurso: FECHA, fechaEmision: '2026-11-15T13:00:00.987654-06:00', duracionMinutos: 22,
+  horasCapacitacion: null
 };
 const LECCIONES = [1, 2].map((orden) => ({ idLeccion: String(20 + orden), titulo: orden === 1 ? 'Primera' : 'Segunda',
   orden, duracionEstimadaMinutos: orden === 1 ? 10 : 12, estado: 'completada',
@@ -47,7 +48,8 @@ function simular(t, opciones = {}) {
       if (/FROM cursos WHERE/.test(q)) {
         assert.match(q, /FOR UPDATE/);
         assert.deepEqual(parametros, [opciones.id || '10']);
-        return { rows: opciones.sinCurso ? [] : [{ idCurso: opciones.id || '10', titulo: 'Curso ficticio', estado_publicacion: opciones.estado || 'publicado' }] };
+        return { rows: opciones.sinCurso ? [] : [{ idCurso: opciones.id || '10', titulo: 'Curso ficticio', estado_publicacion: opciones.estado || 'publicado',
+          horasCapacitacion: Object.hasOwn(opciones, 'horas') ? opciones.horas : null }] };
       }
       if (/FROM certificados/.test(q)) {
         assert.equal(parametros[0], ALUMNO.uid);
@@ -71,10 +73,11 @@ function simular(t, opciones = {}) {
         assert.match(q, /clock_timestamp\(\)/);
         assert.match(q, /\$6::timestamptz/);
         assert.match(q, /\$7::integer/);
+        assert.match(q, /\$8::smallint/);
         assert.doesNotMatch(q.split('VALUES')[0], /codigo_verificacion|\bfolio\b/);
         certificado = { ...CERTIFICADO, idCurso: parametros[1], nombreCompleto: parametros[2],
           tituloCurso: parametros[3], lecciones: JSON.parse(parametros[4]), fechaFinalizacionCurso: parametros[5],
-          duracionMinutos: parametros[6] };
+          duracionMinutos: parametros[6], horasCapacitacion: parametros[7] };
         return { rows: [structuredClone(certificado)], rowCount: 1 };
       }
       assert.fail(`Consulta inesperada: ${q}`);
@@ -317,6 +320,36 @@ test('Certificados duración: listado incluye valor y null', async (t) => {
 for (const valor of [undefined, 0, -1, 1.5, '22']) {
   test(`Certificados duración: valor almacenado ${JSON.stringify(valor)} es inconsistente`, async (t) => {
     simular(t, { lista: [{ ...CERTIFICADO, duracionMinutos: valor }] });
+    await assert.rejects(listarMisCertificados(ALUMNO), TypeError);
+  });
+}
+
+test('Certificados servicio: copia las horas de capacitación del curso al emitir', async (t) => {
+  const s = simular(t, { horas: 4 });
+  const { certificado } = await emitirCertificado(ALUMNO, '10');
+  assert.equal(certificado.horasCapacitacion, 4);
+  const insercion = s.llamadas.find(({ sql }) => /^INSERT INTO certificados/.test(sql));
+  assert.equal(insercion.parametros[7], 4);
+  cierre(s);
+});
+
+test('Certificados servicio: curso sin horas emite el certificado con horas null', async (t) => {
+  simular(t, { horas: null });
+  const { certificado } = await emitirCertificado(ALUMNO, '10');
+  assert.equal(certificado.horasCapacitacion, null);
+  assert.ok(Object.hasOwn(certificado, 'horasCapacitacion'));
+});
+
+test('Certificados servicio: certificado anterior sin la columna devuelve horas null', async (t) => {
+  const { horasCapacitacion, ...anterior } = CERTIFICADO;
+  simular(t, { lista: [anterior] });
+  const [certificado] = await listarMisCertificados(ALUMNO);
+  assert.equal(certificado.horasCapacitacion, null);
+});
+
+for (const horas of [0, 41, 2.5, '4']) {
+  test(`Certificados servicio: horas guardadas inválidas ${JSON.stringify(horas)} no se exponen`, async (t) => {
+    simular(t, { lista: [{ ...CERTIFICADO, horasCapacitacion: horas }] });
     await assert.rejects(listarMisCertificados(ALUMNO), TypeError);
   });
 }
