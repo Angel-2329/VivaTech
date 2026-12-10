@@ -227,7 +227,7 @@ test('Cursos visibilidad: historial y avance se refieren al alumno verificado, s
 });
 
 test('Cursos visibilidad: rol incorrecto, cuenta inactiva o perfil ausente no ven catálogo del alumno', () => {
-  for (const usuario of [null, MAESTRO, ADMIN, { ...ALUMNO, activo: false }, { ...ALUMNO, uid: '' }]) {
+  for (const usuario of [null, ADMIN, { ...MAESTRO, activo: false }, { ...ALUMNO, activo: false }, { ...ALUMNO, uid: '' }]) {
     assert.equal(puedeVerCursoEstudiante(usuario, curso()), false);
   }
   assert.equal(puedeVerCursoEstudiante(ALUMNO, null), false);
@@ -263,7 +263,7 @@ test('Cursos lección: borrador no expone contenido aunque exista avance', () =>
 });
 
 test('Cursos lección: exige estudiante activo y perfil registrado', () => {
-  comprobarError(() => validarAccesoLeccion(MAESTRO, curso(), { tieneAvance: false }), 403, 'rol_no_autorizado');
+  comprobarError(() => validarAccesoLeccion(ADMIN, curso(), { tieneAvance: false }), 403, 'rol_no_autorizado');
   comprobarError(() => validarAccesoLeccion({ ...ALUMNO, activo: false }, curso(), { tieneAvance: false }), 403, 'cuenta_desactivada');
   comprobarError(() => validarAccesoLeccion(null, curso(), { tieneAvance: false }), 404, 'perfil_no_registrado');
 });
@@ -339,4 +339,12 @@ test('Reglas P4: validarAccionAutor rechaza al editor con permiso_solo_edicion e
   }
   comprobarError(() => validarAccionAutor(MAESTRO, null, { esEditor: true }), 404, 'curso_no_encontrado');
   comprobarError(() => validarAccionAutor({ ...MAESTRO, activo: false }, curso()), 403, 'cuenta_desactivada');
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('Cursos vista de estudiante: un maestro activo ve el catálogo y abre módulos como estudiante', () => {
+  assert.equal(puedeVerCursoEstudiante(MAESTRO, curso()), true);
+  assert.equal(puedeVerCursoEstudiante(MAESTRO, curso('borrador')), false);
+  assert.doesNotThrow(() => validarAccesoLeccion(MAESTRO, curso(), { tieneAvance: false, ahora: AHORA }));
+  comprobarError(() => validarAccesoLeccion(MAESTRO, curso('borrador'), { tieneAvance: false, ahora: AHORA }), 404, 'leccion_no_encontrada');
 });

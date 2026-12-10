@@ -172,7 +172,7 @@ for (const rol of ['maestro', 'administrador']) {
     assert.equal(respuesta.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await respuesta.json(), {
       idCurso: '11', titulo: 'Curso nuevo', descripcion: 'Ejemplos ficticios.', orden: 3,
-      estadoPublicacion: 'borrador', fechaCierre: null, tieneAvance: false,
+      estadoPublicacion: 'borrador', fechaCierre: null, horasCapacitacion: null, tieneAvance: false,
       creadoPor: 'Autor de Ejemplo', puedeEditar: true,
       permisoCurso: rol === 'administrador' ? 'administrador' : 'autor', idCategoria: '1', lecciones: []
     });
@@ -422,7 +422,7 @@ for (const rol of ['maestro', 'administrador']) {
       assert.equal(respuesta.headers.get('cache-control'), 'no-store');
       assert.deepEqual(await respuesta.json(), {
         idCurso: '10', idCategoria: '1', titulo: 'Curso original', descripcion: 'Descripción original.',
-        orden: 2, estadoPublicacion, fechaCierre: null, creadoPor: 'Autor de Ejemplo',
+        orden: 2, estadoPublicacion, fechaCierre: null, horasCapacitacion: null, creadoPor: 'Autor de Ejemplo',
         tieneAvance: false, puedeEditar: true,
         permisoCurso: rol === 'administrador' ? 'administrador' : 'autor', lecciones: LECCIONES
       });

@@ -11,7 +11,8 @@ const FECHA = '2026-11-15T12:00:00.123789-06:00';
 const CERTIFICADO = { idCertificado: '7', idCurso: '10', folio: 'VT-2026-000007',
   codigoVerificacion: '7b604b92-7f81-4d56-b117-d2bc14dd1ab2', nombreCompleto: 'Persona ficticia',
   tituloCurso: 'Curso ficticio', lecciones: [{ titulo: 'Lección ficticia' }],
-  fechaFinalizacionCurso: FECHA, fechaEmision: '2026-11-15T13:00:00.987654-06:00', duracionMinutos: 8 };
+  fechaFinalizacionCurso: FECHA, fechaEmision: '2026-11-15T13:00:00.987654-06:00', duracionMinutos: 8,
+  horasCapacitacion: null };
 let servidor;
 let origen;
 
@@ -74,7 +75,7 @@ function simular(t, opciones = {}) {
       }
       if (/max\(p.fecha_finalizacion\)/.test(q)) return { rows: [{ fechaFinalizacionCurso: FECHA }] };
       if (/^INSERT INTO certificados/.test(q)) {
-        assert.deepEqual(parametros, [UID, '10', 'Persona ficticia', 'Curso ficticio', JSON.stringify(CERTIFICADO.lecciones), FECHA, 8]);
+        assert.deepEqual(parametros, [UID, '10', 'Persona ficticia', 'Curso ficticio', JSON.stringify(CERTIFICADO.lecciones), FECHA, 8, null]);
         certificado = structuredClone(CERTIFICADO);
         return { rows: [certificado], rowCount: 1 };
       }
@@ -148,7 +149,6 @@ for (const operacion of [{}, { ruta: '/api/mis-certificados', metodo: 'GET' }]) 
   }
   for (const [opciones, estado, codigo] of [
     [{ errorToken: { code: 'auth/id-token-expired' } }, 401, undefined],
-    [{ rol: 'maestro' }, 403, 'rol_no_autorizado'],
     [{ rol: 'administrador' }, 403, 'rol_no_autorizado'],
     [{ activo: false }, 403, 'cuenta_desactivada'],
     [{ sinPerfil: true }, 404, 'perfil_no_registrado']
@@ -208,4 +208,19 @@ test('Certificados HTTP: error SQL no expone detalles privados', async (t) => {
 test('Certificados HTTP: fallo de listado devuelve 503 sin datos privados', async (t) => {
   simular(t, { fallar: /FROM certificados/ });
   await comprobarError(await solicitar({ ruta: '/api/mis-certificados', metodo: 'GET' }), 503, 'certificados_no_disponibles');
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('Certificados HTTP: un maestro obtiene y lista su certificado desde su vista de estudiante', async (t) => {
+  simular(t, { rol: 'maestro' });
+  const respuesta = await solicitar();
+  assert.equal(respuesta.status, 201);
+  assert.deepEqual(await respuesta.json(), CERTIFICADO);
+});
+
+test('Certificados HTTP: un maestro ve su lista de certificados', async (t) => {
+  simular(t, { rol: 'maestro', lista: [CERTIFICADO] });
+  const respuesta = await solicitar({ ruta: '/api/mis-certificados', metodo: 'GET' });
+  assert.equal(respuesta.status, 200);
+  assert.deepEqual(await respuesta.json(), [CERTIFICADO]);
 });

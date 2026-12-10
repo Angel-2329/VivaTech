@@ -1,5 +1,6 @@
 const pool = require('../config/database');
 const { ErrorReglaCurso, obtenerEstadoCurso } = require('./reglas-cursos');
+const { puedeEstudiar } = require('./roles');
 
 const CONSULTA_RESUMENES = `
   SELECT
@@ -76,7 +77,7 @@ function comprobarEstudiante(usuario) {
   if (usuario.activo !== true) {
     throw new ErrorReglaCurso(403, 'La cuenta está desactivada', 'cuenta_desactivada');
   }
-  if (usuario.rol !== 'estudiante' || !esTexto(usuario.uid) || usuario.uid.length > 128) {
+  if (!puedeEstudiar(usuario.rol) || !esTexto(usuario.uid) || usuario.uid.length > 128) {
     throw new ErrorReglaCurso(403, 'No tienes permisos para realizar esta acción', 'rol_no_autorizado');
   }
 }

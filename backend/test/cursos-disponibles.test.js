@@ -109,7 +109,7 @@ for (const code of ['auth/invalid-id-token', 'auth/id-token-expired']) {
   });
 }
 
-for (const rol of ['maestro', 'administrador']) {
+for (const rol of ['administrador']) {
   test(`GET cursos disponibles: ${rol} recibe 403 rol_no_autorizado sin consultar el catálogo`, async (t) => {
     const simulacion = simular(t, { rol });
     const respuesta = await solicitar();
@@ -403,4 +403,13 @@ test('GET cursos disponibles: fallo de Firebase no consulta PostgreSQL', async (
   const respuesta = await solicitar();
   assert.equal(respuesta.status, 503);
   assert.equal(simulacion.consulta.mock.callCount(), 0);
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('GET cursos disponibles: un maestro entra desde su vista de estudiante', async (t) => {
+  simular(t, { rol: 'maestro' });
+  const respuesta = await solicitar();
+  assert.equal(respuesta.status, 200);
+  assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await respuesta.json(), []);
 });

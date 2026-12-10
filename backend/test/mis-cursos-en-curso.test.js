@@ -124,7 +124,7 @@ for (const code of ['auth/invalid-id-token', 'auth/id-token-expired']) {
   });
 }
 
-for (const rol of ['maestro', 'administrador']) {
+for (const rol of ['administrador']) {
   test(`GET mis-cursos/en-curso: ${rol} recibe 403 rol_no_autorizado sin consultar cursos`, async (t) => {
     const simulacion = simular(t, { rol });
     const respuesta = await solicitar();
@@ -319,4 +319,13 @@ test('GET mis-cursos: la ruta vieja (22.5) ya no existe y responde 404 sin consu
   assert.equal(respuesta.status, 404);
   assert.equal(verificar.mock.callCount(), 0);
   assert.equal(consulta.mock.callCount(), 0);
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('GET mis-cursos/en-curso: un maestro entra desde su vista de estudiante', async (t) => {
+  simular(t, { rol: 'maestro' });
+  const respuesta = await solicitar();
+  assert.equal(respuesta.status, 200);
+  assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await respuesta.json(), []);
 });

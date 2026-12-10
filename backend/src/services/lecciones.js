@@ -1,5 +1,6 @@
 const pool = require('../config/database');
 const { ErrorReglaCurso, validarAccesoLeccion } = require('./reglas-cursos');
+const { puedeEstudiar } = require('./roles');
 
 const CONSULTA_DETALLE = `
   WITH detalle AS (
@@ -61,7 +62,7 @@ function comprobarEstudiante(usuario) {
   if (usuario.activo !== true) {
     throw new ErrorReglaCurso(403, 'La cuenta está desactivada', 'cuenta_desactivada');
   }
-  if (usuario.rol !== 'estudiante' || typeof usuario.uid !== 'string'
+  if (!puedeEstudiar(usuario.rol) || typeof usuario.uid !== 'string'
     || !usuario.uid.trim() || usuario.uid.length > 128) {
     throw new ErrorReglaCurso(403, 'No tienes permisos para realizar esta acción', 'rol_no_autorizado');
   }
@@ -71,7 +72,7 @@ function comprobarId(idLeccion) {
   const maximo = '9223372036854775807';
   if (typeof idLeccion !== 'string' || !/^[1-9][0-9]{0,18}$/.test(idLeccion)
     || (idLeccion.length === maximo.length && idLeccion > maximo)) {
-    throw new ErrorReglaCurso(400, 'El identificador de la lección no es válido', 'id_leccion_invalido');
+    throw new ErrorReglaCurso(400, 'El identificador del módulo no es válido', 'id_leccion_invalido');
   }
 }
 
@@ -124,9 +125,9 @@ async function obtenerDetalleLeccion(usuario, idLeccion, { ahora = new Date() } 
   const fila = registro.leccion;
   if (!fila) {
     if (registro.leccionRetirada) {
-      throw new ErrorReglaCurso(404, 'Este curso fue retirado y sus lecciones ya no están disponibles', 'curso_retirado');
+      throw new ErrorReglaCurso(404, 'Este curso fue retirado y sus módulos ya no están disponibles', 'curso_retirado');
     }
-    throw new ErrorReglaCurso(404, 'La lección no está disponible', 'leccion_no_encontrada');
+    throw new ErrorReglaCurso(404, 'El módulo no está disponible', 'leccion_no_encontrada');
   }
 
   validarAccesoLeccion(usuario, {
@@ -177,7 +178,7 @@ function comprobarIdPaso(idPaso) {
   const maximo = '9223372036854775807';
   if (typeof idPaso !== 'string' || !/^[1-9][0-9]{0,18}$/.test(idPaso)
     || (idPaso.length === maximo.length && idPaso > maximo)) {
-    throw new ErrorReglaCurso(400, 'El identificador del paso no es válido para esta lección', 'id_paso_invalido');
+    throw new ErrorReglaCurso(400, 'El identificador de la actividad no es válido para este módulo', 'id_paso_invalido');
   }
 }
 
@@ -192,9 +193,9 @@ async function rechazarLeccionNoDisponible(cliente, idLeccion) {
     ) AS retirada
   `, [idLeccion]);
   if (resultado.rows[0]?.retirada === true) {
-    throw new ErrorReglaCurso(404, 'Este curso fue retirado y sus lecciones ya no están disponibles', 'curso_retirado');
+    throw new ErrorReglaCurso(404, 'Este curso fue retirado y sus módulos ya no están disponibles', 'curso_retirado');
   }
-  throw new ErrorReglaCurso(404, 'La lección no está disponible', 'leccion_no_encontrada');
+  throw new ErrorReglaCurso(404, 'El módulo no está disponible', 'leccion_no_encontrada');
 }
 
 async function guardarPasoLeccion(usuario, idLeccion, idPaso, { reloj = () => new Date() } = {}) {
@@ -253,7 +254,7 @@ async function guardarPasoLeccion(usuario, idLeccion, idPaso, { reloj = () => ne
     if (pasos.length === 0) throw new TypeError('La lección publicada debe tener pasos');
     const indiceSolicitado = pasos.findIndex((paso) => paso.idPaso === idPaso);
     if (indiceSolicitado === -1) {
-      throw new ErrorReglaCurso(400, 'El identificador del paso no es válido para esta lección', 'id_paso_invalido');
+      throw new ErrorReglaCurso(400, 'El identificador de la actividad no es válido para este módulo', 'id_paso_invalido');
     }
 
     const progresos = await cliente.query(`
@@ -266,7 +267,7 @@ async function guardarPasoLeccion(usuario, idLeccion, idPaso, { reloj = () => ne
     let progreso = obtenerProgreso(fila, pasos);
 
     if (indiceSolicitado > progreso.pasosCompletados) {
-      throw new ErrorReglaCurso(409, 'Completa el paso anterior para continuar', 'paso_fuera_de_secuencia');
+      throw new ErrorReglaCurso(409, 'Completa la actividad anterior para continuar', 'paso_fuera_de_secuencia');
     }
 
     // Un paso anterior o repetido es un reintento sin escritura ni cambio de fechas.

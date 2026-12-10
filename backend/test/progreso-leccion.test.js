@@ -120,7 +120,6 @@ for (const code of ['auth/invalid-id-token', 'auth/id-token-expired']) {
 for (const [opciones, estado, codigo] of [
   [{ sinPerfil: true }, 404, 'perfil_no_registrado'],
   [{ activo: false }, 403, 'cuenta_desactivada'],
-  [{ rol: 'maestro' }, 403, 'rol_no_autorizado'],
   [{ rol: 'administrador' }, 403, 'rol_no_autorizado']
 ]) {
   test(`PUT progreso: perfil o rol ${JSON.stringify(opciones)}`, async (t) => {
@@ -260,3 +259,12 @@ for (const opciones of [
     if (opciones.errorConexion || opciones.errorDetalle) assert.equal(cuerpo.codigo, 'progreso_no_disponible');
   });
 }
+
+// Vista de estudiante para maestros (observación 7)
+test('PUT progreso: un maestro guarda su avance desde su vista de estudiante', async (t) => {
+  const s = simular(t, { rol: 'maestro' });
+  const respuesta = await solicitar();
+  assert.equal(respuesta.status, 200);
+  assert.equal((await respuesta.json()).idUltimoPasoCompletado, '101');
+  assert.equal(s.consultas.at(-1), 'COMMIT');
+});

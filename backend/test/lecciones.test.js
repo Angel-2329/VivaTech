@@ -96,7 +96,6 @@ for (const code of ['auth/invalid-id-token', 'auth/id-token-expired']) {
 for (const [opciones, estado, codigo] of [
   [{ sinPerfil: true }, 404, 'perfil_no_registrado'],
   [{ activo: false }, 403, 'cuenta_desactivada'],
-  [{ rol: 'maestro' }, 403, 'rol_no_autorizado'],
   [{ rol: 'administrador' }, 403, 'rol_no_autorizado']
 ]) {
   test(`GET lección: perfil o permiso ${JSON.stringify(opciones)}`, async (t) => {
@@ -207,7 +206,7 @@ test('GET lección: fallo SQL devuelve 503 sin exponer información interna', as
   assert.equal(respuesta.headers.get('cache-control'), 'no-store');
   const cuerpo = await respuesta.json();
   assert.deepEqual(cuerpo, {
-    ok: false, mensaje: 'No fue posible consultar la lección. Intenta más tarde',
+    ok: false, mensaje: 'No fue posible consultar el módulo. Intenta más tarde',
     codigo: 'leccion_no_disponible'
   });
   assert.equal(JSON.stringify(registro.mock.calls[0].arguments).includes(detalle), false);
@@ -236,4 +235,13 @@ test('GET lección: error de infraestructura Firebase no consulta PostgreSQL', a
   const respuesta = await solicitar();
   assert.equal(respuesta.status, 503);
   assert.equal(simulacion.consulta.mock.callCount(), 0);
+});
+
+// Vista de estudiante para maestros (observación 7)
+test('GET lección: un maestro abre el módulo desde su vista de estudiante', async (t) => {
+  simular(t, { rol: 'maestro' });
+  const respuesta = await solicitar();
+  assert.equal(respuesta.status, 200);
+  assert.equal(respuesta.headers.get('cache-control'), 'no-store');
+  assert.equal((await respuesta.json()).idLeccion, '21');
 });

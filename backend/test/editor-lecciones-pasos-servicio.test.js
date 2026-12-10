@@ -256,7 +256,7 @@ test('Editor escritura: editar sin cambios no hace UPDATE', async (t) => {
 
 for (const [metodo, id, datos, contador, esperado] of [
   ['crearLeccion', '10', META, { total: 10, ultimo: 10 }, 'limite_lecciones'],
-  ['crearPaso', '21', LECTURA, { total: 8, ultimo: 8 }, 'limite_pasos']
+  ['crearPaso', '21', LECTURA, { total: 12, ultimo: 12 }, 'limite_pasos']
 ]) {
   test(`Editor escritura: ${esperado} antes de insertar`, async (t) => {
     const s = simular(t, { contador });
@@ -618,3 +618,35 @@ test('Editor P4: la lección creada por el editor guarda su uid como creado_por'
   const insercion = s.llamadas.find(({ sql }) => /^INSERT INTO lecciones/.test(sql));
   assert.equal(insercion.parametros[5], MAESTRO.uid);
 });
+
+
+test('Editor contenido nuevo: crea una lectura con palabra nueva y recorta sus textos', async (t) => {
+  const s = simular(t);
+  const resultado = await servicio.crearPaso(MAESTRO, '21', {
+    ...LECTURA, recursos: [{ tipo: 'palabra', termino: ' Play Store ', significado: ' Tienda de aplicaciones de Android. ' }]
+  });
+  assert.deepEqual(resultado.recursos, [{ tipo: 'palabra', termino: 'Play Store', significado: 'Tienda de aplicaciones de Android.' }]);
+  cerrar(s);
+});
+
+test('Editor contenido nuevo: conserva guiada en una práctica de toque', async (t) => {
+  const s = simular(t);
+  const actividad = { tipo: 'toque', pantalla: { titulo: 'Inicio' }, opciones: [{ id: 'a', texto: 'Pagar' }, { id: 'b', texto: 'Ayuda' }],
+    correcta: 'a', pista: 'Busca pagar.', mensajeAcierto: '¡Bien!', guiada: true };
+  const resultado = await servicio.crearPaso(MAESTRO, '21', { instruccion: 'Toca pagar.', recursos: [], actividad });
+  assert.equal(resultado.actividad.guiada, true);
+  cerrar(s);
+});
+
+for (const tipo of ['pantallas', 'escribir', 'mensajes']) {
+  test(`Editor contenido nuevo: la práctica ${tipo} no se crea desde el editor`, async (t) => {
+    const s = simular(t);
+    await assert.rejects(servicio.crearPaso(MAESTRO, '21', { instruccion: 'Practica.', recursos: [], actividad: { tipo } }), (error) => {
+      assert.ok(codigo(400, 'contenido_invalido')(error));
+      assert.deepEqual(error.errores.map((e) => e.codigo), ['tipo_solo_carga']);
+      return true;
+    });
+    assert.equal(s.llamadas.some(({ sql }) => /^(INSERT|UPDATE|DELETE)/.test(sql)), false);
+    cerrar(s, 'ROLLBACK');
+  });
+}
