@@ -5,7 +5,7 @@ import PiePagina from '../components/PiePagina.jsx'
 import { EstadoCarga, EstadoError } from '../components/panel/EstadosCarga.jsx'
 import { useDatos } from '../hooks/useDatos.js'
 import { verificarCertificado } from '../services/certificadosService.js'
-import { fechaLarga, textoDuracion } from '../utils/certificados.js'
+import { fechaLarga, textoDuracion, textoHoras } from '../utils/certificados.js'
 import '../components/certificado/Certificado.css'
 
 
@@ -93,9 +93,15 @@ function VerificarCertificado() {
                   <dt>Curso</dt>
                   <dd>{datos.tituloCurso}</dd>
                 </div>
+                {textoHoras(datos.horasCapacitacion) && (
+                  <div>
+                    <dt>Horas de capacitación</dt>
+                    <dd>{textoHoras(datos.horasCapacitacion)}</dd>
+                  </div>
+                )}
                 {textoDuracion(datos.duracionMinutos) && (
                   <div>
-                    <dt>Duración aproximada</dt>
+                    <dt>{datos.horasCapacitacion ? 'Tiempo en línea aproximado' : 'Duración aproximada'}</dt>
                     <dd>{textoDuracion(datos.duracionMinutos)}</dd>
                   </div>
                 )}

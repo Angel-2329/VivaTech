@@ -19,6 +19,7 @@ import {
   ordenarCategorias,
   renombrarCategoria,
 } from '../../services/contenidoService.js'
+import { textoHoras } from '../../utils/certificados.js'
 import { textoFecha } from '../../utils/fechas.js'
 import { plural } from '../../utils/formato.js'
 import './Contenido.css'
@@ -125,6 +126,15 @@ function Contenido() {
       fecha
         ? `"${curso.titulo}" estará disponible hasta el ${textoFecha(fecha)}.`
         : `"${curso.titulo}" ya no tiene fecha de cierre.`,
+    )
+  }
+
+  function manejarCambiarHoras(curso, horas) {
+    return ejecutar(
+      () => actualizarCurso(curso.idCurso, { horasCapacitacion: horas }, usuario),
+      horas
+        ? `El certificado de "${curso.titulo}" dirá ${textoHoras(horas)} de capacitación.`
+        : `"${curso.titulo}" ya no tiene horas de capacitación.`,
     )
   }
 
@@ -251,6 +261,7 @@ function Contenido() {
           onPedirAccion={pedirAccionCurso}
           onMoverCurso={manejarMoverCurso}
           onCambiarFecha={manejarCambiarFecha}
+          onCambiarHoras={manejarCambiarHoras}
         />
       ))}
 
