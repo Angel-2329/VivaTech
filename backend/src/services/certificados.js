@@ -37,7 +37,7 @@ function comprobarEstudiante(usuario) {
 }
 
 function incompleto() {
-  return new ErrorReglaCurso(409, 'Primero termina todas las lecciones del curso', 'curso_incompleto');
+  return new ErrorReglaCurso(409, 'Primero termina todos los módulos del curso', 'curso_incompleto');
 }
 
 function exigirHistorial(condicion) {

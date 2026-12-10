@@ -142,7 +142,7 @@ async function resolverPadre(cliente, tipo, id) {
     `, [id]);
     if (historico.rows.length) return historico.rows[0];
   }
-  throw new ErrorReglaCurso(404, tipo === 'leccion' ? 'La lección no está disponible' : 'El paso no está disponible',
+  throw new ErrorReglaCurso(404, tipo === 'leccion' ? 'El módulo no está disponible' : 'La actividad no está disponible',
     tipo === 'leccion' ? 'leccion_no_encontrada' : 'paso_no_encontrado');
 }
 
@@ -181,7 +181,7 @@ async function ejecutar(usuario, tipo, id, operacion) {
           duracion_estimada_minutos AS "duracionEstimadaMinutos", orden
         FROM lecciones WHERE id_leccion = $1::bigint AND id_curso = $2::bigint FOR UPDATE
       `, [padre.idLeccion || id, curso.idCurso]);
-      if (!lecciones.rows.length) throw new ErrorReglaCurso(404, 'La lección no está disponible', 'leccion_no_encontrada');
+      if (!lecciones.rows.length) throw new ErrorReglaCurso(404, 'El módulo no está disponible', 'leccion_no_encontrada');
       contexto.leccion = lecciones.rows[0];
     }
     if (tipo === 'paso') {
@@ -189,7 +189,7 @@ async function ejecutar(usuario, tipo, id, operacion) {
         SELECT id_paso::text AS "idPaso", orden, instruccion, recursos, actividad
         FROM pasos WHERE id_paso = $1::bigint AND id_leccion = $2::bigint FOR UPDATE
       `, [id, contexto.leccion.idLeccion]);
-      if (!pasos.rows.length) throw new ErrorReglaCurso(404, 'El paso no está disponible', 'paso_no_encontrado');
+      if (!pasos.rows.length) throw new ErrorReglaCurso(404, 'La actividad no está disponible', 'paso_no_encontrado');
       contexto.paso = pasos.rows[0];
     }
     const respuesta = await operacion(contexto);

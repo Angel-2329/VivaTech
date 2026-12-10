@@ -150,7 +150,7 @@ function crearContexto(publicable) {
           error(`${ubicacion}.id`, 'id_opcion_invalido', 'Usa de 1 a 20 letras minúsculas sin acentos, números, guion o guion bajo');
         } else {
           if (ids.has(opcion.id)) {
-            error(`${ubicacion}.id`, 'id_opcion_duplicado', 'El ID debe ser único dentro del paso');
+            error(`${ubicacion}.id`, 'id_opcion_duplicado', 'El ID debe ser único dentro de la actividad');
           }
           ids.add(opcion.id);
         }
@@ -163,7 +163,7 @@ function crearContexto(publicable) {
     }
 
     if (typeof valor.correcta !== 'string' || !ids.has(valor.correcta)) {
-      error(`${ruta}.correcta`, 'respuesta_invalida', 'Debe ser el ID de una opción válida del paso');
+      error(`${ruta}.correcta`, 'respuesta_invalida', 'Debe ser el ID de una opción válida de la actividad');
     }
   }
 
@@ -177,9 +177,9 @@ function crearContexto(publicable) {
     } else {
       valor.recursos.forEach((elemento, indice) => recurso(elemento, `${ruta}.recursos[${indice}]`));
       const videos = valor.recursos.filter((elemento) => esObjeto(elemento) && elemento.tipo === 'video');
-      if (videos.length > 1) error(`${ruta}.recursos`, 'video_duplicado', 'Solo se permite un video por paso');
+      if (videos.length > 1) error(`${ruta}.recursos`, 'video_duplicado', 'Solo se permite un video por actividad');
       if (videos.length && valor.actividad?.tipo !== 'lectura') {
-        error(`${ruta}.recursos`, 'video_solo_lectura', 'El video solo se permite en pasos de lectura');
+        error(`${ruta}.recursos`, 'video_solo_lectura', 'El video solo se permite en actividades de lectura');
       }
     }
 
@@ -198,7 +198,7 @@ function crearContexto(publicable) {
         const ubicacion = `${ruta}.pasos[${indice}]`;
         paso(elemento, ubicacion);
         if (esObjeto(elemento) && Number.isInteger(elemento.orden) && elemento.orden !== indice + 1) {
-          error(`${ubicacion}.orden`, 'orden_no_consecutivo', 'Los pasos deben estar ordenados de 1 a n, sin saltos ni repeticiones');
+          error(`${ubicacion}.orden`, 'orden_no_consecutivo', 'Las actividades deben estar ordenadas de 1 a n, sin saltos ni repeticiones');
         }
       });
 
@@ -207,7 +207,7 @@ function crearContexto(publicable) {
         && esObjeto(elemento.actividad)
         && ['toque', 'opcion'].includes(elemento.actividad.tipo)
       ))) {
-        error(`${ruta}.pasos`, 'practica_requerida', 'Una lección publicable necesita al menos una práctica de toque u opcion');
+        error(`${ruta}.pasos`, 'practica_requerida', 'Un módulo publicable necesita al menos una práctica de toque u opción');
       }
     }
   }
@@ -226,7 +226,7 @@ function crearContexto(publicable) {
         leccion(elemento, ubicacion);
         if (esObjeto(elemento) && Number.isInteger(elemento.orden)) {
           if (ordenes.has(elemento.orden)) {
-            error(`${ubicacion}.orden`, 'orden_duplicado', 'El orden de lección debe ser único dentro del curso');
+            error(`${ubicacion}.orden`, 'orden_duplicado', 'El orden del módulo debe ser único dentro del curso');
           }
           ordenes.add(elemento.orden);
         }

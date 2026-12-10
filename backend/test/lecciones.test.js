@@ -207,7 +207,7 @@ test('GET lección: fallo SQL devuelve 503 sin exponer información interna', as
   assert.equal(respuesta.headers.get('cache-control'), 'no-store');
   const cuerpo = await respuesta.json();
   assert.deepEqual(cuerpo, {
-    ok: false, mensaje: 'No fue posible consultar la lección. Intenta más tarde',
+    ok: false, mensaje: 'No fue posible consultar el módulo. Intenta más tarde',
     codigo: 'leccion_no_disponible'
   });
   assert.equal(JSON.stringify(registro.mock.calls[0].arguments).includes(detalle), false);

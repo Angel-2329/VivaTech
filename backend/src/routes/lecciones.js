@@ -29,7 +29,7 @@ router.get('/:idLeccion', verificarTokenFirebase, cargarUsuario, requiereRol('es
     console.error('No fue posible consultar la lección');
     return res.status(503).json({
       ok: false,
-      mensaje: 'No fue posible consultar la lección. Intenta más tarde',
+      mensaje: 'No fue posible consultar el módulo. Intenta más tarde',
       codigo: 'leccion_no_disponible'
     });
   }
@@ -46,7 +46,7 @@ router.put('/:idLeccion/progreso', verificarTokenFirebase, cargarUsuario, requie
   if (Object.keys(req.body).some((campo) => campo !== 'idPaso')) {
     return res.status(400).json({
       ok: false,
-      mensaje: 'Envía únicamente el identificador del paso',
+      mensaje: 'Envía únicamente el identificador de la actividad',
       codigo: 'campos_invalidos'
     });
   }
