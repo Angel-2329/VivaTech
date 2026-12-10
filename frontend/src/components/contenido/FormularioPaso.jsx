@@ -6,6 +6,7 @@ import {
   LIMITES_PASO,
   MAX_ELEMENTOS_LISTA,
   MAX_OPCIONES,
+  MAX_PALABRAS,
   MIN_ELEMENTOS_LISTA,
   MIN_OPCIONES,
   TIPOS_ACTIVIDAD,
@@ -240,9 +241,12 @@ function FormularioPaso({ pasoInicial, numero, soloTextos, textoBoton, onGuardar
 
 function Recursos({ paso, soloTextos, campo, errores, idDe, cambiar }) {
   const tiposUsados = new Set(paso.recursos.map((recurso) => recurso.tipo))
-  const tiposParaAgregar = Object.entries(TIPOS_RECURSO).filter(([tipo]) =>
-    tipo === 'video' ? puedeLlevarVideo(paso) : !tiposUsados.has(tipo),
-  )
+  const palabras = paso.recursos.filter((recurso) => recurso.tipo === 'palabra').length
+  const tiposParaAgregar = Object.entries(TIPOS_RECURSO).filter(([tipo]) => {
+    if (tipo === 'video') return puedeLlevarVideo(paso)
+    if (tipo === 'palabra') return palabras < MAX_PALABRAS
+    return !tiposUsados.has(tipo)
+  })
 
   function quitar(posicion) {
     cambiar(
@@ -368,6 +372,21 @@ function Recursos({ paso, soloTextos, campo, errores, idDe, cambiar }) {
 
             {recurso.tipo === 'aviso' && (
               <CampoTexto {...campo(`${ruta}.texto`, 'Texto del aviso', LIMITES_PASO.aviso, { multilinea: true })} />
+            )}
+
+            {recurso.tipo === 'palabra' && (
+              <>
+                <CampoTexto {...campo(`${ruta}.termino`, 'Palabra nueva (por ejemplo: tienda de aplicaciones)', LIMITES_PASO.termino)} />
+                <CampoTexto
+                  {...campo(`${ruta}.significado`, 'Qué significa, en palabras sencillas', LIMITES_PASO.significado, {
+                    multilinea: true,
+                  })}
+                />
+                <p className="vt-field-help">
+                  Si la palabra aparece igual en el texto de la actividad, se subraya y el alumno puede tocarla para ver qué
+                  significa.
+                </p>
+              </>
             )}
           </div>
         )

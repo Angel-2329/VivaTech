@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import FormularioLeccion from './FormularioLeccion.jsx'
 import FormularioPaso from './FormularioPaso.jsx'
 import VistaPreviaPaso from './VistaPreviaPaso.jsx'
-import { MAX_PASOS, MIN_PASOS_PUBLICAR, TIPOS_ACTIVIDAD } from '../../utils/pasos.js'
+import { MAX_PASOS, MIN_PASOS_PUBLICAR, esSoloCarga, nombreTipoActividad } from '../../utils/pasos.js'
 import { plural } from '../../utils/formato.js'
 
 
@@ -129,14 +129,20 @@ function LeccionEditor({
             <li key={paso.idPaso} className="vt-stack vt-stack-sm editor__paso">
               <div className="vt-stack vt-stack-sm">
                 <p className="vt-label-lg">
-                  Actividad {numero + 1} · {TIPOS_ACTIVIDAD[paso.actividad.tipo]}
+                  Actividad {numero + 1} · {nombreTipoActividad(paso.actividad.tipo)}
                 </p>
                 <p className="editor__resumen-paso">{paso.instruccion}</p>
+                {esSoloCarga(paso) && (
+                  <p className="vt-body-sm vt-text-muted">
+                    Esta práctica viene con el contenido del curso. Aquí puedes verla, moverla o eliminarla, pero no
+                    cambiarla.
+                  </p>
+                )}
               </div>
 
               {!esAbierto('paso', paso.idPaso) && (
                 <div className="vt-cluster">
-                  {!soloLectura && (
+                  {!soloLectura && !esSoloCarga(paso) && (
                     <button
                       id={idBotonPaso(paso.idPaso)}
                       type="button"

@@ -1,4 +1,9 @@
 .telefono {
+  margin-inline: auto;
+  /* Colores de Banco Oaxaca (banco ficticio): grana cochinilla, para que no se confunda con Viva Tech */
+  --banco-primario: #6b1a50;
+  --banco-secundario: #a8336f;
+  --banco-claro: #f7e6f0;
   width: 100%;
   max-width: 23rem;
 }
@@ -22,7 +27,7 @@
   justify-content: space-between;
   padding: 0.35rem 1.1rem 0.4rem;
   border-radius: 1.75rem 1.75rem 0 0;
-  background-color: var(--vt-primary);
+  background-color: var(--banco-primario);
   color: #ffffff;
   font-family: var(--vt-font-heading);
   font-size: 0.8rem;
@@ -85,7 +90,7 @@
   gap: var(--vt-space-sm);
   padding: var(--vt-space-md);
   padding-block-end: 2.25rem;
-  background: linear-gradient(135deg, var(--vt-primary) 0%, var(--vt-action) 100%);
+  background: linear-gradient(135deg, var(--banco-primario) 0%, var(--banco-secundario) 100%);
   color: #ffffff;
 }
 
@@ -97,7 +102,7 @@
   height: 2.5rem;
   border-radius: 0.8rem;
   background-color: #ffffff;
-  color: var(--vt-primary);
+  color: var(--banco-primario);
   font-family: var(--vt-font-heading);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -222,8 +227,8 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 999px;
-  background-color: var(--vt-primary-fixed);
-  color: var(--vt-on-primary-fixed-variant);
+  background-color: var(--banco-claro);
+  color: var(--banco-primario);
   transition: background-color 0.2s, color 0.2s;
 }
 
@@ -299,6 +304,530 @@
   background-color: var(--vt-primary-fixed);
 }
 
+/* Durante la demostración los botones se ven normales aunque no respondan */
+.is-en-demostracion .app-banco__acceso[aria-disabled="true"],
+.is-en-demostracion .app-banco__fila[aria-disabled="true"],
+.is-en-demostracion .app-banco__pastilla[aria-disabled="true"] {
+  opacity: 1;
+}
+
+/* Botón que toca la mano en la demostración «Mira cómo se hace» */
+.app-banco__acceso.is-demostrada,
+.app-banco__fila.is-demostrada {
+  border-color: var(--vt-action);
+  box-shadow: inset 0 0 0 3px var(--vt-action);
+  background-color: var(--vt-primary-fixed);
+  transform: scale(0.97);
+}
+
+/* Barra de opciones de abajo (decoración, como en una app real) */
+.app-banco__barra {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--vt-space-xs);
+  padding: 0.35rem 0.25rem 0.1rem;
+  border-top: var(--vt-border-thin) solid var(--vt-outline-variant);
+  background-color: var(--vt-surface-lowest);
+}
+
+.app-banco__barra-opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--vt-on-surface-variant);
+  font-family: var(--vt-font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.app-banco__barra-opcion .vt-icon {
+  font-size: 1.35rem;
+}
+
+.app-banco__barra-opcion.is-activa {
+  color: var(--banco-primario);
+}
+
+/* Mano animada de la demostración: vive dentro del botón correcto y llega desde abajo */
+.is-en-demostracion {
+  overflow: visible;
+}
+
+.app-banco__acceso.is-demostrada,
+.app-banco__fila.is-demostrada,
+.app-banco__pastilla.is-demostrada {
+  position: relative;
+  z-index: 2;
+}
+
+.mano-demo {
+  position: absolute;
+  z-index: 3;
+  top: 55%;
+  left: 55%;
+  pointer-events: none;
+}
+
+.mano-demo--mover {
+  animation: mano-llega 1.3s ease-out both;
+}
+
+.mano-demo__icono {
+  display: block;
+  /* La punta del dedo del ícono queda sobre el centro del botón */
+  transform: translate(-42%, -8%);
+  color: var(--vt-on-surface);
+  font-size: 3rem;
+  text-shadow:
+    0 0 3px #ffffff,
+    0 0 6px #ffffff;
+  transition: transform 0.25s ease-out;
+}
+
+.mano-demo--tocar .mano-demo__icono {
+  transform: translate(-42%, -8%) scale(0.88);
+}
+
+.mano-demo__onda {
+  position: absolute;
+  top: -1.1rem;
+  left: -1.1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background-color: rgb(0 97 148 / 35%);
+  opacity: 0;
+}
+
+.mano-demo--tocar .mano-demo__onda {
+  animation: onda-toque 0.8s ease-out 2;
+}
+
+@keyframes mano-llega {
+  from { opacity: 0; transform: translate(2.5rem, 9rem); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+
+@keyframes onda-toque {
+  from { opacity: 1; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.8); }
+}
+
+/* Botones grandes de confirmar, como «Pagar» y «Cancelar» */
+.app-banco__confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vt-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-banco__pastilla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vt-space-xs);
+  width: 100%;
+  min-height: var(--vt-touch-target-mobile);
+  padding: var(--vt-space-sm) var(--vt-space-md);
+  border: 2px solid var(--banco-primario);
+  border-radius: 999px;
+  background-color: var(--vt-surface-lowest);
+  color: var(--banco-primario);
+  font: inherit;
+  font-family: var(--vt-font-heading);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.2s, border-color 0.2s;
+}
+
+.app-banco__pastilla.is-principal {
+  border-color: var(--banco-secundario);
+  background-color: var(--banco-secundario);
+  color: #ffffff;
+}
+
+.app-banco__pastilla:active {
+  transform: scale(0.97);
+}
+
+.app-banco__pastilla:focus-visible {
+  outline: 3px solid var(--vt-action);
+  outline-offset: 2px;
+}
+
+.app-banco__pastilla .app-banco__texto {
+  flex: 0 1 auto;
+  text-align: center;
+}
+
+.app-banco__pastilla.is-correcta {
+  border-color: var(--vt-secondary);
+  background-color: var(--vt-secondary);
+  color: var(--vt-on-secondary);
+}
+
+.app-banco__pastilla.is-incorrecta {
+  border-color: var(--vt-error);
+  box-shadow: inset 0 0 0 2px var(--vt-error);
+  animation-duration: 0.35s;
+  animation-timing-function: ease-in-out;
+}
+
+.app-banco__pastilla.is-sugerida,
+.app-banco__pastilla.is-demostrada {
+  box-shadow: 0 0 0 4px var(--vt-action);
+}
+
+.app-banco__pastilla[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Resumen antes de confirmar (servicio, cantidad…) */
+.app-banco__resumen {
+  display: grid;
+  gap: var(--vt-space-xs);
+  margin: 0;
+}
+
+.app-banco__resumen div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem var(--vt-space-sm);
+}
+
+.app-banco__resumen dt {
+  color: var(--vt-on-surface-variant);
+}
+
+.app-banco__resumen dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* Pantalla de «listo» al terminar varias pantallas */
+.app-banco__final {
+  align-items: center;
+  text-align: center;
+}
+
+.app-banco__final > .vt-icon {
+  font-size: 3.5rem;
+  color: var(--vt-secondary);
+}
+
+.app-banco__final p {
+  margin: 0;
+}
+
+/* ---- Campo y teclado de números (práctica de escribir) ---- */
+.campo-app {
+  display: grid;
+  gap: var(--vt-space-xs);
+}
+
+.campo-app__etiqueta {
+  font-family: var(--vt-font-heading);
+  font-weight: 700;
+}
+
+.campo-app__caja {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.4rem;
+  padding: var(--vt-space-xs) var(--vt-space-sm);
+  border: 2px solid var(--banco-primario);
+  border-radius: 0.8rem;
+  background-color: #ffffff;
+}
+
+.campo-app__caja:focus-within {
+  outline: 3px solid var(--vt-action);
+  outline-offset: 2px;
+}
+
+.campo-app__caja.is-error {
+  border-color: var(--vt-error);
+  background-color: var(--vt-error-container, #fff1f0);
+}
+
+.campo-app__caja.is-correcta {
+  border-color: var(--vt-secondary);
+  background-color: var(--vt-secondary-container);
+}
+
+/* El campo real queda encima, invisible, para escribir con teclado o lector de pantalla */
+.campo-app__entrada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0;
+  cursor: text;
+}
+
+.campo-app__vista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+  font-family: var(--vt-font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+.campo-app__vacio {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--vt-on-surface-variant);
+}
+
+.campo-app__malo {
+  color: var(--vt-error);
+  text-decoration: underline wavy;
+  text-underline-offset: 0.2em;
+}
+
+.campo-app__ayuda {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--vt-on-surface-variant);
+}
+
+.campo-app__ayuda.is-error {
+  color: var(--vt-error);
+  font-weight: 700;
+}
+
+.teclado-app {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 0.8rem;
+  background-color: #e7e9ef;
+}
+
+.teclado-app button {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background-color: #ffffff;
+  box-shadow: 0 1px 0 #b9bfcc;
+  color: var(--vt-on-surface);
+  font-family: var(--vt-font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.teclado-app button:active {
+  transform: scale(0.95);
+}
+
+.teclado-app button:focus-visible {
+  outline: 3px solid var(--vt-action);
+  outline-offset: 1px;
+}
+
+.teclado-app .teclado-app__listo.is-ancho {
+  grid-column: 1 / -1;
+}
+
+.teclado-app button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.teclado-app .teclado-app__borrar {
+  background-color: #d3d7e0;
+}
+
+.teclado-app .teclado-app__listo {
+  background-color: var(--banco-secundario);
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+/* ---- App de mensajes (práctica de ¿real o engaño?) ---- */
+.app-mensajes {
+  min-height: 22rem;
+  background-color: #ffffff;
+}
+
+.app-mensajes__encabezado {
+  display: flex;
+  align-items: center;
+  gap: var(--vt-space-sm);
+  margin: 0;
+  padding: var(--vt-space-sm) var(--vt-space-md);
+  border-bottom: 1px solid var(--vt-outline-variant);
+  font-family: var(--vt-font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.app-mensajes__encabezado > .vt-icon {
+  color: var(--vt-on-surface-variant);
+}
+
+.app-mensajes__regresar {
+  display: inline-grid;
+  place-items: center;
+  width: var(--vt-touch-target-mobile);
+  height: var(--vt-touch-target-mobile);
+  margin-inline-start: calc(-1 * var(--vt-space-xs));
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vt-on-surface);
+  cursor: pointer;
+}
+
+.app-mensajes__regresar:focus-visible {
+  outline: 3px solid var(--vt-action);
+}
+
+.app-mensajes__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-mensajes__lista li + li {
+  border-top: 1px solid var(--vt-outline-variant);
+}
+
+.app-mensajes__fila {
+  display: flex;
+  gap: var(--vt-space-sm);
+  width: 100%;
+  padding: var(--vt-space-sm) var(--vt-space-md);
+  border: 0;
+  background: #ffffff;
+  color: var(--vt-on-surface);
+  font: inherit;
+  text-align: start;
+}
+
+.app-mensajes__fila.is-nuevo {
+  background-color: var(--vt-primary-fixed);
+  box-shadow: inset 4px 0 0 var(--vt-action);
+  cursor: pointer;
+}
+
+.app-mensajes__fila.is-nuevo:focus-visible {
+  outline: 3px solid var(--vt-action);
+  outline-offset: -3px;
+}
+
+.app-mensajes__fila[aria-disabled="true"] {
+  cursor: default;
+}
+
+.app-mensajes__avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background-color: #dfe3ec;
+  color: #4a5164;
+  font-family: var(--vt-font-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.app-mensajes__avatar.is-banco {
+  background-color: var(--banco-primario);
+  color: #ffffff;
+}
+
+.app-mensajes__resumen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-mensajes__de {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--vt-space-xs);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.app-mensajes__de small {
+  flex-shrink: 0;
+  font-weight: 400;
+  color: var(--vt-on-surface-variant);
+}
+
+.app-mensajes__nuevo {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--vt-action);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.app-mensajes__vista {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--vt-on-surface-variant);
+  font-size: 0.92rem;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.app-mensajes__conversacion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vt-space-sm);
+  min-height: 18rem;
+  padding: var(--vt-space-md) var(--vt-space-sm);
+  background-color: #f3f4f8;
+}
+
+.app-mensajes__hora {
+  align-self: center;
+  font-size: 0.8rem;
+  color: var(--vt-on-surface-variant);
+}
+
+.app-mensajes__burbuja {
+  max-width: 90%;
+  margin: 0;
+  padding: var(--vt-space-sm) var(--vt-space-md);
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+  overflow-wrap: anywhere;
+}
+
+.app-mensajes__enlace {
+  color: #1a5fd0;
+  text-decoration: underline;
+}
+
 /* Avisos dentro del celular (lo que se lee en voz alta está fuera) */
 .app-banco__aviso {
   position: absolute;
@@ -363,6 +892,10 @@
     margin: var(--vt-space-xs) auto 0;
     transform: none;
     width: fit-content;
+  }
+
+  .mano-demo--mover {
+    opacity: 1;
   }
 
   .telefono *,

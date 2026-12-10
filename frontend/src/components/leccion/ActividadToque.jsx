@@ -1,15 +1,23 @@
+import { useState } from 'react'
+import { useDemostracion } from '../../hooks/useDemostracion.js'
 import { useRespuesta } from '../../hooks/useRespuesta.js'
+import { textoDemostracion } from '../../utils/demostracion.js'
 import BotonesApp from '../simulador/BotonesApp.jsx'
 import EncabezadoAppBanco from '../simulador/EncabezadoAppBanco.jsx'
 import TelefonoSimulado from '../simulador/TelefonoSimulado.jsx'
+import ControlesDemostracion from './ControlesDemostracion.jsx'
 import { BotonContinuar, MensajesRespuesta } from './RespuestaActividad.jsx'
 import './Actividades.css'
-
 
 function ActividadToque({ actividad, guardando, onCompletar }) {
   const respuesta = useRespuesta(actividad.correcta)
   const { acerto, ultimaIncorrecta, intentosFallidos, mostrarAyuda, elegir } = respuesta
+  // Práctica guiada: la demostración empieza sola al abrir la actividad
+  const guiada = actividad.guiada === true
+  const demostracion = useDemostracion(undefined, { iniciarSola: guiada })
+  const [yaLaVio, setYaLaVio] = useState(guiada)
   const titulo = actividad.pantalla?.titulo ?? 'Banco Oaxaca'
+  const textoBoton = actividad.opciones.find((opcion) => opcion.id === actividad.correcta)?.texto ?? ''
 
   let aviso = null
   if (acerto) {
@@ -19,7 +27,7 @@ function ActividadToque({ actividad, guardando, onCompletar }) {
         ¡Correcto!
       </p>
     )
-  } else if (ultimaIncorrecta) {
+  } else if (ultimaIncorrecta && !demostracion.activa) {
     aviso = (
       <p key={intentosFallidos} className="app-banco__aviso is-incorrecto" aria-hidden="true">
         <span className="vt-icon">info</span>
@@ -29,8 +37,20 @@ function ActividadToque({ actividad, guardando, onCompletar }) {
   }
 
   return (
-    <div className="vt-stack">
-      <TelefonoSimulado etiqueta={`Pantalla de práctica: ${titulo}`} aviso={aviso}>
+    <div className="vt-stack actividad-simulador">
+      {!acerto && (
+        <ControlesDemostracion
+          demostracion={demostracion}
+          yaLaVio={yaLaVio}
+          texto={textoDemostracion(demostracion.fase ?? (yaLaVio ? 'listo' : null), titulo, textoBoton)}
+          onVer={() => {
+            setYaLaVio(true)
+            demostracion.iniciar()
+          }}
+        />
+      )}
+
+      <TelefonoSimulado etiqueta={`Pantalla de práctica: ${titulo}`} aviso={aviso} barraInferior>
         <EncabezadoAppBanco titulo={titulo} />
         <div className="app-banco__contenido">
           {actividad.pantalla?.subtitulo && <p className="app-banco__subtitulo">{actividad.pantalla.subtitulo}</p>}
@@ -42,6 +62,7 @@ function ActividadToque({ actividad, guardando, onCompletar }) {
             intentosFallidos={intentosFallidos}
             mostrarAyuda={mostrarAyuda}
             onElegir={elegir}
+            faseDemostracion={demostracion.fase}
           />
         </div>
       </TelefonoSimulado>
