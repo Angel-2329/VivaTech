@@ -1,7 +1,7 @@
 const { isDeepStrictEqual } = require('node:util');
 const pool = require('../config/database');
 const { ErrorReglaCurso, validarEdicionCurso, validarCambioEstructural } = require('./reglas-cursos');
-const { validarLeccion, validarPaso } = require('./validar-contenido');
+const { TIPOS_SOLO_CARGA, validarLeccion, validarPaso } = require('./validar-contenido');
 const { normalizarRecursosVideo } = require('./normalizar-video');
 const { tienePermisoEditor } = require('./permisos-curso');
 
@@ -58,10 +58,18 @@ function prepararPaso(datos) {
   const nuevo = structuredClone(datos);
   nuevo.instruccion = texto(nuevo.instruccion);
   const actividad = nuevo.actividad;
+  // Opción A acordada: estas prácticas llegan con el contenido del curso y en el editor solo se ven
+  if (esObjeto(actividad) && TIPOS_SOLO_CARGA.includes(actividad.tipo)) {
+    throw contenidoInvalido([{
+      ruta: 'paso.actividad.tipo',
+      codigo: 'tipo_solo_carga',
+      mensaje: 'Esta práctica se agrega con el contenido del curso y no se puede crear ni cambiar desde el editor'
+    }]);
+  }
   if (esObjeto(actividad)) {
     const permitidos = actividad.tipo === 'lectura' ? ['tipo']
       : actividad.tipo === 'opcion' ? ['tipo', 'pregunta', 'opciones', 'correcta', 'pista', 'mensajeAcierto']
-        : ['tipo', 'pantalla', 'opciones', 'correcta', 'pista', 'mensajeAcierto'];
+        : ['tipo', 'pantalla', 'opciones', 'correcta', 'pista', 'mensajeAcierto', 'guiada'];
     comprobarCamposInternos(actividad, permitidos, 'paso.actividad');
     for (const campo of ['pregunta', 'pista', 'mensajeAcierto']) {
       if (Object.hasOwn(actividad, campo)) actividad[campo] = texto(actividad[campo]);
@@ -79,9 +87,14 @@ function prepararPaso(datos) {
   nuevo.recursos = normalizarRecursosVideo(nuevo.recursos, actividad?.tipo);
   if (Array.isArray(nuevo.recursos)) nuevo.recursos.forEach((recurso, indice) => {
     if (!esObjeto(recurso) || recurso.tipo === 'video') return;
-    const permitidos = { icono: ['tipo', 'nombre', 'alt'], lista: ['tipo', 'elementos'], aviso: ['tipo', 'texto'] }[recurso.tipo];
+    const permitidos = {
+      icono: ['tipo', 'nombre', 'alt'],
+      lista: ['tipo', 'elementos'],
+      aviso: ['tipo', 'texto'],
+      palabra: ['tipo', 'termino', 'significado']
+    }[recurso.tipo];
     if (permitidos) comprobarCamposInternos(recurso, permitidos, `paso.recursos[${indice}]`);
-    for (const campo of ['nombre', 'alt', 'texto']) if (Object.hasOwn(recurso, campo)) recurso[campo] = texto(recurso[campo]);
+    for (const campo of ['nombre', 'alt', 'texto', 'termino', 'significado']) if (Object.hasOwn(recurso, campo)) recurso[campo] = texto(recurso[campo]);
     if (Array.isArray(recurso.elementos)) recurso.elementos = recurso.elementos.map(texto);
   });
   exigirValidacion(validarPaso(nuevo));
@@ -99,6 +112,7 @@ function estructuraPaso(paso) {
     if (recurso.tipo === 'icono') anular(recurso, ['alt']);
     if (recurso.tipo === 'aviso') anular(recurso, ['texto']);
     if (recurso.tipo === 'video') anular(recurso, ['titulo']);
+    if (recurso.tipo === 'palabra') anular(recurso, ['termino', 'significado']);
     if (recurso.tipo === 'lista' && Array.isArray(recurso.elementos)) recurso.elementos = recurso.elementos.map(() => null);
   }
   anular(copia.actividad, ['pregunta', 'pista', 'mensajeAcierto']);
