@@ -170,10 +170,10 @@ function validarAccesoLeccion(usuario, curso, { tieneAvance, ahora = new Date() 
   comprobarIndicador(tieneAvance, 'tieneAvance');
   const estado = obtenerEstadoCurso(curso, { ahora });
   if (estado === 'retirado') {
-    throw new ErrorReglaCurso(404, 'Este curso fue retirado y sus lecciones ya no están disponibles', 'curso_retirado');
+    throw new ErrorReglaCurso(404, 'Este curso fue retirado y sus módulos ya no están disponibles', 'curso_retirado');
   }
   if (estado === null) {
-    throw new ErrorReglaCurso(404, 'La lección no está disponible', 'leccion_no_encontrada');
+    throw new ErrorReglaCurso(404, 'El módulo no está disponible', 'leccion_no_encontrada');
   }
   if (estado === 'cerrado' && !tieneAvance) {
     throw new ErrorReglaCurso(409, 'Este curso cerró y ya no puedes empezarlo', 'curso_cerrado');
