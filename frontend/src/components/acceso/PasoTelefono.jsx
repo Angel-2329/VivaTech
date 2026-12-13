@@ -4,7 +4,7 @@ import {
   crearVerificadorRecaptcha,
   enviarCodigoFirebase,
 } from '../../services/firebaseAuthService.js'
-import { ACCESO_WHATSAPP_ACTIVO, pedirCodigoWhatsApp } from '../../services/accesoWhatsAppService.js'
+import { ACCESO_WHATSAPP_ACTIVO, NUMERO_WHATSAPP_VISIBLE, pedirCodigoWhatsApp } from '../../services/accesoWhatsAppService.js'
 
 const DIGITOS_TELEFONO = 10
 
@@ -307,7 +307,7 @@ function PasoTelefono({
             {porWhatsApp ? 'chat' : 'sms'}
           </span>
           {porWhatsApp
-            ? 'Te llegará un WhatsApp con 6 números. Puede tardar hasta un minuto.'
+            ? `Te llegará un WhatsApp de Viva Tech${NUMERO_WHATSAPP_VISIBLE ? ` desde el ${NUMERO_WHATSAPP_VISIBLE}` : ''} con 6 números. Puede tardar hasta un minuto.`
             : 'Te llegará un mensaje de texto con 6 números. Puede tardar hasta un minuto.'}
         </p>
       </div>
