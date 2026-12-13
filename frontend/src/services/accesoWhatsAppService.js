@@ -4,6 +4,11 @@ import { entrarConPaseDelBackend } from './firebaseAuthService.js'
 // Se activa con VITE_ACCESO_WHATSAPP=true en el .env del frontend
 export const ACCESO_WHATSAPP_ACTIVO = import.meta.env.VITE_ACCESO_WHATSAPP === 'true'
 
+// Número desde el que llega el WhatsApp, para que la persona lo reconozca.
+// Se pone en VITE_WHATSAPP_NUMERO_VISIBLE (ejemplo: +52 951 606 3958). Si falta, no se muestra.
+const numeroVisible = (import.meta.env.VITE_WHATSAPP_NUMERO_VISIBLE ?? '').trim()
+export const NUMERO_WHATSAPP_VISIBLE = /^\+?[\d\s-]{8,20}$/.test(numeroVisible) ? numeroVisible : ''
+
 function revisarTelefono(telefono) {
   if (typeof telefono !== 'string' || !/^\d{10}$/.test(telefono)) {
     throw new Error('Escribe los 10 números de tu celular')

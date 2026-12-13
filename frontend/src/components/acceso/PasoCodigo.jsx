@@ -4,7 +4,7 @@ import {
   enviarCodigoFirebase,
   confirmarCodigoFirebase,
 } from '../../services/firebaseAuthService.js'
-import { entrarConCodigoWhatsApp, pedirCodigoWhatsApp } from '../../services/accesoWhatsAppService.js'
+import { NUMERO_WHATSAPP_VISIBLE, entrarConCodigoWhatsApp, pedirCodigoWhatsApp } from '../../services/accesoWhatsAppService.js'
 
 const LARGO_CODIGO = 6
 const SEGUNDOS_PARA_REENVIAR = 60
@@ -234,6 +234,13 @@ function PasoCodigo({
             {porWhatsApp ? 'Te mandamos un WhatsApp al ' : 'Te mandamos un mensaje de texto al '}
             <strong>+52 {formatearTelefono(telefono)}</strong> con un código de 6 números.
           </p>
+          {porWhatsApp && (
+            <p>
+              El mensaje llega de <strong>Viva Tech</strong>
+              {NUMERO_WHATSAPP_VISIBLE && <> desde el número <strong>{NUMERO_WHATSAPP_VISIBLE}</strong></>}
+              . Nunca te pediremos que compartas este código con nadie.
+            </p>
+          )}
           <button
             type="button"
             className="vt-btn vt-btn-ghost vt-btn-sm acceso__cambiar"
