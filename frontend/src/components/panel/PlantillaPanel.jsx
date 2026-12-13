@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Encabezado from '../Encabezado.jsx'
 import PiePagina from '../PiePagina.jsx'
+import AvisoVistaEstudiante from './AvisoVistaEstudiante.jsx'
 import BotonRegresar from './BotonRegresar.jsx'
 import './Panel.css'
 
@@ -23,6 +24,7 @@ function PlantillaPanel({ titulo, descripcion, regresarA, textoRegresar, childre
 
       <main id="contenido" className="vt-main">
         <div className="vt-container vt-stack vt-stack-lg">
+          <AvisoVistaEstudiante />
           {regresarA && <BotonRegresar a={regresarA} texto={textoRegresar} />}
 
           <div className="vt-stack vt-stack-sm">

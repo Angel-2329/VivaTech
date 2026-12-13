@@ -19,6 +19,10 @@
   max-width: 14rem;
 }
 
+.contenido__horas {
+  max-width: 6rem;
+}
+
 /* Editor de lecciones y pasos (3.23.10) */
 
 .editor__lecciones,

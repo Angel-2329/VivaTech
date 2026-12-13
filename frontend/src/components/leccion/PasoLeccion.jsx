@@ -1,19 +1,28 @@
+import ActividadEscribir from './ActividadEscribir.jsx'
 import ActividadLectura from './ActividadLectura.jsx'
+import ActividadMensajes from './ActividadMensajes.jsx'
 import ActividadOpcion from './ActividadOpcion.jsx'
+import ActividadPantallas from './ActividadPantallas.jsx'
 import ActividadToque from './ActividadToque.jsx'
+import BotonEscuchar from './BotonEscuchar.jsx'
 import RecursosPaso from './RecursosPaso.jsx'
+import TextoConPalabras from './TextoConPalabras.jsx'
+import { textoParaEscuchar } from '../../utils/escuchar.js'
 
 function PasoLeccion({ paso, guardando, onCompletar, idTitulo = 'titulo-paso' }) {
   const iconos = paso.recursos?.filter((recurso) => recurso.tipo === 'icono') ?? []
   const otrosRecursos = paso.recursos?.filter((recurso) => recurso.tipo !== 'icono') ?? []
+  const palabras = paso.recursos?.filter((recurso) => recurso.tipo === 'palabra') ?? []
 
   return (
     <section className="vt-card vt-stack leccion__paso" aria-labelledby={idTitulo}>
 
       <div className="leccion__instruccion">
         <RecursosPaso recursos={iconos} />
-        <p className="vt-body-lg">{paso.instruccion}</p>
+        <TextoConPalabras className="vt-body-lg" texto={paso.instruccion} palabras={palabras} />
       </div>
+
+      <BotonEscuchar texto={textoParaEscuchar(paso)} />
 
       <RecursosPaso recursos={otrosRecursos} />
 
@@ -35,6 +44,18 @@ function Actividad({ actividad, guardando, onCompletar }) {
 
   if (actividad?.tipo === 'opcion') {
     return <ActividadOpcion actividad={actividad} guardando={guardando} onCompletar={onCompletar} />
+  }
+
+  if (actividad?.tipo === 'pantallas') {
+    return <ActividadPantallas actividad={actividad} guardando={guardando} onCompletar={onCompletar} />
+  }
+
+  if (actividad?.tipo === 'escribir') {
+    return <ActividadEscribir actividad={actividad} guardando={guardando} onCompletar={onCompletar} />
+  }
+
+  if (actividad?.tipo === 'mensajes') {
+    return <ActividadMensajes actividad={actividad} guardando={guardando} onCompletar={onCompletar} />
   }
 
   return (

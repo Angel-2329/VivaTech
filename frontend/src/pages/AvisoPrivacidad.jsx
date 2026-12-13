@@ -70,7 +70,7 @@ function AvisoPrivacidad() {
                   Mi perfil. Se guarda en el servidor de Viva Tech.
                 </li>
                 <li>
-                  <strong>Tu avance.</strong> Las lecciones que empiezas y terminas.
+                  <strong>Tu avance.</strong> Los módulos que empiezas y terminas.
                 </li>
                 <li>
                   <strong>Tus certificados.</strong> Los cursos que concluyes.
@@ -113,7 +113,7 @@ function AvisoPrivacidad() {
               </h2>
               <p>
                 Cualquier persona que tenga el enlace o escanee el código QR de tu certificado.
-                Esa página muestra tu nombre completo, el curso, sus lecciones, las fechas y el
+                Esa página muestra tu nombre completo, el curso, sus módulos, las fechas y el
                 folio. Nunca muestra tu número de celular.
               </p>
             </section>

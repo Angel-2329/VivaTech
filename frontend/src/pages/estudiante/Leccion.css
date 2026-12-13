@@ -69,3 +69,95 @@
     scroll-padding-bottom: 7rem;
   }
 }
+
+/* Palabra nueva: caja con la palabra y su significado */
+.palabra-nueva {
+  display: flex;
+  gap: var(--vt-space-sm);
+  padding: var(--vt-space-md);
+  border: 2px solid var(--vt-action);
+  border-radius: 1rem;
+  background-color: var(--vt-primary-fixed);
+}
+
+.palabra-nueva__icono {
+  flex-shrink: 0;
+  font-size: 1.8rem;
+  color: var(--vt-primary);
+}
+
+.palabra-nueva p {
+  margin: 0;
+}
+
+.palabra-nueva__etiqueta {
+  font-family: var(--vt-font-heading);
+  font-size: var(--vt-label-md);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vt-primary);
+}
+
+.palabra-nueva__termino {
+  font-family: var(--vt-font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.palabra-nueva__significado {
+  font-size: var(--vt-body-lg);
+  line-height: var(--vt-lh-body-lg);
+}
+
+/* Palabra subrayada dentro del texto: al tocarla se ve su significado */
+.texto-palabras {
+  flex: 1;
+  min-width: 0;
+}
+
+.texto-palabras > p {
+  margin: 0;
+}
+
+.palabra-subrayada {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vt-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.palabra-subrayada:focus-visible {
+  outline: 3px solid var(--vt-action);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+.palabra-globo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vt-space-xs) var(--vt-space-sm);
+  margin-top: var(--vt-space-sm);
+  padding: var(--vt-space-sm) var(--vt-space-md);
+  border-radius: 0.8rem;
+  background-color: var(--vt-on-surface);
+  color: #ffffff;
+}
+
+.palabra-globo p {
+  margin: 0;
+  font-size: var(--vt-body-lg);
+  line-height: var(--vt-lh-body-lg);
+}
+
+.palabra-globo .palabra-globo__cerrar {
+  color: #ffffff;
+}

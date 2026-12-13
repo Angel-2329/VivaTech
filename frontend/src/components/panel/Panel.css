@@ -5,3 +5,14 @@
 .buscador .buscador__boton {
   flex: 0 0 auto;
 }
+
+/* Aviso de vista de estudiante para maestros */
+.vista-estudiante__contenido {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--vt-space-sm);
+}
+
+.vista-estudiante__contenido p {
+  margin: 0;
+}

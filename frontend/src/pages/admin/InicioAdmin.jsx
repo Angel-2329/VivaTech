@@ -60,8 +60,8 @@ function InicioAdmin() {
             <Indicador etiqueta="Maestros activos" valor={resumen.maestrosActivos} />
             <Indicador etiqueta="Maestros desactivados" valor={resumen.maestrosInactivos} />
             <Indicador etiqueta="Grupos" valor={resumen.totalGrupos} />
-            <Indicador etiqueta="Lecciones publicadas" valor={resumen.totalLeccionesPublicadas} />
-            <Indicador etiqueta="Lecciones completadas" valor={resumen.leccionesCompletadas} />
+            <Indicador etiqueta="Módulos publicados" valor={resumen.totalLeccionesPublicadas} />
+            <Indicador etiqueta="Módulos completados" valor={resumen.leccionesCompletadas} />
           </dl>
         )}
       </section>

@@ -2,9 +2,10 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import FotoPerfil from './FotoPerfil.jsx'
 import { NOMBRE_DEL_ROL } from '../utils/formato.js'
+import { RUTA_VISTA_ESTUDIANTE, RUTA_VISTA_MAESTRO } from '../utils/vistaEstudiante.js'
 
 
-function MenuCuenta({ nombre, rol, usuario, saliendo, errorSalida, onSalir }) {
+function MenuCuenta({ nombre, rol, usuario, puedeCambiarVista, vistaEstudiante, saliendo, errorSalida, onSalir }) {
   const [abierto, setAbierto] = useState(false)
   const idPanel = useId()
   const contenedor = useRef(null)
@@ -64,8 +65,26 @@ function MenuCuenta({ nombre, rol, usuario, saliendo, errorSalida, onSalir }) {
       <div id={idPanel} className="vt-cuenta__panel" hidden={!abierto}>
         <p className="vt-cuenta__quien">
           <strong>{nombreVisible}</strong>
-          {NOMBRE_DEL_ROL[rol] && <span className="vt-text-muted">{NOMBRE_DEL_ROL[rol]}</span>}
+          {NOMBRE_DEL_ROL[rol] && (
+            <span className="vt-text-muted">
+              {NOMBRE_DEL_ROL[rol]}
+              {vistaEstudiante && ' · vista de estudiante'}
+            </span>
+          )}
         </p>
+
+        {puedeCambiarVista && (
+          <Link
+            className="vt-btn vt-btn-ghost vt-btn-sm vt-cuenta__salir"
+            to={vistaEstudiante ? RUTA_VISTA_MAESTRO : RUTA_VISTA_ESTUDIANTE}
+            onClick={() => setAbierto(false)}
+          >
+            <span className="vt-icon" aria-hidden="true">
+              {vistaEstudiante ? 'co_present' : 'school'}
+            </span>
+            {vistaEstudiante ? 'Volver a vista de maestro' : 'Ver como estudiante'}
+          </Link>
+        )}
 
         <Link
           className="vt-btn vt-btn-ghost vt-btn-sm vt-cuenta__salir"

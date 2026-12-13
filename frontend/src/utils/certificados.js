@@ -93,3 +93,9 @@ export function textoDuracion(minutos) {
   const resto = minutos % 60
   return resto === 0 ? `${horas} h` : `${horas} h ${resto} min`
 }
+
+// Horas de capacitación que fija el administrador (1 a 40). Incluyen la práctica acompañada.
+export function textoHoras(horas) {
+  if (!Number.isInteger(horas) || horas < 1 || horas > 40) return null
+  return horas === 1 ? '1 hora' : `${horas} horas`
+}

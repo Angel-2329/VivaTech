@@ -2,11 +2,11 @@ function EncabezadoAppBanco({ titulo }) {
   return (
     <div className="app-banco__encabezado">
       <span className="app-banco__logo" aria-hidden="true">
-        BE
+        BO
       </span>
       <div className="app-banco__titulos">
         <span className="app-banco__marca" aria-hidden="true">
-          Banco Ejemplo
+          Banco Oaxaca
         </span>
         <span className="app-banco__titulo">{titulo}</span>
       </div>

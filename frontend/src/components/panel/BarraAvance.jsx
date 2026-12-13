@@ -1,10 +1,10 @@
-function BarraAvance({ nombre, completadas, total, unidad = 'lecciones', pequena = false }) {
+function BarraAvance({ nombre, completadas, total, unidad = 'módulos', pequena = false }) {
   if (!total) {
-    return <p className="vt-body-sm vt-text-muted">Todavía no hay lecciones publicadas</p>
+    return <p className="vt-body-sm vt-text-muted">Todavía no hay módulos publicados</p>
   }
 
   const porcentaje = Math.round((completadas / total) * 100)
-  const unidadTexto = total === 1 && unidad === 'lecciones' ? 'lección' : unidad
+  const unidadTexto = total === 1 && unidad === 'módulos' ? 'módulo' : unidad
   const texto = `${completadas} de ${total} ${unidadTexto}`
 
   return (

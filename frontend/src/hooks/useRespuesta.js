@@ -1,5 +1,8 @@
 import { useState } from 'react'
 
+// Después de estos errores se marca la respuesta correcta para que nadie se quede atorado
+export const INTENTOS_PARA_AYUDA = 2
+
 export function useRespuesta(correcta) {
   const [acerto, setAcerto] = useState(false)
   const [ultimaIncorrecta, setUltimaIncorrecta] = useState(null)
@@ -17,11 +20,18 @@ export function useRespuesta(correcta) {
     }
   }
 
-  return { acerto, ultimaIncorrecta, intentosFallidos, elegir }
+  const mostrarAyuda = !acerto && intentosFallidos >= INTENTOS_PARA_AYUDA
+
+  return { acerto, ultimaIncorrecta, intentosFallidos, mostrarAyuda, elegir }
 }
 
-export function clasesOpcion(base, { esCorrectaElegida, esIncorrectaElegida }) {
-  return [base, esCorrectaElegida && 'vt-sim-highlight is-correcta', esIncorrectaElegida && 'is-incorrecta']
+export function clasesOpcion(base, { esCorrectaElegida, esIncorrectaElegida, esSugerida }) {
+  return [
+    base,
+    esCorrectaElegida && 'vt-sim-highlight is-correcta',
+    esIncorrectaElegida && 'is-incorrecta',
+    esSugerida && 'is-sugerida',
+  ]
     .filter(Boolean)
     .join(' ')
 }

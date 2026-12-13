@@ -16,6 +16,7 @@ function CategoriaEditor({
   onPedirAccion,
   onMoverCurso,
   onCambiarFecha,
+  onCambiarHoras,
 }) {
   const [editandoNombre, setEditandoNombre] = useState(false)
   const esAdmin = usuario.rol === 'administrador'
@@ -107,6 +108,7 @@ function CategoriaEditor({
               onPedirAccion={onPedirAccion}
               onMover={onMoverCurso}
               onCambiarFecha={onCambiarFecha}
+              onCambiarHoras={onCambiarHoras}
             />
           ))}
         </ul>

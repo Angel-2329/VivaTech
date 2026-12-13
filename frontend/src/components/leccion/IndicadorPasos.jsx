@@ -3,7 +3,7 @@ function IndicadorPasos({ total, posicion, completados, mensaje, tituloRef }) {
     <div className="vt-stack vt-stack-sm">
       <div className="vt-cluster vt-cluster-between">
         <h2 id="titulo-paso" ref={tituloRef} tabIndex={-1} className="vt-label-lg leccion__titulo-paso">
-          Paso {posicion + 1} de {total}
+          Actividad {posicion + 1} de {total}
         </h2>
         <p className="vt-autosave" role="status">
           <span className="vt-icon" aria-hidden="true">
@@ -13,7 +13,7 @@ function IndicadorPasos({ total, posicion, completados, mensaje, tituloRef }) {
         </p>
       </div>
 
-      <ol className="vt-step-track leccion__pasos" style={{ '--vt-steps': total }} aria-label="Pasos de la lección">
+      <ol className="vt-step-track leccion__pasos" style={{ '--vt-steps': total }} aria-label="Actividades del módulo">
         {Array.from({ length: total }, (_, numero) => (
           <li
             key={numero}
@@ -21,7 +21,7 @@ function IndicadorPasos({ total, posicion, completados, mensaje, tituloRef }) {
             aria-current={numero === posicion ? 'step' : undefined}
           >
             <span>
-              Paso {numero + 1}
+              Actividad {numero + 1}
               {numero < completados && <span className="vt-visually-hidden"> (terminado)</span>}
             </span>
           </li>

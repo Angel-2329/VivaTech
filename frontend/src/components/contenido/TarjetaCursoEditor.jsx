@@ -1,11 +1,13 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import FormularioFechaCierre from './FormularioFechaCierre.jsx'
+import FormularioHorasCapacitacion from './FormularioHorasCapacitacion.jsx'
 import { ESTADO_CURSO } from '../../utils/contenido.js'
 import { textoFecha, yaCerro } from '../../utils/fechas.js'
 import { plural } from '../../utils/formato.js'
+import { textoHoras } from '../../utils/certificados.js'
 
-function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAccion, onMover, onCambiarFecha }) {
+function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAccion, onMover, onCambiarFecha, onCambiarHoras }) {
   const estado = ESTADO_CURSO[curso.estadoPublicacion]
   const esAdmin = usuario.rol === 'administrador'
   const retirado = curso.estadoPublicacion === 'retirado'
@@ -23,7 +25,7 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
             {estado.texto}
           </span>
           {!retirado && (
-            <span className="vt-body-sm vt-text-muted">{plural(curso.totalLecciones, 'lección', 'lecciones')}</span>
+            <span className="vt-body-sm vt-text-muted">{plural(curso.totalLecciones, 'módulo', 'módulos')}</span>
           )}
         </p>
         <h3 className="vt-headline-sm">{curso.titulo}</h3>
@@ -42,6 +44,14 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
           </p>
         )}
         {!retirado && <TextoFechaCierre fechaCierre={curso.fechaCierre} />}
+        {!retirado && textoHoras(curso.horasCapacitacion) && (
+          <p className="vt-cluster vt-body-sm">
+            <span className="vt-icon" aria-hidden="true">
+              schedule
+            </span>
+            Certificado de {textoHoras(curso.horasCapacitacion)} de capacitación
+          </p>
+        )}
       </div>
 
       {retirado && (
@@ -69,7 +79,7 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
           </p>
           <div>
             <Link className="vt-btn vt-btn-outline vt-btn-sm" to={rutaEditor}>
-              Ver lecciones
+              Ver módulos
               <span className="vt-visually-hidden"> de {curso.titulo}</span>
             </Link>
           </div>
@@ -80,12 +90,12 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
         <div className="vt-stack vt-stack-sm">
           <div>
             <Link className="vt-btn vt-btn-secondary vt-btn-sm" to={rutaEditor}>
-              Editar lecciones
+              Editar módulos
               <span className="vt-visually-hidden"> de {curso.titulo}</span>
             </Link>
           </div>
           <p className="vt-btn-hint">
-            Puedes editar las lecciones y los pasos. Publicar, eliminar y la fecha de cierre los maneja quien creó el
+            Puedes editar los módulos y las actividades. Publicar, eliminar y la fecha de cierre los maneja quien creó el
             curso o un administrador.
           </p>
         </div>
@@ -101,6 +111,7 @@ function TarjetaCursoEditor({ curso, usuario, categorias, bloqueado, onPedirAcci
           categorias={categorias}
           onMover={onMover}
           onCambiarFecha={onCambiarFecha}
+          onCambiarHoras={onCambiarHoras}
         />
       )}
     </li>
@@ -121,9 +132,10 @@ function TextoFechaCierre({ fechaCierre }) {
   )
 }
 
-function AccionesCurso({ curso, rutaEditor, bloqueado, onPedirAccion, esAdmin, categorias, onMover, onCambiarFecha }) {
+function AccionesCurso({ curso, rutaEditor, bloqueado, onPedirAccion, esAdmin, categorias, onMover, onCambiarFecha, onCambiarHoras }) {
   const id = useId()
   const [editandoFecha, setEditandoFecha] = useState(false)
+  const [editandoHoras, setEditandoHoras] = useState(false)
   const publicado = curso.estadoPublicacion === 'publicado'
   const noPuedeDespublicar = publicado && curso.tieneAvance
 
@@ -131,7 +143,7 @@ function AccionesCurso({ curso, rutaEditor, bloqueado, onPedirAccion, esAdmin, c
     <div className="vt-stack vt-stack-sm">
       <div className="vt-cluster">
         <Link className="vt-btn vt-btn-secondary vt-btn-sm" to={rutaEditor}>
-          Editar lecciones
+          Editar módulos
           <span className="vt-visually-hidden"> de {curso.titulo}</span>
         </Link>
 
@@ -183,6 +195,21 @@ function AccionesCurso({ curso, rutaEditor, bloqueado, onPedirAccion, esAdmin, c
           </button>
         )}
 
+        {esAdmin && !editandoHoras && (
+          <button
+            type="button"
+            className="vt-btn vt-btn-ghost vt-btn-sm"
+            onClick={() => setEditandoHoras(true)}
+            disabled={bloqueado}
+          >
+            <span className="vt-icon" aria-hidden="true">
+              schedule
+            </span>
+            Horas de capacitación
+            <span className="vt-visually-hidden"> de {curso.titulo}</span>
+          </button>
+        )}
+
         {esAdmin && (
           <Link className="vt-btn vt-btn-ghost vt-btn-sm" to={`${rutaEditor}/permisos`}>
             <span className="vt-icon" aria-hidden="true">
@@ -202,6 +229,17 @@ function AccionesCurso({ curso, rutaEditor, bloqueado, onPedirAccion, esAdmin, c
             setEditandoFecha(false)
           }}
           onCancelar={() => setEditandoFecha(false)}
+        />
+      )}
+
+      {editandoHoras && (
+        <FormularioHorasCapacitacion
+          curso={curso}
+          onGuardar={async (horas) => {
+            await onCambiarHoras(curso, horas)
+            setEditandoHoras(false)
+          }}
+          onCancelar={() => setEditandoHoras(false)}
         />
       )}
 

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { useSesion } from '../context/SesionContext.jsx'
 import { nombreParaSaludo } from '../utils/nombreParaSaludo.js'
 import { MENU_POR_ROL, estaActiva } from '../utils/menuPorRol.js'
+import { enVistaEstudiante, puedeVerComoEstudiante } from '../utils/vistaEstudiante.js'
 import MenuCuenta from './MenuCuenta.jsx'
 import './Encabezado.css'
 
@@ -68,11 +69,12 @@ function Encabezado({ variante = 'acceso' }) {
   const mostrarUsuario = variante !== 'acceso' && usuario
   const conSesion = variante === 'sesion' && usuario
   const nombre = nombreParaSaludo(usuario)
-  const menu = MENU_POR_ROL[usuario?.rol] ?? []
+  const vistaEstudiante = enVistaEstudiante(usuario, pathname)
+  const menu = (vistaEstudiante ? MENU_POR_ROL.estudiante : MENU_POR_ROL[usuario?.rol]) ?? []
 
   return (
     <header className="vt-header vt-encabezado">
-      <Link className="vt-header__brand vt-encabezado__marca" to="/">
+      <Link className="vt-header__brand vt-encabezado__marca" to={vistaEstudiante ? '/estudiante' : '/'}>
         <span className="vt-header__logo" aria-hidden="true">
           V
         </span>
@@ -127,6 +129,8 @@ function Encabezado({ variante = 'acceso' }) {
             nombre={nombre}
             rol={usuario.rol}
             usuario={usuario}
+            puedeCambiarVista={puedeVerComoEstudiante(usuario)}
+            vistaEstudiante={vistaEstudiante}
             saliendo={saliendo}
             errorSalida={errorSalida}
             onSalir={salir}

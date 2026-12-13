@@ -35,3 +35,28 @@
 .acceso__protegido {
   background-color: var(--vt-surface-low);
 }
+
+/* Elegir cómo recibir el código: WhatsApp o mensaje de texto */
+.acceso__medios {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.acceso__medio {
+  align-items: center;
+  border: 2px solid var(--vt-outline-variant);
+}
+
+.acceso__medio:has(input:checked) {
+  border-color: var(--vt-action);
+  background-color: var(--vt-primary-fixed);
+}
+
+.acceso__medio-icono {
+  color: var(--vt-action);
+}
+
+.acceso__medio-texto {
+  display: block;
+}

@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { Link } from 'react-router'
 import PlantillaPanel from '../../components/panel/PlantillaPanel.jsx'
 import TarjetaMiGrupo from '../../components/panel/TarjetaMiGrupo.jsx'
@@ -12,25 +13,28 @@ import { plural } from '../../utils/formato.js'
 import { nombreParaSaludo } from '../../utils/nombreParaSaludo.js'
 import './Estudiante.css'
 
-async function cargarInicio() {
+// Los grupos son solo para estudiantes: un maestro en su vista de estudiante no los consulta
+async function cargarInicio(conGrupos) {
   const [enCurso, certificados, grupos] = await Promise.all([
     obtenerCursosEnCurso(),
     listarMisCertificados(),
-    obtenerMisGrupos().catch(() => null),
+    conGrupos ? obtenerMisGrupos().catch(() => null) : undefined,
   ])
   return { enCurso, certificados, grupos }
 }
 
 function InicioEstudiante() {
   const { usuario } = useSesion()
-  const { datos, cargando, error, reintentar } = useDatos(cargarInicio)
+  const conGrupos = usuario?.rol === 'estudiante'
+  const cargar = useCallback(() => cargarInicio(conGrupos), [conGrupos])
+  const { datos, cargando, error, reintentar } = useDatos(cargar)
 
   const nombre = nombreParaSaludo(usuario)
 
   return (
     <PlantillaPanel
       titulo={nombre ? `¡Hola, ${nombre}!` : '¡Hola!'}
-      descripcion="Qué gusto verte. Cada lección toma menos de 15 minutos y puedes pausar cuando quieras."
+      descripcion="Qué gusto verte. Cada módulo toma menos de 15 minutos y puedes pausar cuando quieras."
     >
       {cargando && <EstadoCarga texto="Cargando tu inicio…" />}
       {error && <EstadoError error={error} onReintentar={reintentar} />}
@@ -54,12 +58,12 @@ function ResumenAlumno({ enCurso, certificados, grupos }) {
               </h2>
               <p className="vt-text-muted">
                 Curso: {reciente.titulo} · {reciente.leccionesCompletadas} de{' '}
-                {plural(reciente.totalLecciones, 'lección terminada', 'lecciones terminadas')}
+                {plural(reciente.totalLecciones, 'módulo terminado', 'módulos terminados')}
               </p>
             </div>
             <div>
               <Link className="vt-btn vt-btn-primary" to={rutaLeccion(reciente.siguienteLeccion.idLeccion)}>
-                Continuar lección
+                Continuar módulo
                 <span className="vt-icon" aria-hidden="true">
                   arrow_forward
                 </span>
@@ -124,7 +128,7 @@ function ResumenAlumno({ enCurso, certificados, grupos }) {
           )}
         </section>
 
-        <TarjetaMiGrupo grupos={grupos} />
+        {grupos !== undefined && <TarjetaMiGrupo grupos={grupos} />}
       </div>
 
       <aside className="vt-alert vt-alert-info vt-alert-soft">
