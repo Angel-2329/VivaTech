@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import Certificado from '../../components/certificado/Certificado.jsx'
 import PlantillaPanel from '../../components/panel/PlantillaPanel.jsx'
@@ -5,6 +6,7 @@ import { EstadoCarga, EstadoError, EstadoVacio } from '../../components/panel/Es
 import { useDatos } from '../../hooks/useDatos.js'
 import { listarMisCertificados } from '../../services/certificadosService.js'
 import { urlAgregarLinkedIn, urlCompartirLinkedIn, urlVerificacion } from '../../utils/certificados.js'
+import { crearPdfCertificado, nombreArchivoCertificado } from '../../utils/certificadoPdf.js'
 
 function VistaCertificado() {
   const { idCertificado } = useParams()
@@ -12,6 +14,52 @@ function VistaCertificado() {
   const certificado = certificados?.find((actual) => actual.idCertificado === idCertificado) ?? null
   const noExiste = Boolean(certificados) && !certificado
   const enlaceVerificacion = certificado ? urlVerificacion(certificado.codigoVerificacion) : null
+  const contenedorRef = useRef(null)
+  const [creandoPdf, setCreandoPdf] = useState(false)
+  const [errorPdf, setErrorPdf] = useState('')
+
+  // Crea el PDF de una sola hoja a partir de los datos del certificado.
+  async function obtenerPdf() {
+    const svgQr = contenedorRef.current?.querySelector('.certificado__qr svg') ?? null
+    return crearPdfCertificado(certificado, svgQr)
+  }
+
+  async function descargarPdf() {
+    setErrorPdf('')
+    setCreandoPdf(true)
+    try {
+      const url = URL.createObjectURL(await obtenerPdf())
+      const enlace = document.createElement('a')
+      enlace.href = url
+      enlace.download = nombreArchivoCertificado(certificado)
+      document.body.appendChild(enlace)
+      enlace.click()
+      enlace.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 60000)
+    } catch {
+      setErrorPdf('No se pudo crear el PDF. Inténtalo otra vez.')
+    } finally {
+      setCreandoPdf(false)
+    }
+  }
+
+  // Abre el PDF en otra pestaña; ahí el visor de PDF tiene su botón de imprimir.
+  async function abrirParaImprimir() {
+    setErrorPdf('')
+    const ventana = window.open('', '_blank')
+    setCreandoPdf(true)
+    try {
+      const url = URL.createObjectURL(await obtenerPdf())
+      if (ventana) ventana.location.href = url
+      else window.location.href = url
+      setTimeout(() => URL.revokeObjectURL(url), 60000)
+    } catch {
+      ventana?.close()
+      setErrorPdf('No se pudo crear el PDF. Inténtalo otra vez.')
+    } finally {
+      setCreandoPdf(false)
+    }
+  }
 
   return (
     <PlantillaPanel
@@ -35,15 +83,23 @@ function VistaCertificado() {
 
       {certificado && (
         <>
-          <Certificado certificado={certificado} />
+          <div ref={contenedorRef}>
+            <Certificado certificado={certificado} />
+          </div>
 
           <div className="vt-stack certificado__no-imprimir">
             <div className="vt-cluster">
-              <button type="button" className="vt-btn vt-btn-primary" onClick={() => window.print()}>
+              <button type="button" className="vt-btn vt-btn-primary" onClick={descargarPdf} disabled={creandoPdf}>
+                <span className="vt-icon" aria-hidden="true">
+                  download
+                </span>
+                {creandoPdf ? 'Creando PDF…' : 'Descargar PDF'}
+              </button>
+              <button type="button" className="vt-btn vt-btn-secondary" onClick={abrirParaImprimir} disabled={creandoPdf}>
                 <span className="vt-icon" aria-hidden="true">
                   print
                 </span>
-                Imprimir o guardar como PDF
+                Imprimir
               </button>
               <Link className="vt-btn vt-btn-outline" to={`/verificar/${encodeURIComponent(certificado.codigoVerificacion)}`}>
                 <span className="vt-icon" aria-hidden="true">
@@ -53,8 +109,14 @@ function VistaCertificado() {
               </Link>
             </div>
             <p className="vt-body-sm vt-text-muted">
-              Para guardarlo como PDF, en la ventana de impresión elige "Guardar como PDF" en el destino.
+              El PDF sale en una sola hoja tamaño carta. Con «Imprimir» se abre el PDF en otra pestaña y ahí eliges
+              imprimir.
             </p>
+            {errorPdf && (
+              <p className="vt-body-sm" role="alert">
+                {errorPdf}
+              </p>
+            )}
 
             {enlaceVerificacion && (
               <section className="vt-card vt-card-subtle vt-stack vt-stack-sm" aria-labelledby="titulo-linkedin">
