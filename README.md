@@ -18,7 +18,10 @@
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-004870?logo=ubuntu&logoColor=93ccff&labelColor=001d31)
 ![Pruebas](https://img.shields.io/badge/Pruebas-2%20961%20aprobadas-006c4a?labelColor=001d31)
 
-**[Ver la plataforma](https://vivatech.proyectos-ito.lat)** · **[Novedades](#novedades-del-sprint-6)** · **[Instalación local](#instalación-local)** · **[API](#api)**
+<a href="https://vivatech.proyectos-ito.lat"><img src="https://img.shields.io/badge/Ver_la_plataforma-006194?style=for-the-badge" alt="Ver la plataforma"></a>
+<a href="#novedades"><img src="https://img.shields.io/badge/Novedades-8d4b00?style=for-the-badge" alt="Novedades"></a>
+<a href="#instalacion-local"><img src="https://img.shields.io/badge/Instalación_local-006c4a?style=for-the-badge" alt="Instalación local"></a>
+<a href="#api"><img src="https://img.shields.io/badge/API-004870?style=for-the-badge" alt="API"></a>
 
 </div>
 
@@ -35,44 +38,46 @@
   <tr><td><b>Presentación final</b></td><td>Expoproyectos, 14 de diciembre de 2026</td></tr>
 </table>
 
-## Contenido
+<a name="contenido"></a>
+<img src="docs/img/readme/seccion-contenido.svg" alt="Contenido" width="100%">
 
 <table>
   <tr>
     <td valign="top" width="33%">
-      <b>Proyecto</b><br>
-      1. <a href="#descripción">Descripción</a><br>
-      2. <a href="#novedades-del-sprint-6">Novedades del sprint 6</a><br>
+      <img src="https://img.shields.io/badge/Proyecto-006194?style=for-the-badge" alt="Proyecto"><br>
+      1. <a href="#descripcion">Descripción</a><br>
+      2. <a href="#novedades">Novedades del sprint 6</a><br>
       3. <a href="#funcionalidades">Funcionalidades</a><br>
       4. <a href="#tipos-de-actividad">Tipos de actividad</a><br>
       5. <a href="#cursos">Cursos</a><br>
-      6. <a href="#capturas-de-pantalla">Capturas de pantalla</a><br>
-      7. <a href="#recorrido-de-un-estudiante">Recorrido de un estudiante</a>
+      6. <a href="#capturas">Capturas de pantalla</a><br>
+      7. <a href="#recorrido">Recorrido de un estudiante</a>
     </td>
     <td valign="top" width="33%">
-      <b>Parte técnica</b><br>
+      <img src="https://img.shields.io/badge/Parte_técnica-006c4a?style=for-the-badge" alt="Parte técnica"><br>
       8. <a href="#arquitectura">Arquitectura</a><br>
-      9. <a href="#acceso-con-código">Acceso con código</a><br>
-      10. <a href="#tecnologías">Tecnologías</a><br>
-      11. <a href="#estructura-del-repositorio">Estructura del repositorio</a><br>
-      12. <a href="#instalación-local">Instalación local</a><br>
+      9. <a href="#acceso-con-codigo">Acceso con código</a><br>
+      10. <a href="#tecnologias">Tecnologías</a><br>
+      11. <a href="#estructura">Estructura del repositorio</a><br>
+      12. <a href="#instalacion-local">Instalación local</a><br>
       13. <a href="#despliegue">Despliegue</a><br>
       14. <a href="#api">API</a>
     </td>
     <td valign="top" width="33%">
-      <b>Calidad y cierre</b><br>
-      15. <a href="#seguridad-y-privacidad">Seguridad y privacidad</a><br>
+      <img src="https://img.shields.io/badge/Calidad_y_cierre-8d4b00?style=for-the-badge" alt="Calidad y cierre"><br>
+      15. <a href="#seguridad">Seguridad y privacidad</a><br>
       16. <a href="#accesibilidad">Accesibilidad</a><br>
       17. <a href="#pruebas">Pruebas</a><br>
-      18. <a href="#metodología-y-flujo-de-trabajo">Metodología y flujo de trabajo</a><br>
-      19. <a href="#limitaciones-conocidas">Limitaciones conocidas</a><br>
-      20. <a href="#documentación">Documentación</a><br>
+      18. <a href="#metodologia">Metodología y flujo de trabajo</a><br>
+      19. <a href="#limitaciones">Limitaciones conocidas</a><br>
+      20. <a href="#documentacion">Documentación</a><br>
       21. <a href="#equipo">Equipo</a> · <a href="#licencia">Licencia</a>
     </td>
   </tr>
 </table>
 
-## Descripción
+<a name="descripcion"></a>
+<img src="docs/img/readme/seccion-01-descripcion.svg" alt="1. Descripción" width="100%">
 
 Muchas personas adultas evitan la aplicación de su banco o los pagos en línea por miedo a equivocarse o a caer en un fraude. Viva Tech les ofrece un lugar seguro para practicar: cursos divididos en **módulos** de menos de 15 minutos, con explicaciones sencillas y **actividades** en un celular simulado de un banco ficticio. En ninguna práctica se usan datos bancarios reales ni dinero. Los requerimientos parten de una encuesta aplicada a 102 personas.
 
@@ -87,65 +92,76 @@ La plataforma también da a las maestras y los maestros las herramientas para ac
   <img src="docs/img/cifras.svg" alt="Viva Tech en cifras: 102 personas encuestadas, 6 cursos, 27 módulos, 160 actividades guiadas, 6 tipos de actividad y 2 961 pruebas automáticas." width="100%">
 </p>
 
-## Novedades del sprint 6
+<a name="novedades"></a>
+<img src="docs/img/readme/seccion-02-novedades.svg" alt="2. Novedades del sprint 6" width="100%">
 
 Después de la evaluación del 1 de diciembre se agregó un sexto sprint, del 1 al 10 de diciembre, para atender las observaciones de la docente. Se integraron 15 *pull requests* y se agregaron los requerimientos RF-42 a RF-47.
 
 <table>
   <tr>
     <td width="33%" valign="top">
+      <img src="docs/img/readme/novedad-whatsapp.svg" alt="" width="48">
       <h4>Entrar con WhatsApp</h4>
       La persona elige recibir su código de 6 números <b>por WhatsApp</b> o <b>por mensaje de texto</b>. La pantalla muestra el número desde el que llega el WhatsApp. <sub>RF-42</sub>
     </td>
     <td width="33%" valign="top">
+      <img src="docs/img/readme/novedad-modulos.svg" alt="" width="48">
       <h4>Módulos y actividades</h4>
       «Lección» ahora se llama <b>módulo</b> y «paso», <b>actividad</b>. Cada módulo admite hasta 12 actividades y el editor avisa al llegar al límite. <sub>RF-47</sub>
     </td>
     <td width="33%" valign="top">
+      <img src="docs/img/readme/novedad-practicas.svg" alt="" width="48">
       <h4>Tres prácticas nuevas</h4>
       <b>Varias pantallas</b> (una tarea completa, como un pago), <b>Escribir</b> (copiar un dato de un recibo) y <b>Mensajes</b> (decidir si un mensaje es real o un engaño).
     </td>
   </tr>
   <tr>
     <td valign="top">
+      <img src="docs/img/readme/novedad-escuchar.svg" alt="" width="48">
       <h4>Palabras nuevas y «Escuchar»</h4>
       Cada módulo presenta las palabras nuevas antes de la práctica. El botón <b>Escuchar</b> lee en voz alta la actividad con la voz del navegador. <sub>RF-46</sub>
     </td>
     <td valign="top">
+      <img src="docs/img/readme/novedad-ayuda.svg" alt="" width="48">
       <h4>Ayuda progresiva</h4>
       <b>Mira cómo se hace</b> muestra una mano que hace la tarea. Después de dos respuestas incorrectas, la plataforma marca la opción correcta con «Aquí». <sub>RF-45</sub>
     </td>
     <td valign="top">
+      <img src="docs/img/readme/novedad-horas.svg" alt="" width="48">
       <h4>Horas de capacitación</h4>
       El administrador asigna a cada curso de 1 a 40 horas, que se copian al certificado cuando se emite. <sub>RF-43</sub>
     </td>
   </tr>
   <tr>
     <td valign="top">
+      <img src="docs/img/readme/novedad-vista-estudiante.svg" alt="" width="48">
       <h4>Vista de estudiante</h4>
       El maestro cambia a <b>Ver como estudiante</b> para tomar un curso como lo haría un alumno; su avance y sus certificados se guardan en su cuenta. <sub>RF-44</sub>
     </td>
     <td valign="top">
+      <img src="docs/img/readme/novedad-expoproyectos.svg" alt="" width="48">
       <h4>Cursos de Expoproyectos</h4>
       Dos cursos nuevos con 12 módulos y 78 actividades: <i>Mi banco en el celular, paso a paso</i> y <i>Paga tus recibos desde el celular</i>.
     </td>
     <td valign="top">
+      <img src="docs/img/readme/novedad-verificacion.svg" alt="" width="48">
       <h4>Verificación más clara</h4>
       La página pública del certificado tiene un botón <b>Regresar</b> si se abrió desde la plataforma, o <b>Ir a Viva Tech</b> si se abrió con el QR.
     </td>
   </tr>
 </table>
 
-## Funcionalidades
+<a name="funcionalidades"></a>
+<img src="docs/img/readme/seccion-03-funcionalidades.svg" alt="3. Funcionalidades" width="100%">
 
 ### Por rol
 
 | Rol | Funciones |
 |---|---|
-| **Estudiante** | Entrar con su número de celular y un código por WhatsApp o SMS, tomar cursos publicados, avanzar por módulos y actividades con guardado automático, retomar donde se quedó, repasar cursos terminados, obtener certificados con folio, horas de capacitación y código QR, imprimirlos y compartirlos en LinkedIn. |
-| **Maestra o maestro** | Crear y administrar sus grupos, agregar y retirar estudiantes, consultar el avance y la última actividad de cada uno, crear cursos con el editor de contenido y **tomar cursos desde su vista de estudiante**. |
-| **Administrador** | Todo lo anterior sobre cualquier grupo y curso (excepto tomar cursos), además de cambiar roles, desactivar cuentas, cambiar el número de celular de una cuenta, asignar maestros a grupos, administrar categorías, mover cursos, dar permisos de edición y **fijar las horas de capacitación**. Consulta el resumen y el progreso general. |
-| **Público sin cuenta** | Verificar la autenticidad de un certificado con su código o escaneando el QR. |
+| <img src="https://img.shields.io/badge/Estudiante-006194?style=flat-square" alt="Estudiante"> | Entrar con su número de celular y un código por WhatsApp o SMS, tomar cursos publicados, avanzar por módulos y actividades con guardado automático, retomar donde se quedó, repasar cursos terminados, obtener certificados con folio, horas de capacitación y código QR, imprimirlos y compartirlos en LinkedIn. |
+| <img src="https://img.shields.io/badge/Maestra_o_maestro-006c4a?style=flat-square" alt="Maestra o maestro"> | Crear y administrar sus grupos, agregar y retirar estudiantes, consultar el avance y la última actividad de cada uno, crear cursos con el editor de contenido y **tomar cursos desde su vista de estudiante**. |
+| <img src="https://img.shields.io/badge/Administrador-8d4b00?style=flat-square" alt="Administrador"> | Todo lo anterior sobre cualquier grupo y curso (excepto tomar cursos), además de cambiar roles, desactivar cuentas, cambiar el número de celular de una cuenta, asignar maestros a grupos, administrar categorías, mover cursos, dar permisos de edición y **fijar las horas de capacitación**. Consulta el resumen y el progreso general. |
+| <img src="https://img.shields.io/badge/Público_sin_cuenta-40474f?style=flat-square" alt="Público sin cuenta"> | Verificar la autenticidad de un certificado con su código o escaneando el QR. |
 
 ### Principales características
 
@@ -159,37 +175,40 @@ Después de la evaluación del 1 de diciembre se agregó un sexto sprint, del 1 
 - **Accesibilidad.** Tres tamaños de letra, diseño adaptable desde 320 px, navegación con teclado y textos en lenguaje claro.
 - **Aplicación instalable.** Manifiesto web, íconos y aviso sin conexión.
 
-## Tipos de actividad
+<a name="tipos-de-actividad"></a>
+<img src="docs/img/readme/seccion-04-tipos-de-actividad.svg" alt="4. Tipos de actividad" width="100%">
 
 Cada módulo combina actividades de lectura con al menos una práctica. Las prácticas ocurren en un celular simulado del *Banco Ejemplo*, marcado siempre como práctica.
 
 | Actividad | Qué hace la persona | Desde |
 |---|---|:---:|
-| **Lectura** | Lee la explicación, con íconos, listas, avisos, hasta 3 palabras nuevas y, si hace falta, un video de YouTube. | Sprint 4 |
-| **Toca el botón correcto** | Toca el botón indicado en una pantalla del banco simulado (hasta 6 botones). | Sprint 4 |
-| **Elige la respuesta correcta** | Responde una pregunta con hasta 4 opciones. | Sprint 4 |
-| **Varias pantallas** | Hace una tarea completa tocando botones en varias pantallas seguidas, como un pago real. | Sprint 6 |
-| **Escribir** | Copia un dato de un recibo de práctica (número de servicio o importe) con un teclado numérico grande. | Sprint 6 |
-| **Mensajes: ¿real o engaño?** | Abre un mensaje en una aplicación de mensajes simulada y decide si es confiable o un intento de fraude. | Sprint 6 |
+| **Lectura** | Lee la explicación, con íconos, listas, avisos, hasta 3 palabras nuevas y, si hace falta, un video de YouTube. | <img src="https://img.shields.io/badge/Sprint_4-004870?style=flat-square" alt="Sprint 4"> |
+| **Toca el botón correcto** | Toca el botón indicado en una pantalla del banco simulado (hasta 6 botones). | <img src="https://img.shields.io/badge/Sprint_4-004870?style=flat-square" alt="Sprint 4"> |
+| **Elige la respuesta correcta** | Responde una pregunta con hasta 4 opciones. | <img src="https://img.shields.io/badge/Sprint_4-004870?style=flat-square" alt="Sprint 4"> |
+| **Varias pantallas** | Hace una tarea completa tocando botones en varias pantallas seguidas, como un pago real. | <img src="https://img.shields.io/badge/Sprint_6_·_nueva-8d4b00?style=flat-square" alt="Sprint 6 · nueva"> |
+| **Escribir** | Copia un dato de un recibo de práctica (número de servicio o importe) con un teclado numérico grande. | <img src="https://img.shields.io/badge/Sprint_6_·_nueva-8d4b00?style=flat-square" alt="Sprint 6 · nueva"> |
+| **Mensajes: ¿real o engaño?** | Abre un mensaje en una aplicación de mensajes simulada y decide si es confiable o un intento de fraude. | <img src="https://img.shields.io/badge/Sprint_6_·_nueva-8d4b00?style=flat-square" alt="Sprint 6 · nueva"> |
 
 > [!TIP]
 > En las prácticas marcadas como **guiadas**, la demostración arranca sola: una mano muestra qué tocar y un texto explica cada movimiento. La persona puede verla otra vez o detenerla cuando quiera.
 
-## Cursos
+<a name="cursos"></a>
+<img src="docs/img/readme/seccion-05-cursos.svg" alt="5. Cursos" width="100%">
 
 El contenido se carga desde archivos JSON validados con las mismas reglas que usa el editor. Hay dos cargas: la inicial y la preparada para Expoproyectos.
 
 | Curso | Categoría | Módulos | Actividades | Carga |
 |---|---|:---:|:---:|---|
-| Uso seguro de la aplicación del banco | Banca móvil | 3 | 17 | Inicial |
-| Pago de servicios en línea | Pagos digitales | 3 | 13 | Inicial |
-| Tu banco en el celular, sin miedo | Banca móvil | 4 | 25 | Inicial |
-| Paga la luz y el agua desde tu celular | Pagos digitales | 5 | 27 | Inicial |
-| **Mi banco en el celular, paso a paso** | Banca móvil | 6 | 39 | Expoproyectos |
-| **Paga tus recibos desde el celular** | Pagos digitales | 6 | 39 | Expoproyectos |
+| Uso seguro de la aplicación del banco | Banca móvil | 3 | 17 | <img src="https://img.shields.io/badge/Inicial-006194?style=flat-square" alt="Inicial"> |
+| Pago de servicios en línea | Pagos digitales | 3 | 13 | <img src="https://img.shields.io/badge/Inicial-006194?style=flat-square" alt="Inicial"> |
+| Tu banco en el celular, sin miedo | Banca móvil | 4 | 25 | <img src="https://img.shields.io/badge/Inicial-006194?style=flat-square" alt="Inicial"> |
+| Paga la luz y el agua desde tu celular | Pagos digitales | 5 | 27 | <img src="https://img.shields.io/badge/Inicial-006194?style=flat-square" alt="Inicial"> |
+| **Mi banco en el celular, paso a paso** | Banca móvil | 6 | 39 | <img src="https://img.shields.io/badge/Expoproyectos-8d4b00?style=flat-square" alt="Expoproyectos"> |
+| **Paga tus recibos desde el celular** | Pagos digitales | 6 | 39 | <img src="https://img.shields.io/badge/Expoproyectos-8d4b00?style=flat-square" alt="Expoproyectos"> |
 | **Total** | | **27** | **160** | |
 
-## Capturas de pantalla
+<a name="capturas"></a>
+<img src="docs/img/readme/seccion-06-capturas.svg" alt="6. Capturas de pantalla" width="100%">
 
 Capturas tomadas de la versión en producción. Los nombres que aparecen son de cuentas de prueba del equipo.
 
@@ -235,7 +254,8 @@ Capturas tomadas de la versión en producción. Los nombres que aparecen son de 
   </tr>
 </table>
 
-## Recorrido de un estudiante
+<a name="recorrido"></a>
+<img src="docs/img/readme/seccion-07-recorrido.svg" alt="7. Recorrido de un estudiante" width="100%">
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#cce5ff", "primaryTextColor": "#001d31", "primaryBorderColor": "#006194", "lineColor": "#006194", "fontFamily": "Segoe UI, Arial, sans-serif"}}}%%
@@ -253,7 +273,8 @@ flowchart LR
 
 El avance se guarda en cada actividad, así que la persona puede cerrar la página y retomar después en el mismo punto. Su maestra o maestro ve ese avance desde el panel del grupo.
 
-## Arquitectura
+<a name="arquitectura"></a>
+<img src="docs/img/readme/seccion-08-arquitectura.svg" alt="8. Arquitectura" width="100%">
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#cce5ff", "primaryTextColor": "#001d31", "primaryBorderColor": "#006194", "lineColor": "#006194", "secondaryColor": "#eaedff", "tertiaryColor": "#f2f3ff", "fontFamily": "Segoe UI, Arial, sans-serif"}}}%%
@@ -283,7 +304,8 @@ flowchart LR
 - El número de celular lo administra Firebase Authentication; no se guarda en la base de datos de la aplicación.
 - La página y la API comparten dominio: Nginx entrega el frontend y redirige `/api` al backend, que solo escucha dentro del servidor.
 
-## Acceso con código
+<a name="acceso-con-codigo"></a>
+<img src="docs/img/readme/seccion-09-acceso-con-codigo.svg" alt="9. Acceso con código" width="100%">
 
 Desde el sprint 6 hay dos formas de recibir el código. Con **SMS**, Firebase envía y verifica el código. Con **WhatsApp**, el backend genera el código, lo envía con una plantilla aprobada por Meta y, si es correcto, crea un *custom token* de Firebase; así la sesión, los roles y los permisos funcionan igual en las dos vías.
 
@@ -310,14 +332,12 @@ sequenceDiagram
     Note over F,FB: Desde aquí, la sesión es igual que con SMS
 ```
 
-| Regla | Valor |
-|---|---|
-| Vigencia del código | 10 minutos |
-| Intentos por código | 5 |
-| Espera para pedir otro | 60 segundos |
-| Códigos por hora | 5 por número |
+<p align="center">
+  <img src="docs/img/readme/acceso-reglas.svg" alt="Reglas del código por WhatsApp. Vigencia del código: 10 minutos. Intentos por código: 5. Espera para pedir otro: 60 segundos. Códigos por hora: 5 por número." width="100%">
+</p>
 
-## Tecnologías
+<a name="tecnologias"></a>
+<img src="docs/img/readme/seccion-10-tecnologias.svg" alt="10. Tecnologías" width="100%">
 
 | Capa | Tecnología |
 |---|---|
@@ -345,7 +365,8 @@ La interfaz usa una paleta propia, definida en `frontend/src/styles/viva-tech-de
 
 </details>
 
-## Estructura del repositorio
+<a name="estructura"></a>
+<img src="docs/img/readme/seccion-11-estructura.svg" alt="11. Estructura del repositorio" width="100%">
 
 ```text
 VivaTech/
@@ -381,7 +402,8 @@ VivaTech/
 > [!NOTE]
 > En la interfaz se dice «módulo» y «actividad», pero en la base de datos, la API y el código se conservan los nombres `lecciones` y `pasos`.
 
-## Instalación local
+<a name="instalacion-local"></a>
+<img src="docs/img/readme/seccion-12-instalacion-local.svg" alt="12. Instalación local" width="100%">
 
 ### Requisitos
 
@@ -487,7 +509,8 @@ cd frontend
 npm run dev        # Aplicación en http://localhost:5173
 ```
 
-## Despliegue
+<a name="despliegue"></a>
+<img src="docs/img/readme/seccion-13-despliegue.svg" alt="13. Despliegue" width="100%">
 
 La versión en producción está en **https://vivatech.proyectos-ito.lat**, en un servidor privado virtual (VPS) de DigitalOcean con Ubuntu 24.04.
 
@@ -535,7 +558,8 @@ En producción el frontend se compila con `frontend/.env.production.local`, que 
 > [!TIP]
 > Antes de cada despliegue se guarda una copia del frontend publicado y un respaldo de la base. Si algo falla, se vuelve al commit anterior, se publica la copia del frontend y se reinicia el servicio; la base solo se restaura si los datos se dañaron.
 
-## API
+<a name="api"></a>
+<img src="docs/img/readme/seccion-14-api.svg" alt="14. API" width="100%">
 
 API REST montada en `/api`. Salvo las rutas públicas, todas requieren el encabezado:
 
@@ -582,7 +606,8 @@ Las respuestas del acceso por WhatsApp pueden incluir `intentosRestantes` o `seg
 
 Las solicitudes de ejemplo de cada ruta están en la [colección de Bruno](docs/bruno/VivaTech%20API/).
 
-## Seguridad y privacidad
+<a name="seguridad"></a>
+<img src="docs/img/readme/seccion-15-seguridad.svg" alt="15. Seguridad y privacidad" width="100%">
 
 - **Sin contraseñas.** La identidad se confirma con un código de un solo uso por SMS (Firebase con reCAPTCHA) o por WhatsApp; el backend valida el token en cada solicitud.
 - **Códigos de WhatsApp protegidos.** Solo se guarda el HMAC-SHA256 del teléfono y del código, calculado con un secreto del servidor; la comparación es en tiempo constante. Los registros del servidor nunca incluyen el número ni el código.
@@ -594,7 +619,8 @@ Las solicitudes de ejemplo de cada ruta están en la [colección de Bruno](docs/
 - **Respuestas privadas** con `Cache-Control: no-store`.
 - **Aviso de Privacidad** en `/aviso-de-privacidad`, con los derechos ARCO.
 
-## Accesibilidad
+<a name="accesibilidad"></a>
+<img src="docs/img/readme/seccion-16-accesibilidad.svg" alt="16. Accesibilidad" width="100%">
 
 La plataforma se diseñó para personas adultas con poca experiencia digital:
 
@@ -605,12 +631,13 @@ La plataforma se diseñó para personas adultas con poca experiencia digital:
 - Diseño adaptable probado desde 320 px de ancho y con zoom del navegador al 200 %.
 - Navegación con teclado, foco visible y diálogos que retienen el foco.
 - Etiquetas y anuncios para lectores de pantalla, revisados con Narrador de Windows en el flujo de acceso y con NVDA en títulos de página, vistas previas del editor y manejo del foco.
-- Colores con contraste revisado para texto normal (ver *Sistema de diseño* en [Tecnologías](#tecnologías)).
+- Colores con contraste revisado para texto normal (ver *Sistema de diseño* en [Tecnologías](#tecnologias)).
 
 > [!IMPORTANT]
 > Estas comprobaciones son parciales; el proyecto no declara conformidad completa con WCAG 2.2 AA.
 
-## Pruebas
+<a name="pruebas"></a>
+<img src="docs/img/readme/seccion-17-pruebas.svg" alt="17. Pruebas" width="100%">
 
 | Tipo | Cómo se ejecuta | Alcance |
 |---|---|---|
@@ -622,7 +649,8 @@ La plataforma se diseñó para personas adultas con poca experiencia digital:
 | Funcionales | Recorrido en el servidor de producción | Recorrido completo con los tres roles el 29 y 30 de noviembre de 2026, antes de la entrega del prototipo. |
 | Usabilidad | Sesión con personas adultas | 13 de diciembre de 2026, con dos personas que tomaron cada una un curso de Expoproyectos y lo terminaron en 30 a 45 minutos. Lo que más ayuda necesitó fue reconocer un mensaje de estafa. |
 
-## Metodología y flujo de trabajo
+<a name="metodologia"></a>
+<img src="docs/img/readme/seccion-18-metodologia.svg" alt="18. Metodología y flujo de trabajo" width="100%">
 
 El proyecto se desarrolló con **Scrum** y un modelo de prototipos, en **seis sprints** y una etapa de cierre. Los cinco primeros se planearon al inicio; el sexto se agregó después de la evaluación del 1 de diciembre.
 
@@ -647,13 +675,13 @@ gantt
 
 | Sprint | Objetivo | Fechas reales |
 |:---:|---|---|
-| **1** | Requerimientos, modelo de datos, GitHub y diseño base | 9 al 19 de octubre |
-| **2** | Módulo de acceso: número de celular, código SMS, registro y aviso de privacidad | 20 al 23 de octubre |
-| **3** | Paneles del estudiante, el maestro y el administrador | 23 al 28 de octubre |
-| **4** | Lecciones, editor de contenido y certificados | 29 de octubre al 16 de noviembre |
-| **5** | VPS, pruebas, correcciones de la revisión del 17 de noviembre (permisos de edición, cambio de teléfono y foto de perfil), contenido ampliado y manual de usuario | 17 al 30 de noviembre |
-| **6** | Observaciones de la evaluación del 1 de diciembre: acceso por WhatsApp, módulos y actividades, prácticas nuevas, horas de capacitación, vista de estudiante y cursos de Expoproyectos | 1 al 10 de diciembre |
-| **Cierre** | Casos de uso, diagramas UML, plan de pruebas, pruebas de usabilidad, bitácoras y Expoproyectos | 11 al 14 de diciembre |
+| <img src="https://img.shields.io/badge/Sprint_1-006194?style=flat-square" alt="Sprint 1"> | Requerimientos, modelo de datos, GitHub y diseño base | 9 al 19 de octubre |
+| <img src="https://img.shields.io/badge/Sprint_2-006194?style=flat-square" alt="Sprint 2"> | Módulo de acceso: número de celular, código SMS, registro y aviso de privacidad | 20 al 23 de octubre |
+| <img src="https://img.shields.io/badge/Sprint_3-006194?style=flat-square" alt="Sprint 3"> | Paneles del estudiante, el maestro y el administrador | 23 al 28 de octubre |
+| <img src="https://img.shields.io/badge/Sprint_4-006194?style=flat-square" alt="Sprint 4"> | Lecciones, editor de contenido y certificados | 29 de octubre al 16 de noviembre |
+| <img src="https://img.shields.io/badge/Sprint_5-006194?style=flat-square" alt="Sprint 5"> | VPS, pruebas, correcciones de la revisión del 17 de noviembre (permisos de edición, cambio de teléfono y foto de perfil), contenido ampliado y manual de usuario | 17 al 30 de noviembre |
+| <img src="https://img.shields.io/badge/Sprint_6-8d4b00?style=flat-square" alt="Sprint 6"> | Observaciones de la evaluación del 1 de diciembre: acceso por WhatsApp, módulos y actividades, prácticas nuevas, horas de capacitación, vista de estudiante y cursos de Expoproyectos | 1 al 10 de diciembre |
+| <img src="https://img.shields.io/badge/Cierre-006c4a?style=flat-square" alt="Cierre"> | Casos de uso, diagramas UML, plan de pruebas, pruebas de usabilidad, bitácoras y Expoproyectos | 11 al 14 de diciembre |
 
 Las tareas se registraron en GitHub Projects y cada *pull request* fue revisado por el otro integrante antes de aceptarse.
 
@@ -669,7 +697,8 @@ flowchart LR
     I -- "versión aceptada" --> M["main<br/>producción"]
 ```
 
-## Limitaciones conocidas
+<a name="limitaciones"></a>
+<img src="docs/img/readme/seccion-19-limitaciones.svg" alt="19. Limitaciones conocidas" width="100%">
 
 - Cada código enviado por WhatsApp tiene un costo aproximado de $0.16 MXN que cobra Meta; el SMS depende del plan de Firebase. Para pruebas en clase se usan números ficticios con código fijo.
 - Las prácticas *Varias pantallas*, *Escribir* y *Mensajes* llegan con la carga de contenido en JSON; en el editor se pueden ver, pero todavía no se pueden crear.
@@ -678,7 +707,8 @@ flowchart LR
 - Los certificados son constancias de participación sin validez oficial.
 - La prueba de usabilidad se hizo con solo dos personas y no se aplicó el cuestionario SUS ni se registraron los errores por tarea; las pruebas de accesibilidad y de carga también son parciales.
 
-## Documentación
+<a name="documentacion"></a>
+<img src="docs/img/readme/seccion-20-documentacion.svg" alt="20. Documentación" width="100%">
 
 | Documento | Contenido |
 |---|---|
@@ -686,19 +716,31 @@ flowchart LR
 | [Ejemplos de contenido](docs/contenido/) | Cursos, módulos y actividades de ejemplo en formato JSON. |
 | [Colección de Bruno](docs/bruno/VivaTech%20API/) | Solicitudes de la API organizadas por área. |
 
-## Equipo
+<a name="equipo"></a>
+<img src="docs/img/readme/seccion-21-equipo.svg" alt="21. Equipo" width="100%">
 
-| Integrante | Rol en Scrum | Responsabilidades |
-|---|---|---|
-| **Mendez Garcia Angel De Jesus** | Product Owner y desarrollador | Requerimientos, backend, base de datos, integración y despliegue. |
-| **Mendoza Jimenez Melody Nathalie** | Scrum Master y desarrolladora | Coordinación, diseño de la interfaz, frontend, contenido educativo y manual de usuario. |
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/img/readme/equipo-angel.svg" alt="" width="88"><br>
+      <b>Mendez Garcia Angel De Jesus</b><br>
+      <img src="https://img.shields.io/badge/Product_Owner_y_desarrollador-004870?style=flat-square" alt="Product Owner y desarrollador"><br>
+      <sub>Requerimientos, backend, base de datos, integración y despliegue.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/img/readme/equipo-melody.svg" alt="" width="88"><br>
+      <b>Mendoza Jimenez Melody Nathalie</b><br>
+      <img src="https://img.shields.io/badge/Scrum_Master_y_desarrolladora-006c4a?style=flat-square" alt="Scrum Master y desarrolladora"><br>
+      <sub>Coordinación, diseño de la interfaz, frontend, contenido educativo y manual de usuario.</sub>
+    </td>
+  </tr>
+</table>
 
-## Licencia
+<a name="licencia"></a>
+<img src="docs/img/readme/seccion-licencia.svg" alt="Licencia" width="100%">
 
 Proyecto académico desarrollado en el Instituto Tecnológico de Oaxaca para la materia Gestión de Proyectos de Software. No se distribuye con una licencia de código abierto; para reutilizar el código o el contenido, contacta a los autores.
 
 ---
 
-<div align="center">
-<sub><b>Viva Tech</b> · Instituto Tecnológico de Oaxaca · Ingeniería en Sistemas Computacionales · 2026</sub>
-</div>
+<img src="docs/img/readme/pie.svg" alt="Viva Tech · Instituto Tecnológico de Oaxaca · Ingeniería en Sistemas Computacionales · 2026" width="100%">
